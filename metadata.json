@@ -1,0 +1,6 @@
+{
+  "name": "BestMe",
+  "description": "Ιδιωτικό εκπαιδευτικό παιχνίδι αυτογνωσίας και προσωπικής ανάπτυξης με προσαρμόσιμο avatar, διαδραστικές προκλήσεις και ιδιωτική βιβλιοθήκη επιτευγμάτων.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

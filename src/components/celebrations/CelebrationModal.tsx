@@ -1,0 +1,176 @@
+import React, { useEffect, useState } from 'react';
+import { BookMarked, Crown, Sparkles, X } from 'lucide-react';
+import { AvatarConfig, AvatarExpression, CelebrationPayload } from '../../types';
+import { AvatarCanvas } from '../avatar/AvatarCanvas';
+import { QuoteCard } from '../quotes/QuoteCard';
+
+interface CelebrationModalProps {
+  celebration: CelebrationPayload | null;
+  avatar: AvatarConfig;
+  favoriteQuoteIds?: number[];
+  onToggleFavoriteQuote?: (quoteId: number) => void;
+  onClose: () => void;
+}
+
+const CONFETTI_PIECES = [
+  { left: '8%', delay: '0s', color: '#FF493C' },
+  { left: '18%', delay: '0.25s', color: '#00B894' },
+  { left: '29%', delay: '0.12s', color: '#FFA800' },
+  { left: '42%', delay: '0.4s', color: '#3B49DF' },
+  { left: '55%', delay: '0.08s', color: '#FF493C' },
+  { left: '68%', delay: '0.32s', color: '#00B894' },
+  { left: '79%', delay: '0.18s', color: '#FFA800' },
+  { left: '90%', delay: '0.45s', color: '#EC2F89' },
+];
+
+const FUNNY_EXPRESSIONS: AvatarExpression[] = [
+  'crown-funny-1',
+  'crown-funny-2',
+  'crown-funny-3',
+];
+
+export const CelebrationModal: React.FC<CelebrationModalProps> = ({
+  celebration,
+  avatar,
+  favoriteQuoteIds = [],
+  onToggleFavoriteQuote,
+  onClose,
+}) => {
+  const [funnyIndex, setFunnyIndex] = useState(0);
+
+  useEffect(() => {
+    if (!celebration || celebration.level !== 'big') return;
+    const timer = setInterval(() => {
+      setFunnyIndex((prev) => (prev + 1) % FUNNY_EXPRESSIONS.length);
+    }, 1050);
+    return () => clearInterval(timer);
+  }, [celebration]);
+
+  if (!celebration) return null;
+
+  const expression: AvatarExpression =
+    celebration.level === 'small'
+      ? 'happy'
+      : celebration.level === 'medium'
+      ? 'dance'
+      : FUNNY_EXPRESSIONS[funnyIndex];
+
+  const levelBadgeText =
+    celebration.level === 'small'
+      ? 'Μικρή νίκη βήματος'
+      : celebration.level === 'medium'
+      ? 'Ολοκλήρωση ενότητας'
+      : 'Μεγάλο ορόσημο!';
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/65 p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="celebration-title"
+    >
+      <div className="relative w-full max-w-md max-h-[92vh] overflow-y-auto bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 text-center shadow-xl">
+        {/* Confetti for small & big */}
+        {(celebration.level === 'small' || celebration.level === 'big') && (
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-64 overflow-hidden">
+            {CONFETTI_PIECES.map((piece, idx) => (
+              <span
+                key={idx}
+                className="animate-bestme-confetti absolute top-0 w-2.5 h-4 rounded-xs"
+                style={{
+                  left: piece.left,
+                  animationDelay: piece.delay,
+                  backgroundColor: piece.color,
+                }}
+              />
+            ))}
+          </div>
+        )}
+
+        {/* Fireworks bursts for big */}
+        {celebration.level === 'big' && (
+          <div className="pointer-events-none absolute inset-0 overflow-hidden">
+            <span className="animate-bestme-firework absolute top-10 left-8 w-16 h-16 rounded-full border-4 border-dashed border-amber-400/80" />
+            <span
+              className="animate-bestme-firework absolute top-14 right-8 w-20 h-20 rounded-full border-4 border-dashed border-[#FF493C]/70"
+              style={{ animationDelay: '0.5s' }}
+            />
+          </div>
+        )}
+
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Κλείσιμο"
+          className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full flex items-center justify-center text-stone-500 hover:bg-stone-100 hover:text-stone-900 transition-colors cursor-pointer"
+        >
+          <X className="w-5 h-5" />
+        </button>
+
+        <div className="relative z-10 flex flex-col items-center">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#00816A] mb-2">
+            {celebration.level === 'big' ? (
+              <Crown className="w-4 h-4 text-amber-500" />
+            ) : (
+              <Sparkles className="w-4 h-4" />
+            )}
+            <span>{levelBadgeText}</span>
+            <span aria-hidden="true">·</span>
+            <span className="font-mono tabular-nums">+{celebration.xpEarned} XP</span>
+          </div>
+
+          <div className="my-1 bg-gradient-to-b from-[#EFF6FF] to-[#FFE8E2]/60 rounded-2xl px-4 py-1 border border-stone-200/70">
+            <AvatarCanvas
+              avatar={avatar}
+              expression={expression}
+              size={148}
+              showCrown={celebration.level === 'big'}
+              interactive
+            />
+          </div>
+
+          {/* Quote card directly under the avatar */}
+          {celebration.quote && (
+            <div className="w-full mt-4">
+              <QuoteCard
+                text={celebration.quote.text}
+                author={celebration.quote.author}
+                confidence={celebration.quote.confidence}
+                theme={celebration.quote.theme}
+                isFavorite={favoriteQuoteIds.includes(celebration.quote.id)}
+                onToggleFavorite={
+                  onToggleFavoriteQuote
+                    ? () => onToggleFavoriteQuote(celebration.quote!.id)
+                    : undefined
+                }
+                compact
+              />
+            </div>
+          )}
+
+          <h2 id="celebration-title" className="text-xl sm:text-2xl font-bold text-stone-900 mt-4 mb-1.5">
+            {celebration.title}
+          </h2>
+          <p className="text-sm text-stone-600 leading-relaxed mb-5">
+            {celebration.message}
+          </p>
+
+          {celebration.saveToLibrary && (
+            <div className="w-full bg-[#FAF8F5] border border-stone-200 rounded-xl px-4 py-3 mb-5 flex items-center justify-center gap-2 text-xs font-medium text-stone-700">
+              <BookMarked className="w-4 h-4 text-[#FF493C] shrink-0" />
+              <span>Αποθηκεύτηκε νέα κάρτα στη Βιβλιοθήκη σου!</span>
+            </div>
+          )}
+
+          <button
+            type="button"
+            onClick={onClose}
+            className="w-full py-3 px-6 rounded-xl bg-[#FF493C] text-white text-sm font-semibold hover:bg-[#E03528] transition-colors cursor-pointer"
+          >
+            Συνέχεια
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};

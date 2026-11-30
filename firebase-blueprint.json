@@ -1,0 +1,875 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Private profile for an invited player storing display nickname, XP, customizable full-body avatar (including hair, clothes, shoes, accessories), and onboarding state. Contains no email PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "xp": {
+          "type": "integer"
+        },
+        "level": {
+          "type": "integer"
+        },
+        "avatar": {
+          "type": "object"
+        },
+        "helpSeenGames": {
+          "type": "array"
+        },
+        "completedGames": {
+          "type": "array"
+        },
+        "closingCommitment": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "xp", "level", "avatar", "helpSeenGames", "completedGames", "createdAt", "updatedAt"]
+    },
+    "MyCriteriaState": {
+      "title": "MyCriteriaState",
+      "description": "Private state for Game 1 (Τα κριτήριά μου) storing ranked top 5 values, reflections, closing commitment, and earned step celebrations.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "step": {
+          "type": "integer"
+        },
+        "selectedValues": {
+          "type": "array"
+        },
+        "reflections": {
+          "type": "object"
+        },
+        "closingCommitment": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "celebrationsEarned": {
+          "type": "array"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "step", "selectedValues", "reflections", "closingCommitment", "celebrationsEarned", "updatedAt"]
+    },
+    "NpcFriend": {
+      "title": "NpcFriend",
+      "description": "In-game NPC friend character created by the player, with custom avatar, optional note, value ratings (Method A), and situation answers (Method B).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "avatar": {
+          "type": "object"
+        },
+        "ratings": {
+          "type": "array"
+        },
+        "situations": {
+          "type": "array"
+        },
+        "ratedComplete": {
+          "type": "boolean"
+        },
+        "situationsComplete": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "id", "name", "note", "avatar", "ratings", "situations", "ratedComplete", "situationsComplete", "createdAt", "updatedAt"]
+    },
+    "LibraryCard": {
+      "title": "LibraryCard",
+      "description": "Private milestone snapshot card saved to the player's Library at big celebrations.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "gameId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "commitmentText": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "xpAwarded": {
+          "type": "integer"
+        },
+        "avatar": {
+          "type": "object"
+        },
+        "expression": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "quoteId": {
+          "type": "integer"
+        },
+        "quoteText": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "quoteAuthor": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "quoteConfidence": {
+          "type": "string",
+          "maxLength": 5
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "id", "gameId", "title", "subtitle", "commitmentText", "xpAwarded", "avatar", "expression", "createdAt"]
+    },
+    "InvitedEmail": {
+      "title": "InvitedEmail",
+      "description": "Allow-list entry for an invited player's Google email address, managed strictly by the app organizer.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "addedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "label", "addedBy", "createdAt"]
+    },
+    "MirrorOrWarningState": {
+      "title": "MirrorOrWarningState",
+      "description": "Private state for Game 2 (Καθρέφτης ή προειδοποίηση) storing story choices, optional notes, summary status, and closing reflection.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "step": {
+          "type": "integer"
+        },
+        "currentStoryIndex": {
+          "type": "integer"
+        },
+        "stories": {
+          "type": "array"
+        },
+        "closingChoice": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "celebrationsEarned": {
+          "type": "array"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "step", "currentStoryIndex", "stories", "closingChoice", "celebrationsEarned", "updatedAt"]
+    },
+    "SayNoKeepFriendshipState": {
+      "title": "SayNoKeepFriendshipState",
+      "description": "Private state for Game 3 (Πες όχι, κράτα τη φιλία) storing scenario round progress, private friendship/self-value scores, notes, and closing phrase.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "step": {
+          "type": "integer"
+        },
+        "activeScenarioIndex": {
+          "type": "integer"
+        },
+        "scenarios": {
+          "type": "array"
+        },
+        "closingPhrase": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "celebrationsEarned": {
+          "type": "array"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "step", "activeScenarioIndex", "scenarios", "closingPhrase", "celebrationsEarned", "updatedAt"]
+    },
+    "WhosOnMyTeamState": {
+      "title": "WhosOnMyTeamState",
+      "description": "Private state for Game 4 (Ποιος είναι στην ομάδα μου;) storing selected 5 NPCs, optional fallback values, 3 reflections, and closing commitment.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "step": {
+          "type": "integer"
+        },
+        "selectedNpcIds": {
+          "type": "array"
+        },
+        "fallbackValues": {
+          "type": "array"
+        },
+        "reflections": {
+          "type": "object"
+        },
+        "closingCommitment": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "celebrationsEarned": {
+          "type": "array"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "step", "selectedNpcIds", "fallbackValues", "reflections", "closingCommitment", "celebrationsEarned", "updatedAt"]
+    },
+    "PlayerQuotesState": {
+      "title": "PlayerQuotesState",
+      "description": "Private state tracking seen quotes, current non-repeating theme cycle quotes, and favorite quotes for a player.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "seenQuoteIds": {
+          "type": "array"
+        },
+        "cycleSeenQuoteIds": {
+          "type": "array"
+        },
+        "favoriteQuoteIds": {
+          "type": "array"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "seenQuoteIds", "cycleSeenQuoteIds", "favoriteQuoteIds", "updatedAt"]
+    },
+    "JarOfRocksState": {
+      "title": "JarOfRocksState",
+      "description": "Private state for Game A (Το βάζο με τις πέτρες) storing player's 4 bigRocks, Round 1 & 2 jar orders, and closing reflection.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "step": { "type": "integer" },
+        "bigRocks": { "type": "array" },
+        "customRock": { "type": "string", "maxLength": 40 },
+        "round1Order": { "type": "array" },
+        "round1OverflowCount": { "type": "integer" },
+        "round2Order": { "type": "array" },
+        "round2AllFit": { "type": "boolean" },
+        "rarestRock": { "type": "string", "maxLength": 40 },
+        "closingNote": { "type": "string", "maxLength": 200 },
+        "celebrationsEarned": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "step", "bigRocks", "customRock", "round1Order", "round1OverflowCount", "round2Order", "round2AllFit", "rarestRock", "closingNote", "celebrationsEarned", "updatedAt"]
+    },
+    "EisenhowerMatrixState": {
+      "title": "EisenhowerMatrixState",
+      "description": "Private state for Game B (Μήτρα Επείγοντος / Σημαντικού) storing up to 20 card placements, optional reasons, and summary reflection.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "step": { "type": "integer" },
+        "placements": { "type": "array" },
+        "desiredBox": { "type": "integer" },
+        "closingNote": { "type": "string", "maxLength": 200 },
+        "celebrationsEarned": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "step", "placements", "desiredBox", "closingNote", "celebrationsEarned", "updatedAt"]
+    },
+    "Pareto8020State": {
+      "title": "Pareto8020State",
+      "description": "Private state for Game C (Ο κανόνας 80/20) storing selected goal, 3 chosen cards, reveal status, and weekly experiment.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "step": { "type": "integer" },
+        "selectedGoalId": { "type": "string", "maxLength": 40 },
+        "selectedCardIds": { "type": "array" },
+        "revealedImpact": { "type": "boolean" },
+        "weeklyExperiment": { "type": "string", "maxLength": 200 },
+        "celebrationsEarned": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "step", "selectedGoalId", "selectedCardIds", "revealedImpact", "weeklyExperiment", "celebrationsEarned", "updatedAt"]
+    },
+    "Hours168State": {
+      "title": "Hours168State",
+      "description": "Private state for Game D (168 ώρες) storing fixed and flexible weekly hour blocks, 2-hour move simulation, and concrete step.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "step": { "type": "integer" },
+        "fixedHours": { "type": "object" },
+        "flexibleHours": { "type": "object" },
+        "moveFrom": { "type": "string", "maxLength": 40 },
+        "moveTo": { "type": "string", "maxLength": 40 },
+        "experimentSimulated": { "type": "boolean" },
+        "concreteStep": { "type": "string", "maxLength": 200 },
+        "celebrationsEarned": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "step", "fixedHours", "flexibleHours", "moveFrom", "moveTo", "experimentSimulated", "concreteStep", "celebrationsEarned", "updatedAt"]
+    },
+    "TwoGoodThingsState": {
+      "title": "TwoGoodThingsState",
+      "description": "Private state for Game E (Δύο καλά πράγματα, μία ώρα) storing choices across 6 time/friendship dilemmas and closing commitment.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "step": { "type": "integer" },
+        "currentDilemmaIndex": { "type": "integer" },
+        "dilemmas": { "type": "array" },
+        "closingCommitment": { "type": "string", "maxLength": 200 },
+        "celebrationsEarned": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "step", "currentDilemmaIndex", "dilemmas", "closingCommitment", "celebrationsEarned", "updatedAt"]
+    },
+    "SuccessCycleState": {
+      "title": "SuccessCycleState",
+      "description": "Private state for Game A (Ο κύκλος της επιτυχίας) storing progress on the 3 NPC stories and optional private personal cycle.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "step": { "type": "integer" },
+        "currentStoryIndex": { "type": "integer" },
+        "stories": { "type": "array" },
+        "ownSituation": { "type": "string", "maxLength": 150 },
+        "ownBelief": { "type": "string", "maxLength": 150 },
+        "ownAction": { "type": "string", "maxLength": 150 },
+        "ownResult": { "type": "string", "maxLength": 150 },
+        "ownCycleSaved": { "type": "boolean" },
+        "celebrationsEarned": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "step", "currentStoryIndex", "stories", "ownSituation", "ownBelief", "ownAction", "ownResult", "ownCycleSaved", "celebrationsEarned", "updatedAt"]
+    },
+    "InnerCriticState": {
+      "title": "InnerCriticState",
+      "description": "Private state for Game B (Ο Εσωτερικός Κριτής) storing 5-round critic size responses and closing self-kindness note.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "step": { "type": "integer" },
+        "currentRound": { "type": "integer" },
+        "criticSize": { "type": "integer" },
+        "roundChoices": { "type": "array" },
+        "completedRounds": { "type": "array" },
+        "mostFrequentPhraseId": { "type": "string", "maxLength": 20 },
+        "friendReplyNote": { "type": "string", "maxLength": 200 },
+        "celebrationsEarned": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "step", "currentRound", "criticSize", "roundChoices", "completedRounds", "mostFrequentPhraseId", "friendReplyNote", "celebrationsEarned", "updatedAt"]
+    },
+    "FailureLabState": {
+      "title": "FailureLabState",
+      "description": "Private state for Game C (Εργαστήριο αποτυχιών) tracking total debriefs, daily XP-capped debrief count, and earned milestones.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "totalDebriefs": { "type": "integer" },
+        "dailyDebriefDate": { "type": "string", "maxLength": 12 },
+        "dailyDebriefCount": { "type": "integer" },
+        "celebrationsEarned": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "totalDebriefs", "dailyDebriefDate", "dailyDebriefCount", "celebrationsEarned", "updatedAt"]
+    },
+    "FailureLabLesson": {
+      "title": "FailureLabLesson",
+      "description": "Private saved lesson snapshot from Game C (Εργαστήριο αποτυχιών) stored in the player's Library tab.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mode": { "type": "string", "enum": ["custom", "scenario"] },
+        "situation": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "facts": { "type": "string", "minLength": 1, "maxLength": 250 },
+        "controlNote": { "type": "string", "minLength": 1, "maxLength": 250 },
+        "nextStep": { "type": "string", "minLength": 1, "maxLength": 250 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "id", "mode", "situation", "facts", "controlNote", "nextStep", "createdAt"]
+    },
+    "HowToTellBadNewsState": {
+      "title": "HowToTellBadNewsState",
+      "description": "Private state for Game D (Πώς να πω τα άσχημα νέα) storing NPC parent personality, 3 scenarios, private trust/feeling scores, and reflections.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "step": { "type": "integer" },
+        "parentPersonality": { "type": "string", "maxLength": 20 },
+        "activeScenarioIndex": { "type": "integer" },
+        "scenarios": { "type": "array" },
+        "closingNote": { "type": "string", "maxLength": 200 },
+        "celebrationsEarned": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "step", "parentPersonality", "activeScenarioIndex", "scenarios", "closingNote", "celebrationsEarned", "updatedAt"]
+    },
+    "RelationshipAccountsState": {
+      "title": "RelationshipAccountsState",
+      "description": "Private state for Feature A (Ο λογαριασμός των σχέσεων) tracking total actions, personal best overall score, weekly 8-week trend snapshots, and earned celebrations.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "firstUsed": { "type": "boolean" },
+        "totalActionsLogged": { "type": "integer" },
+        "bestOverallScore": { "type": "integer" },
+        "apologyOrHonestDone": { "type": "boolean" },
+        "weeklySnapshots": { "type": "array" },
+        "celebrationsEarned": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "firstUsed", "totalActionsLogged", "bestOverallScore", "apologyOrHonestDone", "weeklySnapshots", "celebrationsEarned", "updatedAt"]
+    },
+    "EnergyBarsState": {
+      "title": "EnergyBarsState",
+      "description": "Private state for Feature B (Οι μπάρες ενέργειας) tracking first usage, completed end-of-day reflections, and earned celebrations.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "firstUsed": { "type": "boolean" },
+        "completedDaysCount": { "type": "integer" },
+        "celebrationsEarned": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "firstUsed", "completedDaysCount", "celebrationsEarned", "updatedAt"]
+    },
+    "BarsDashboardState": {
+      "title": "BarsDashboardState",
+      "description": "Private state for Feature C (Όλες οι μπάρες μαζί) tracking first visit, optional reflection note, and earned celebrations.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "firstUsed": { "type": "boolean" },
+        "reflectionNote": { "type": "string", "maxLength": 200 },
+        "celebrationsEarned": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "firstUsed", "reflectionNote", "celebrationsEarned", "updatedAt"]
+    },
+    "WhatIfSimulatorState": {
+      "title": "WhatIfSimulatorState",
+      "description": "Private state for Feature D (Τι θα γινόταν αν;) tracking first usage, trial count, and earned celebrations.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "firstUsed": { "type": "boolean" },
+        "triedCount": { "type": "integer" },
+        "celebrationsEarned": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "firstUsed", "triedCount", "celebrationsEarned", "updatedAt"]
+    },
+    "BarPerson": {
+      "title": "BarPerson",
+      "description": "Private NPC person in a player's relationship accounts (name, role, avatar, score 0..100).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "role": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "avatar": { "type": "object" },
+        "score": { "type": "integer" },
+        "importedFromFriendId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "id", "name", "role", "avatar", "score", "importedFromFriendId", "createdAt", "updatedAt"]
+    },
+    "BarLogEntry": {
+      "title": "BarLogEntry",
+      "description": "Private logged relationship or energy action entry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kind": { "type": "string", "enum": ["relationship", "energy"] },
+        "date": { "type": "string", "maxLength": 12 },
+        "personId": { "type": "string", "maxLength": 128 },
+        "personName": { "type": "string", "maxLength": 50 },
+        "actionId": { "type": "string", "maxLength": 20 },
+        "actionTitle": { "type": "string", "maxLength": 120 },
+        "points": { "type": "integer" },
+        "energyDeltas": { "type": "object" },
+        "presenceChoice": { "type": "string", "maxLength": 40 },
+        "feelingChoice": { "type": "string", "maxLength": 30 },
+        "note": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "id", "kind", "date", "personId", "personName", "actionId", "actionTitle", "points", "energyDeltas", "presenceChoice", "feelingChoice", "note", "createdAt"]
+    },
+    "EnergyDayState": {
+      "title": "EnergyDayState",
+      "description": "Private daily state for the 4 energy bars (Σώμα, Νους, Συναισθήματα, Νόημα), morning sleep check-in, and end-of-day tomorrow focus.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "maxLength": 12 },
+        "sleepChoice": { "type": "string", "maxLength": 20 },
+        "body": { "type": "integer" },
+        "mind": { "type": "integer" },
+        "emotion": { "type": "integer" },
+        "meaning": { "type": "integer" },
+        "tomorrowFocus": { "type": "string", "maxLength": 20 },
+        "eodCompleted": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "date", "sleepChoice", "body", "mind", "emotion", "meaning", "tomorrowFocus", "eodCompleted", "updatedAt"]
+    },
+    "BarPlanItem": {
+      "title": "BarPlanItem",
+      "description": "Private 'Θα το κάνω' planned item created in the What-if simulator.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kind": { "type": "string", "enum": ["relationship", "energy"] },
+        "actionId": { "type": "string", "maxLength": 20 },
+        "actionTitle": { "type": "string", "maxLength": 120 },
+        "personId": { "type": "string", "maxLength": 128 },
+        "personName": { "type": "string", "maxLength": 50 },
+        "whyText": { "type": "string", "maxLength": 200 },
+        "done": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "id", "kind", "actionId", "actionTitle", "personId", "personName", "whyText", "done", "createdAt"]
+    },
+    "ThreeCirclesState": {
+      "title": "ThreeCirclesState",
+      "description": "Private state for Game A (Τρεις κύκλοι) storing 20 sorted worry cards, picked concern card, and optional small step note.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "step": { "type": "integer" },
+        "placements": { "type": "array" },
+        "pickedConcernCardId": { "type": "integer" },
+        "smallStepNote": { "type": "string", "maxLength": 200 },
+        "celebrationsEarned": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "step", "placements", "pickedConcernCardId", "smallStepNote", "celebrationsEarned", "updatedAt"]
+    },
+    "StateBreakerState": {
+      "title": "StateBreakerState",
+      "description": "Private state for Game B (State Breaker) tracking total runs, daily XP-capped run count, and earned milestones.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "totalRuns": { "type": "integer" },
+        "dailyDate": { "type": "string", "maxLength": 12 },
+        "dailyXpRuns": { "type": "integer" },
+        "celebrationsEarned": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "totalRuns", "dailyDate", "dailyXpRuns", "celebrationsEarned", "updatedAt"]
+    },
+    "StateBreakerRun": {
+      "title": "StateBreakerRun",
+      "description": "Private run log in State Breaker (date, tool, before/after scores, optional focus note).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "maxLength": 12 },
+        "tool": { "type": "string", "maxLength": 30 },
+        "beforeScore": { "type": "integer" },
+        "afterScore": { "type": "integer" },
+        "focusNote": { "type": "string", "maxLength": 150 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "id", "date", "tool", "beforeScore", "afterScore", "focusNote", "createdAt"]
+    },
+    "WhatDoINeedState": {
+      "title": "WhatDoINeedState",
+      "description": "Private state for Game C (Τι χρειάζομαι;) storing 12 situation answers, 3 reflections, and last 3 result snapshots.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "step": { "type": "integer" },
+        "currentQuestionIndex": { "type": "integer" },
+        "answers": { "type": "array" },
+        "reflections": { "type": "object" },
+        "recentResults": { "type": "array" },
+        "celebrationsEarned": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "step", "currentQuestionIndex", "answers", "reflections", "recentResults", "celebrationsEarned", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/players/{userId}": {
+      "schema": {
+        "$ref": "#/entities/PlayerProfile"
+      },
+      "description": "Private root document for a single player's profile, avatar, and XP."
+    },
+    "/players/{userId}/games/my_criteria": {
+      "schema": {
+        "$ref": "#/entities/MyCriteriaState"
+      },
+      "description": "Private state for Game 1 (Τα κριτήριά μου) owned exclusively by userId."
+    },
+    "/players/{userId}/games/mirror_or_warning": {
+      "schema": {
+        "$ref": "#/entities/MirrorOrWarningState"
+      },
+      "description": "Private state for Game 2 (Καθρέφτης ή προειδοποίηση) owned exclusively by userId."
+    },
+    "/players/{userId}/games/say_no_keep_friendship": {
+      "schema": {
+        "$ref": "#/entities/SayNoKeepFriendshipState"
+      },
+      "description": "Private state for Game 3 (Πες όχι, κράτα τη φιλία) owned exclusively by userId."
+    },
+    "/players/{userId}/games/whos_on_my_team": {
+      "schema": {
+        "$ref": "#/entities/WhosOnMyTeamState"
+      },
+      "description": "Private state for Game 4 (Ποιος είναι στην ομάδα μου;) owned exclusively by userId."
+    },
+    "/players/{userId}/games/jar_of_rocks": {
+      "schema": {
+        "$ref": "#/entities/JarOfRocksState"
+      },
+      "description": "Private state for Game A (Το βάζο με τις πέτρες) owned exclusively by userId."
+    },
+    "/players/{userId}/games/eisenhower_matrix": {
+      "schema": {
+        "$ref": "#/entities/EisenhowerMatrixState"
+      },
+      "description": "Private state for Game B (Μήτρα Επείγοντος / Σημαντικού) owned exclusively by userId."
+    },
+    "/players/{userId}/games/pareto_80_20": {
+      "schema": {
+        "$ref": "#/entities/Pareto8020State"
+      },
+      "description": "Private state for Game C (Ο κανόνας 80/20) owned exclusively by userId."
+    },
+    "/players/{userId}/games/hours_168": {
+      "schema": {
+        "$ref": "#/entities/Hours168State"
+      },
+      "description": "Private state for Game D (168 ώρες) owned exclusively by userId."
+    },
+    "/players/{userId}/games/two_good_things": {
+      "schema": {
+        "$ref": "#/entities/TwoGoodThingsState"
+      },
+      "description": "Private state for Game E (Δύο καλά πράγματα, μία ώρα) owned exclusively by userId."
+    },
+    "/players/{userId}/games/success_cycle": {
+      "schema": {
+        "$ref": "#/entities/SuccessCycleState"
+      },
+      "description": "Private state for Game A (Ο κύκλος της επιτυχίας) owned exclusively by userId."
+    },
+    "/players/{userId}/games/inner_critic": {
+      "schema": {
+        "$ref": "#/entities/InnerCriticState"
+      },
+      "description": "Private state for Game B (Ο Εσωτερικός Κριτής) owned exclusively by userId."
+    },
+    "/players/{userId}/games/failure_lab": {
+      "schema": {
+        "$ref": "#/entities/FailureLabState"
+      },
+      "description": "Private state for Game C (Εργαστήριο αποτυχιών) owned exclusively by userId."
+    },
+    "/players/{userId}/games/how_to_tell_bad_news": {
+      "schema": {
+        "$ref": "#/entities/HowToTellBadNewsState"
+      },
+      "description": "Private state for Game D (Πώς να πω τα άσχημα νέα) owned exclusively by userId."
+    },
+    "/players/{userId}/games/relationship_accounts": {
+      "schema": { "$ref": "#/entities/RelationshipAccountsState" },
+      "description": "Private state for Feature A (Ο λογαριασμός των σχέσεων) owned exclusively by userId."
+    },
+    "/players/{userId}/games/energy_bars": {
+      "schema": { "$ref": "#/entities/EnergyBarsState" },
+      "description": "Private state for Feature B (Οι μπάρες ενέργειας) owned exclusively by userId."
+    },
+    "/players/{userId}/games/bars_dashboard": {
+      "schema": { "$ref": "#/entities/BarsDashboardState" },
+      "description": "Private state for Feature C (Όλες οι μπάρες μαζί) owned exclusively by userId."
+    },
+    "/players/{userId}/games/what_if_simulator": {
+      "schema": { "$ref": "#/entities/WhatIfSimulatorState" },
+      "description": "Private state for Feature D (Τι θα γινόταν αν;) owned exclusively by userId."
+    },
+    "/players/{userId}/games/quotes_state": {
+      "schema": {
+        "$ref": "#/entities/PlayerQuotesState"
+      },
+      "description": "Private quote history and favorites owned exclusively by userId."
+    },
+    "/players/{userId}/npcFriends/{friendId}": {
+      "schema": {
+        "$ref": "#/entities/NpcFriend"
+      },
+      "description": "Private NPC friend characters, ratings, and situation responses created by userId."
+    },
+    "/players/{userId}/library/{cardId}": {
+      "schema": {
+        "$ref": "#/entities/LibraryCard"
+      },
+      "description": "Private milestone snapshot cards saved to the player's Library."
+    },
+    "/players/{userId}/lessons/{lessonId}": {
+      "schema": {
+        "$ref": "#/entities/FailureLabLesson"
+      },
+      "description": "Private lessons saved from Failure Lab to the player's Library tab."
+    },
+    "/players/{userId}/barPeople/{personId}": {
+      "schema": { "$ref": "#/entities/BarPerson" },
+      "description": "Private NPC people added to Relationship Accounts by userId."
+    },
+    "/players/{userId}/barLogs/{logId}": {
+      "schema": { "$ref": "#/entities/BarLogEntry" },
+      "description": "Private relationship and energy logged actions owned exclusively by userId."
+    },
+    "/players/{userId}/energyDays/{dateId}": {
+      "schema": { "$ref": "#/entities/EnergyDayState" },
+      "description": "Private daily energy bars and sleep/EOD reflections owned exclusively by userId."
+    },
+    "/players/{userId}/barPlans/{planId}": {
+      "schema": { "$ref": "#/entities/BarPlanItem" },
+      "description": "Private 'Θα το κάνω' planned actions from What-If simulator owned exclusively by userId."
+    },
+    "/players/{userId}/games/three_circles": {
+      "schema": { "$ref": "#/entities/ThreeCirclesState" },
+      "description": "Private state for Game A (Τρεις κύκλοι) owned exclusively by userId."
+    },
+    "/players/{userId}/games/state_breaker": {
+      "schema": { "$ref": "#/entities/StateBreakerState" },
+      "description": "Private state for Game B (State Breaker) owned exclusively by userId."
+    },
+    "/players/{userId}/games/what_do_i_need": {
+      "schema": { "$ref": "#/entities/WhatDoINeedState" },
+      "description": "Private state for Game C (Τι χρειάζομαι;) owned exclusively by userId."
+    },
+    "/players/{userId}/stateBreakerRuns/{runId}": {
+      "schema": { "$ref": "#/entities/StateBreakerRun" },
+      "description": "Private recent State Breaker runs owned exclusively by userId."
+    },
+    "/invitedEmails/{emailId}": {
+      "schema": {
+        "$ref": "#/entities/InvitedEmail"
+      },
+      "description": "Allow-list of invited Google email addresses (lowercase email as document ID)."
+    }
+  }
+}
+

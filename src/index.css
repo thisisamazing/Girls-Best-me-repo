@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Rubik', system-ui, -apple-system, sans-serif;
+    --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: #FAF8F5;
+    color: #1C1917;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes bestme-dance {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  20% {
+    transform: translateY(-10px) rotate(-6deg) scale(1.04);
+  }
+  45% {
+    transform: translateY(0) rotate(5deg) scale(0.98);
+  }
+  70% {
+    transform: translateY(-12px) rotate(6deg) scale(1.05);
+  }
+  85% {
+    transform: translateY(-3px) rotate(-3deg) scale(1.01);
+  }
+}
+
+@keyframes bestme-confetti-fall {
+  0% {
+    transform: translateY(-24px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(280px) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+@keyframes bestme-firework {
+  0% {
+    transform: scale(0.2);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(1.15);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.animate-bestme-dance {
+  animation: bestme-dance 1.15s ease-in-out infinite;
+}
+
+.animate-bestme-confetti {
+  animation: bestme-confetti-fall 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-bestme-firework {
+  animation: bestme-firework 1.6s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bestme-dance,
+  .animate-bestme-confetti,
+  .animate-bestme-firework {
+    animation: none !important;
+  }
+}

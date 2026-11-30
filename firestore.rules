@@ -1,0 +1,1289 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Helper Primitives ---
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidEmailId(emailId) {
+      return emailId is string
+        && emailId.size() >= 5
+        && emailId.size() <= 120
+        && emailId.matches('^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email is string;
+    }
+
+    // Bootstrapped organizer email who manages the invite allow-list (cannot read other players' private data)
+    function isOrganizer() {
+      return isSignedIn() && request.auth.token.email.lower() == 'nkatribouzas@gmail.com';
+    }
+
+    // Invite-only gate: user must be the organizer or explicitly listed in /invitedEmails
+    function isInvited() {
+      return isSignedIn() && (
+        isOrganizer() ||
+        exists(/databases/$(database)/documents/invitedEmails/$(request.auth.token.email.lower()))
+      );
+    }
+
+    function isOwner(userId) {
+      return isInvited() && request.auth.uid == userId;
+    }
+
+    function ownsParentPlayer(userId) {
+      return isOwner(userId)
+        && exists(/databases/$(database)/documents/players/$(userId))
+        && get(/databases/$(database)/documents/players/$(userId)).data.uid == request.auth.uid;
+    }
+
+    // --- Validation Blueprints ---
+
+    function isValidAvatar(av) {
+      return av is map
+        && av.keys().hasAll(['skinTone', 'hairStyle', 'hairColor', 'eyeStyle', 'outfit', 'outfitColor', 'shoes', 'shoesColor', 'accessory'])
+        && av.keys().hasOnly(['skinTone', 'hairStyle', 'hairColor', 'eyeStyle', 'outfit', 'outfitColor', 'shoes', 'shoesColor', 'accessory'])
+        && av.skinTone is string && av.skinTone.size() >= 1 && av.skinTone.size() <= 30
+        && av.hairStyle is string && av.hairStyle.size() >= 1 && av.hairStyle.size() <= 30
+        && av.hairColor is string && av.hairColor.size() >= 1 && av.hairColor.size() <= 30
+        && av.eyeStyle is string && av.eyeStyle.size() >= 1 && av.eyeStyle.size() <= 30
+        && av.outfit is string && av.outfit.size() >= 1 && av.outfit.size() <= 30
+        && av.outfitColor is string && av.outfitColor.size() >= 1 && av.outfitColor.size() <= 30
+        && av.shoes is string && av.shoes.size() >= 1 && av.shoes.size() <= 30
+        && av.shoesColor is string && av.shoesColor.size() >= 1 && av.shoesColor.size() <= 30
+        && av.accessory is string && av.accessory.size() >= 1 && av.accessory.size() <= 30;
+    }
+
+    function isValidPlayer(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'displayName', 'xp', 'level', 'avatar',
+          'helpSeenGames', 'completedGames', 'closingCommitment', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'xp', 'level', 'avatar',
+          'helpSeenGames', 'completedGames', 'closingCommitment', 'createdAt', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid.size() <= 128
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 60
+        && data.xp is int && data.xp >= 0 && data.xp <= 100000
+        && data.level is int && data.level >= 1 && data.level <= 100
+        && isValidAvatar(data.avatar)
+        && data.helpSeenGames is list && data.helpSeenGames.size() <= 20
+        && (data.helpSeenGames.size() == 0 || (data.helpSeenGames[0] is string && data.helpSeenGames[0].size() <= 40))
+        && data.completedGames is list && data.completedGames.size() <= 20
+        && (data.completedGames.size() == 0 || (data.completedGames[0] is string && data.completedGames[0].size() <= 40))
+        && data.closingCommitment is string && data.closingCommitment.size() <= 500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidReflections(reflections) {
+      return reflections is map
+        && reflections.keys().hasAll(['q1', 'q2', 'q3'])
+        && reflections.keys().hasOnly(['q1', 'q2', 'q3'])
+        && reflections.q1 is string && reflections.q1.size() <= 600
+        && reflections.q2 is string && reflections.q2.size() <= 600
+        && reflections.q3 is string && reflections.q3.size() <= 600;
+    }
+
+    function isValidMyCriteria(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'step', 'selectedValues', 'reflections',
+          'closingCommitment', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'step', 'selectedValues', 'reflections',
+          'closingCommitment', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid.size() <= 128
+        && data.step is int && data.step >= 1 && data.step <= 7
+        && data.selectedValues is list && data.selectedValues.size() <= 5
+        && (data.selectedValues.size() == 0 || (data.selectedValues[0] is string && data.selectedValues[0].size() <= 40))
+        && isValidReflections(data.reflections)
+        && data.closingCommitment is string && data.closingCommitment.size() <= 500
+        && data.celebrationsEarned is list && data.celebrationsEarned.size() <= 10
+        && (data.celebrationsEarned.size() == 0 || (data.celebrationsEarned[0] is string && data.celebrationsEarned[0].size() <= 40))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMirrorOrWarning(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'step', 'currentStoryIndex', 'stories',
+          'closingChoice', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'step', 'currentStoryIndex', 'stories',
+          'closingChoice', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid.size() <= 128
+        && data.step is int && data.step >= 1 && data.step <= 3
+        && data.currentStoryIndex is int && data.currentStoryIndex >= 0 && data.currentStoryIndex <= 5
+        && data.stories is list && data.stories.size() >= 1 && data.stories.size() <= 6
+        && data.stories[0] is map
+        && data.stories[0].keys().hasAll(['storyId', 'choice', 'dependsOnNote', 'reflectionNote', 'revealed', 'completed'])
+        && data.stories[0].keys().hasOnly(['storyId', 'choice', 'dependsOnNote', 'reflectionNote', 'revealed', 'completed'])
+        && data.stories[0].storyId is int && data.stories[0].storyId >= 1 && data.stories[0].storyId <= 6
+        && data.stories[0].choice is string && data.stories[0].choice.size() <= 20
+        && data.stories[0].dependsOnNote is string && data.stories[0].dependsOnNote.size() <= 200
+        && data.stories[0].reflectionNote is string && data.stories[0].reflectionNote.size() <= 300
+        && data.stories[0].revealed is bool
+        && data.stories[0].completed is bool
+        && data.closingChoice is string && data.closingChoice.size() <= 200
+        && data.celebrationsEarned is list && data.celebrationsEarned.size() <= 15
+        && (data.celebrationsEarned.size() == 0 || (data.celebrationsEarned[0] is string && data.celebrationsEarned[0].size() <= 40))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSayNoGame(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'step', 'activeScenarioIndex', 'scenarios',
+          'closingPhrase', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'step', 'activeScenarioIndex', 'scenarios',
+          'closingPhrase', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid.size() <= 128
+        && data.step is int && data.step >= 1 && data.step <= 3
+        && data.activeScenarioIndex is int && data.activeScenarioIndex >= 0 && data.activeScenarioIndex <= 2
+        && data.scenarios is list && data.scenarios.size() >= 1 && data.scenarios.size() <= 3
+        && data.scenarios[0] is map
+        && data.scenarios[0].keys().hasAll([
+          'scenarioId', 'currentRound', 'friendshipScore', 'selfValueScore',
+          'selectedReplies', 'reflectionNote', 'completed', 'retriedCount'
+        ])
+        && data.scenarios[0].keys().hasOnly([
+          'scenarioId', 'currentRound', 'friendshipScore', 'selfValueScore',
+          'selectedReplies', 'reflectionNote', 'completed', 'retriedCount'
+        ])
+        && data.scenarios[0].scenarioId is int && data.scenarios[0].scenarioId >= 1 && data.scenarios[0].scenarioId <= 3
+        && data.scenarios[0].currentRound is int && data.scenarios[0].currentRound >= 0 && data.scenarios[0].currentRound <= 3
+        && data.scenarios[0].friendshipScore is int && data.scenarios[0].friendshipScore >= 0 && data.scenarios[0].friendshipScore <= 10
+        && data.scenarios[0].selfValueScore is int && data.scenarios[0].selfValueScore >= 0 && data.scenarios[0].selfValueScore <= 10
+        && data.scenarios[0].selectedReplies is list && data.scenarios[0].selectedReplies.size() <= 3
+        && (data.scenarios[0].selectedReplies.size() == 0 || (data.scenarios[0].selectedReplies[0] is string && data.scenarios[0].selectedReplies[0].size() <= 20))
+        && data.scenarios[0].reflectionNote is string && data.scenarios[0].reflectionNote.size() <= 300
+        && data.scenarios[0].completed is bool
+        && data.scenarios[0].retriedCount is int && data.scenarios[0].retriedCount >= 0 && data.scenarios[0].retriedCount <= 50
+        && data.closingPhrase is string && data.closingPhrase.size() <= 200
+        && data.celebrationsEarned is list && data.celebrationsEarned.size() <= 15
+        && (data.celebrationsEarned.size() == 0 || (data.celebrationsEarned[0] is string && data.celebrationsEarned[0].size() <= 40))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTeamReflections(reflections) {
+      return reflections is map
+        && reflections.keys().hasAll(['q1', 'q2', 'q3'])
+        && reflections.keys().hasOnly(['q1', 'q2', 'q3'])
+        && reflections.q1 is string && reflections.q1.size() <= 400
+        && reflections.q2 is string && reflections.q2.size() <= 400
+        && reflections.q3 is string && reflections.q3.size() <= 400;
+    }
+
+    function isValidWhosOnMyTeam(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'step', 'selectedNpcIds', 'fallbackValues',
+          'reflections', 'closingCommitment', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'step', 'selectedNpcIds', 'fallbackValues',
+          'reflections', 'closingCommitment', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid.size() <= 128
+        && data.step is int && data.step >= 1 && data.step <= 3
+        && data.selectedNpcIds is list && data.selectedNpcIds.size() <= 5
+        && (data.selectedNpcIds.size() == 0 || (data.selectedNpcIds[0] is string && data.selectedNpcIds[0].size() <= 40))
+        && data.fallbackValues is list && data.fallbackValues.size() <= 5
+        && (data.fallbackValues.size() == 0 || (data.fallbackValues[0] is string && data.fallbackValues[0].size() <= 40))
+        && isValidTeamReflections(data.reflections)
+        && data.closingCommitment is string && data.closingCommitment.size() <= 200
+        && data.celebrationsEarned is list && data.celebrationsEarned.size() <= 10
+        && (data.celebrationsEarned.size() == 0 || (data.celebrationsEarned[0] is string && data.celebrationsEarned[0].size() <= 40))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidQuotesState(data, userId) {
+      return data.keys().hasAll(['uid', 'seenQuoteIds', 'cycleSeenQuoteIds', 'favoriteQuoteIds', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'seenQuoteIds', 'cycleSeenQuoteIds', 'favoriteQuoteIds', 'updatedAt'])
+        && data.uid is string && data.uid == userId && data.uid.size() <= 128
+        && data.seenQuoteIds is list && data.seenQuoteIds.size() <= 200
+        && (data.seenQuoteIds.size() == 0 || (data.seenQuoteIds[0] is int && data.seenQuoteIds[0] >= 1 && data.seenQuoteIds[0] <= 1000))
+        && data.cycleSeenQuoteIds is list && data.cycleSeenQuoteIds.size() <= 200
+        && (data.cycleSeenQuoteIds.size() == 0 || (data.cycleSeenQuoteIds[0] is int && data.cycleSeenQuoteIds[0] >= 1 && data.cycleSeenQuoteIds[0] <= 1000))
+        && data.favoriteQuoteIds is list && data.favoriteQuoteIds.size() <= 200
+        && (data.favoriteQuoteIds.size() == 0 || (data.favoriteQuoteIds[0] is int && data.favoriteQuoteIds[0] >= 1 && data.favoriteQuoteIds[0] <= 1000))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidJarOfRocks(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'step', 'bigRocks', 'customRock', 'round1Order', 'round1OverflowCount',
+          'round2Order', 'round2AllFit', 'rarestRock', 'closingNote', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'step', 'bigRocks', 'customRock', 'round1Order', 'round1OverflowCount',
+          'round2Order', 'round2AllFit', 'rarestRock', 'closingNote', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid.size() <= 128
+        && data.step is int && data.step >= 1 && data.step <= 4
+        && data.bigRocks is list && data.bigRocks.size() <= 4
+        && (data.bigRocks.size() == 0 || (data.bigRocks[0] is string && data.bigRocks[0].size() <= 40))
+        && data.customRock is string && data.customRock.size() <= 40
+        && data.round1Order is list && data.round1Order.size() <= 13
+        && (data.round1Order.size() == 0 || (data.round1Order[0] is string && data.round1Order[0].size() <= 50))
+        && data.round1OverflowCount is int && data.round1OverflowCount >= 0 && data.round1OverflowCount <= 13
+        && data.round2Order is list && data.round2Order.size() <= 13
+        && (data.round2Order.size() == 0 || (data.round2Order[0] is string && data.round2Order[0].size() <= 50))
+        && data.round2AllFit is bool
+        && data.rarestRock is string && data.rarestRock.size() <= 40
+        && data.closingNote is string && data.closingNote.size() <= 200
+        && data.celebrationsEarned is list && data.celebrationsEarned.size() <= 10
+        && (data.celebrationsEarned.size() == 0 || (data.celebrationsEarned[0] is string && data.celebrationsEarned[0].size() <= 40))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidEisenhowerMatrix(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'step', 'placements', 'desiredBox', 'closingNote', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'step', 'placements', 'desiredBox', 'closingNote', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid.size() <= 128
+        && data.step is int && data.step >= 1 && data.step <= 3
+        && data.placements is list && data.placements.size() <= 20
+        && (data.placements.size() == 0 || (
+          data.placements[0] is map
+          && data.placements[0].keys().hasAll(['cardId', 'box', 'reason', 'dependsNote'])
+          && data.placements[0].keys().hasOnly(['cardId', 'box', 'reason', 'dependsNote'])
+          && data.placements[0].cardId is int && data.placements[0].cardId >= 1 && data.placements[0].cardId <= 20
+          && data.placements[0].box is int && data.placements[0].box >= 1 && data.placements[0].box <= 4
+          && data.placements[0].reason is string && data.placements[0].reason.size() <= 60
+          && data.placements[0].dependsNote is string && data.placements[0].dependsNote.size() <= 150
+        ))
+        && data.desiredBox is int && data.desiredBox >= 0 && data.desiredBox <= 4
+        && data.closingNote is string && data.closingNote.size() <= 200
+        && data.celebrationsEarned is list && data.celebrationsEarned.size() <= 10
+        && (data.celebrationsEarned.size() == 0 || (data.celebrationsEarned[0] is string && data.celebrationsEarned[0].size() <= 40))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPareto8020(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'step', 'selectedGoalId', 'selectedCardIds', 'revealedImpact',
+          'weeklyExperiment', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'step', 'selectedGoalId', 'selectedCardIds', 'revealedImpact',
+          'weeklyExperiment', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid.size() <= 128
+        && data.step is int && data.step >= 1 && data.step <= 4
+        && data.selectedGoalId is string && data.selectedGoalId.size() <= 40
+        && data.selectedCardIds is list && data.selectedCardIds.size() <= 3
+        && (data.selectedCardIds.size() == 0 || (data.selectedCardIds[0] is string && data.selectedCardIds[0].size() <= 40))
+        && data.revealedImpact is bool
+        && data.weeklyExperiment is string && data.weeklyExperiment.size() <= 200
+        && data.celebrationsEarned is list && data.celebrationsEarned.size() <= 10
+        && (data.celebrationsEarned.size() == 0 || (data.celebrationsEarned[0] is string && data.celebrationsEarned[0].size() <= 40))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidHours168Fixed(fixed) {
+      return fixed is map
+        && fixed.keys().hasAll(['sleep', 'school', 'commute', 'mealsCare', 'activities'])
+        && fixed.keys().hasOnly(['sleep', 'school', 'commute', 'mealsCare', 'activities'])
+        && fixed.sleep is int && fixed.sleep >= 0 && fixed.sleep <= 168
+        && fixed.school is int && fixed.school >= 0 && fixed.school <= 168
+        && fixed.commute is int && fixed.commute >= 0 && fixed.commute <= 168
+        && fixed.mealsCare is int && fixed.mealsCare >= 0 && fixed.mealsCare <= 168
+        && fixed.activities is int && fixed.activities >= 0 && fixed.activities <= 168;
+    }
+
+    function isValidHours168Flexible(flex) {
+      return flex is map
+        && flex.keys().hasAll(['study', 'friends', 'socialMedia', 'family', 'hobby', 'rest'])
+        && flex.keys().hasOnly(['study', 'friends', 'socialMedia', 'family', 'hobby', 'rest'])
+        && flex.study is int && flex.study >= 0 && flex.study <= 168
+        && flex.friends is int && flex.friends >= 0 && flex.friends <= 168
+        && flex.socialMedia is int && flex.socialMedia >= 0 && flex.socialMedia <= 168
+        && flex.family is int && flex.family >= 0 && flex.family <= 168
+        && flex.hobby is int && flex.hobby >= 0 && flex.hobby <= 168
+        && flex.rest is int && flex.rest >= 0 && flex.rest <= 168;
+    }
+
+    function isValidHours168(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'step', 'fixedHours', 'flexibleHours', 'moveFrom', 'moveTo',
+          'experimentSimulated', 'concreteStep', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'step', 'fixedHours', 'flexibleHours', 'moveFrom', 'moveTo',
+          'experimentSimulated', 'concreteStep', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid.size() <= 128
+        && data.step is int && data.step >= 1 && data.step <= 3
+        && isValidHours168Fixed(data.fixedHours)
+        && isValidHours168Flexible(data.flexibleHours)
+        && data.moveFrom is string && data.moveFrom.size() <= 40
+        && data.moveTo is string && data.moveTo.size() <= 40
+        && data.experimentSimulated is bool
+        && data.concreteStep is string && data.concreteStep.size() <= 200
+        && data.celebrationsEarned is list && data.celebrationsEarned.size() <= 10
+        && (data.celebrationsEarned.size() == 0 || (data.celebrationsEarned[0] is string && data.celebrationsEarned[0].size() <= 40))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTwoGoodThings(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'step', 'currentDilemmaIndex', 'dilemmas', 'closingCommitment',
+          'celebrationsEarned', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'step', 'currentDilemmaIndex', 'dilemmas', 'closingCommitment',
+          'celebrationsEarned', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid.size() <= 128
+        && data.step is int && data.step >= 1 && data.step <= 3
+        && data.currentDilemmaIndex is int && data.currentDilemmaIndex >= 0 && data.currentDilemmaIndex <= 5
+        && data.dilemmas is list && data.dilemmas.size() >= 1 && data.dilemmas.size() <= 6
+        && data.dilemmas[0] is map
+        && data.dilemmas[0].keys().hasAll(['dilemmaId', 'chosenOptionId', 'servedValueId', 'note', 'completed'])
+        && data.dilemmas[0].keys().hasOnly(['dilemmaId', 'chosenOptionId', 'servedValueId', 'note', 'completed'])
+        && data.dilemmas[0].dilemmaId is int && data.dilemmas[0].dilemmaId >= 1 && data.dilemmas[0].dilemmaId <= 6
+        && data.dilemmas[0].chosenOptionId is string && data.dilemmas[0].chosenOptionId.size() <= 30
+        && data.dilemmas[0].servedValueId is string && data.dilemmas[0].servedValueId.size() <= 40
+        && data.dilemmas[0].note is string && data.dilemmas[0].note.size() <= 200
+        && data.dilemmas[0].completed is bool
+        && data.closingCommitment is string && data.closingCommitment.size() <= 200
+        && data.celebrationsEarned is list && data.celebrationsEarned.size() <= 15
+        && (data.celebrationsEarned.size() == 0 || (data.celebrationsEarned[0] is string && data.celebrationsEarned[0].size() <= 40))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSuccessCycle(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'step', 'currentStoryIndex', 'stories',
+          'ownSituation', 'ownBelief', 'ownAction', 'ownResult',
+          'ownCycleSaved', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'step', 'currentStoryIndex', 'stories',
+          'ownSituation', 'ownBelief', 'ownAction', 'ownResult',
+          'ownCycleSaved', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid.size() <= 128
+        && data.step is int && data.step >= 1 && data.step <= 3
+        && data.currentStoryIndex is int && data.currentStoryIndex >= 0 && data.currentStoryIndex <= 2
+        && data.stories is list && data.stories.size() >= 1 && data.stories.size() <= 3
+        && data.stories[0] is map
+        && data.stories[0].keys().hasAll(['storyId', 'beliefFound', 'actionFound', 'chosenBeliefId', 'completed'])
+        && data.stories[0].keys().hasOnly(['storyId', 'beliefFound', 'actionFound', 'chosenBeliefId', 'completed'])
+        && data.stories[0].storyId is int && data.stories[0].storyId >= 1 && data.stories[0].storyId <= 3
+        && data.stories[0].beliefFound is bool
+        && data.stories[0].actionFound is bool
+        && data.stories[0].chosenBeliefId is string && data.stories[0].chosenBeliefId.size() <= 30
+        && data.stories[0].completed is bool
+        && data.ownSituation is string && data.ownSituation.size() <= 150
+        && data.ownBelief is string && data.ownBelief.size() <= 150
+        && data.ownAction is string && data.ownAction.size() <= 150
+        && data.ownResult is string && data.ownResult.size() <= 150
+        && data.ownCycleSaved is bool
+        && data.celebrationsEarned is list && data.celebrationsEarned.size() <= 15
+        && (data.celebrationsEarned.size() == 0 || (data.celebrationsEarned[0] is string && data.celebrationsEarned[0].size() <= 40))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidInnerCritic(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'step', 'currentRound', 'criticSize', 'roundChoices',
+          'completedRounds', 'mostFrequentPhraseId', 'friendReplyNote',
+          'celebrationsEarned', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'step', 'currentRound', 'criticSize', 'roundChoices',
+          'completedRounds', 'mostFrequentPhraseId', 'friendReplyNote',
+          'celebrationsEarned', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid.size() <= 128
+        && data.step is int && data.step >= 1 && data.step <= 3
+        && data.currentRound is int && data.currentRound >= 0 && data.currentRound <= 4
+        && data.criticSize is int && data.criticSize >= 1 && data.criticSize <= 10
+        && data.roundChoices is list && data.roundChoices.size() <= 5
+        && (data.roundChoices.size() == 0 || (data.roundChoices[0] is string && data.roundChoices[0].size() <= 30))
+        && data.completedRounds is list && data.completedRounds.size() <= 5
+        && (data.completedRounds.size() == 0 || (data.completedRounds[0] is int && data.completedRounds[0] >= 0 && data.completedRounds[0] <= 4))
+        && data.mostFrequentPhraseId is string && data.mostFrequentPhraseId.size() <= 20
+        && data.friendReplyNote is string && data.friendReplyNote.size() <= 200
+        && data.celebrationsEarned is list && data.celebrationsEarned.size() <= 15
+        && (data.celebrationsEarned.size() == 0 || (data.celebrationsEarned[0] is string && data.celebrationsEarned[0].size() <= 40))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidFailureLab(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'totalDebriefs', 'dailyDebriefDate', 'dailyDebriefCount',
+          'celebrationsEarned', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'totalDebriefs', 'dailyDebriefDate', 'dailyDebriefCount',
+          'celebrationsEarned', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid.size() <= 128
+        && data.totalDebriefs is int && data.totalDebriefs >= 0 && data.totalDebriefs <= 500
+        && data.dailyDebriefDate is string && data.dailyDebriefDate.size() <= 12
+        && data.dailyDebriefCount is int && data.dailyDebriefCount >= 0 && data.dailyDebriefCount <= 50
+        && data.celebrationsEarned is list && data.celebrationsEarned.size() <= 15
+        && (data.celebrationsEarned.size() == 0 || (data.celebrationsEarned[0] is string && data.celebrationsEarned[0].size() <= 40))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidHowToTellBadNews(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'step', 'parentPersonality', 'activeScenarioIndex',
+          'scenarios', 'closingNote', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'step', 'parentPersonality', 'activeScenarioIndex',
+          'scenarios', 'closingNote', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid.size() <= 128
+        && data.step is int && data.step >= 1 && data.step <= 3
+        && data.parentPersonality is string && data.parentPersonality.size() <= 20
+        && data.activeScenarioIndex is int && data.activeScenarioIndex >= 0 && data.activeScenarioIndex <= 2
+        && data.scenarios is list && data.scenarios.size() >= 1 && data.scenarios.size() <= 3
+        && data.scenarios[0] is map
+        && data.scenarios[0].keys().hasAll([
+          'scenarioId', 'currentRound', 'trustScore', 'feelingScore',
+          'delayedFeelingDebt', 'selectedReplies', 'hardestPartChoice',
+          'reflectionNote', 'completed', 'retriedCount'
+        ])
+        && data.scenarios[0].keys().hasOnly([
+          'scenarioId', 'currentRound', 'trustScore', 'feelingScore',
+          'delayedFeelingDebt', 'selectedReplies', 'hardestPartChoice',
+          'reflectionNote', 'completed', 'retriedCount'
+        ])
+        && data.scenarios[0].scenarioId is int && data.scenarios[0].scenarioId >= 1 && data.scenarios[0].scenarioId <= 3
+        && data.scenarios[0].currentRound is int && data.scenarios[0].currentRound >= 0 && data.scenarios[0].currentRound <= 3
+        && data.scenarios[0].trustScore is int && data.scenarios[0].trustScore >= 0 && data.scenarios[0].trustScore <= 10
+        && data.scenarios[0].feelingScore is int && data.scenarios[0].feelingScore >= 0 && data.scenarios[0].feelingScore <= 10
+        && data.scenarios[0].delayedFeelingDebt is int && data.scenarios[0].delayedFeelingDebt >= 0 && data.scenarios[0].delayedFeelingDebt <= 3
+        && data.scenarios[0].selectedReplies is list && data.scenarios[0].selectedReplies.size() <= 3
+        && (data.scenarios[0].selectedReplies.size() == 0 || (data.scenarios[0].selectedReplies[0] is string && data.scenarios[0].selectedReplies[0].size() <= 25))
+        && data.scenarios[0].hardestPartChoice is string && data.scenarios[0].hardestPartChoice.size() <= 60
+        && data.scenarios[0].reflectionNote is string && data.scenarios[0].reflectionNote.size() <= 250
+        && data.scenarios[0].completed is bool
+        && data.scenarios[0].retriedCount is int && data.scenarios[0].retriedCount >= 0 && data.scenarios[0].retriedCount <= 50
+        && data.closingNote is string && data.closingNote.size() <= 200
+        && data.celebrationsEarned is list && data.celebrationsEarned.size() <= 15
+        && (data.celebrationsEarned.size() == 0 || (data.celebrationsEarned[0] is string && data.celebrationsEarned[0].size() <= 40))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidLesson(data, userId, lessonId) {
+      return data.keys().hasAll([
+          'uid', 'id', 'mode', 'situation', 'facts', 'controlNote', 'nextStep', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'id', 'mode', 'situation', 'facts', 'controlNote', 'nextStep', 'createdAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid.size() <= 128
+        && data.id is string && data.id == lessonId && data.id.size() <= 128
+        && data.mode is string && data.mode in ['custom', 'scenario']
+        && data.situation is string && data.situation.size() >= 1 && data.situation.size() <= 200
+        && data.facts is string && data.facts.size() >= 1 && data.facts.size() <= 250
+        && data.controlNote is string && data.controlNote.size() >= 1 && data.controlNote.size() <= 250
+        && data.nextStep is string && data.nextStep.size() >= 1 && data.nextStep.size() <= 250
+        && data.createdAt is timestamp;
+    }
+
+    function isValidRelationshipAccounts(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'firstUsed', 'totalActionsLogged', 'bestOverallScore',
+          'apologyOrHonestDone', 'weeklySnapshots', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'firstUsed', 'totalActionsLogged', 'bestOverallScore',
+          'apologyOrHonestDone', 'weeklySnapshots', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid.size() <= 128
+        && data.firstUsed is bool
+        && data.totalActionsLogged is int && data.totalActionsLogged >= 0 && data.totalActionsLogged <= 10000
+        && data.bestOverallScore is int && data.bestOverallScore >= 0 && data.bestOverallScore <= 100
+        && data.apologyOrHonestDone is bool
+        && data.weeklySnapshots is list && data.weeklySnapshots.size() <= 8
+        && (data.weeklySnapshots.size() == 0 || (
+          data.weeklySnapshots[0] is map
+          && data.weeklySnapshots[0].keys().hasAll(['weekKey', 'avgScore'])
+          && data.weeklySnapshots[0].keys().hasOnly(['weekKey', 'avgScore'])
+          && data.weeklySnapshots[0].weekKey is string && data.weeklySnapshots[0].weekKey.size() <= 12
+          && data.weeklySnapshots[0].avgScore is int && data.weeklySnapshots[0].avgScore >= 0 && data.weeklySnapshots[0].avgScore <= 100
+        ))
+        && data.celebrationsEarned is list && data.celebrationsEarned.size() <= 15
+        && (data.celebrationsEarned.size() == 0 || (data.celebrationsEarned[0] is string && data.celebrationsEarned[0].size() <= 40))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidEnergyBars(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'firstUsed', 'completedDaysCount', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'firstUsed', 'completedDaysCount', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid.size() <= 128
+        && data.firstUsed is bool
+        && data.completedDaysCount is int && data.completedDaysCount >= 0 && data.completedDaysCount <= 1000
+        && data.celebrationsEarned is list && data.celebrationsEarned.size() <= 15
+        && (data.celebrationsEarned.size() == 0 || (data.celebrationsEarned[0] is string && data.celebrationsEarned[0].size() <= 40))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBarsDashboard(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'firstUsed', 'reflectionNote', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'firstUsed', 'reflectionNote', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid.size() <= 128
+        && data.firstUsed is bool
+        && data.reflectionNote is string && data.reflectionNote.size() <= 200
+        && data.celebrationsEarned is list && data.celebrationsEarned.size() <= 15
+        && (data.celebrationsEarned.size() == 0 || (data.celebrationsEarned[0] is string && data.celebrationsEarned[0].size() <= 40))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWhatIfSimulator(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'firstUsed', 'triedCount', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'firstUsed', 'triedCount', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid.size() <= 128
+        && data.firstUsed is bool
+        && data.triedCount is int && data.triedCount >= 0 && data.triedCount <= 1000
+        && data.celebrationsEarned is list && data.celebrationsEarned.size() <= 15
+        && (data.celebrationsEarned.size() == 0 || (data.celebrationsEarned[0] is string && data.celebrationsEarned[0].size() <= 40))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBarPerson(data, userId, personId) {
+      return data.keys().hasAll([
+          'uid', 'id', 'name', 'role', 'avatar', 'score', 'importedFromFriendId', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'id', 'name', 'role', 'avatar', 'score', 'importedFromFriendId', 'createdAt', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid.size() <= 128
+        && data.id is string && data.id == personId && data.id.size() <= 128
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 50
+        && data.role is string && data.role in ['Μαμά', 'Μπαμπάς', 'Αδερφός/Αδερφή', 'Φίλη', 'Άλλος']
+        && isValidAvatar(data.avatar)
+        && data.score is int && data.score >= 0 && data.score <= 100
+        && data.importedFromFriendId is string && data.importedFromFriendId.size() <= 128
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidEnergyDeltas(d) {
+      return d is map
+        && d.keys().hasAll(['body', 'mind', 'emotion', 'meaning'])
+        && d.keys().hasOnly(['body', 'mind', 'emotion', 'meaning'])
+        && d.body is int && d.body >= -50 && d.body <= 50
+        && d.mind is int && d.mind >= -50 && d.mind <= 50
+        && d.emotion is int && d.emotion >= -50 && d.emotion <= 50
+        && d.meaning is int && d.meaning >= -50 && d.meaning <= 50;
+    }
+
+    function isValidBarLog(data, userId, logId) {
+      return data.keys().hasAll([
+          'uid', 'id', 'kind', 'date', 'personId', 'personName',
+          'actionId', 'actionTitle', 'points', 'energyDeltas',
+          'presenceChoice', 'feelingChoice', 'note', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'id', 'kind', 'date', 'personId', 'personName',
+          'actionId', 'actionTitle', 'points', 'energyDeltas',
+          'presenceChoice', 'feelingChoice', 'note', 'createdAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid.size() <= 128
+        && data.id is string && data.id == logId && data.id.size() <= 128
+        && data.kind is string && data.kind in ['relationship', 'energy']
+        && data.date is string && data.date.size() >= 8 && data.date.size() <= 12
+        && data.personId is string && data.personId.size() <= 128
+        && data.personName is string && data.personName.size() <= 50
+        && data.actionId is string && data.actionId.size() >= 1 && data.actionId.size() <= 20
+        && data.actionTitle is string && data.actionTitle.size() >= 1 && data.actionTitle.size() <= 120
+        && data.points is int && data.points >= -30 && data.points <= 30
+        && isValidEnergyDeltas(data.energyDeltas)
+        && data.presenceChoice is string && data.presenceChoice.size() <= 40
+        && data.feelingChoice is string && data.feelingChoice.size() <= 30
+        && data.note is string && data.note.size() <= 200
+        && data.createdAt is timestamp;
+    }
+
+    function isValidEnergyDay(data, userId, dateId) {
+      return data.keys().hasAll([
+          'uid', 'date', 'sleepChoice', 'body', 'mind', 'emotion', 'meaning',
+          'tomorrowFocus', 'eodCompleted', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'date', 'sleepChoice', 'body', 'mind', 'emotion', 'meaning',
+          'tomorrowFocus', 'eodCompleted', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid.size() <= 128
+        && data.date is string && data.date == dateId && data.date.size() >= 8 && data.date.size() <= 12
+        && data.sleepChoice is string && data.sleepChoice in ['', '8plus', '6to7', 'under6']
+        && data.body is int && data.body >= 0 && data.body <= 100
+        && data.mind is int && data.mind >= 0 && data.mind <= 100
+        && data.emotion is int && data.emotion >= 0 && data.emotion <= 100
+        && data.meaning is int && data.meaning >= 0 && data.meaning <= 100
+        && data.tomorrowFocus is string && data.tomorrowFocus in ['', 'body', 'mind', 'emotion', 'meaning']
+        && data.eodCompleted is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBarPlan(data, userId, planId) {
+      return data.keys().hasAll([
+          'uid', 'id', 'kind', 'actionId', 'actionTitle',
+          'personId', 'personName', 'whyText', 'done', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'id', 'kind', 'actionId', 'actionTitle',
+          'personId', 'personName', 'whyText', 'done', 'createdAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid.size() <= 128
+        && data.id is string && data.id == planId && data.id.size() <= 128
+        && data.kind is string && data.kind in ['relationship', 'energy']
+        && data.actionId is string && data.actionId.size() >= 1 && data.actionId.size() <= 20
+        && data.actionTitle is string && data.actionTitle.size() >= 1 && data.actionTitle.size() <= 120
+        && data.personId is string && data.personId.size() <= 128
+        && data.personName is string && data.personName.size() <= 50
+        && data.whyText is string && data.whyText.size() <= 200
+        && data.done is bool
+        && data.createdAt is timestamp;
+    }
+
+    function isValidThreeCircles(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'step', 'placements', 'pickedConcernCardId',
+          'smallStepNote', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'step', 'placements', 'pickedConcernCardId',
+          'smallStepNote', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid.size() <= 128
+        && data.step is int && data.step >= 1 && data.step <= 3
+        && data.placements is list && data.placements.size() <= 20
+        && (data.placements.size() == 0 || (
+          data.placements[0] is map
+          && data.placements[0].keys().hasAll(['cardId', 'zone'])
+          && data.placements[0].keys().hasOnly(['cardId', 'zone'])
+          && data.placements[0].cardId is int && data.placements[0].cardId >= 1 && data.placements[0].cardId <= 20
+          && data.placements[0].zone is string && data.placements[0].zone in ['control', 'influence', 'concern']
+        ))
+        && data.pickedConcernCardId is int && data.pickedConcernCardId >= 0 && data.pickedConcernCardId <= 20
+        && data.smallStepNote is string && data.smallStepNote.size() <= 200
+        && data.celebrationsEarned is list && data.celebrationsEarned.size() <= 10
+        && (data.celebrationsEarned.size() == 0 || (data.celebrationsEarned[0] is string && data.celebrationsEarned[0].size() <= 40))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidStateBreaker(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'totalRuns', 'dailyDate', 'dailyXpRuns', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'totalRuns', 'dailyDate', 'dailyXpRuns', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid.size() <= 128
+        && data.totalRuns is int && data.totalRuns >= 0 && data.totalRuns <= 1000
+        && data.dailyDate is string && data.dailyDate.size() <= 12
+        && data.dailyXpRuns is int && data.dailyXpRuns >= 0 && data.dailyXpRuns <= 50
+        && data.celebrationsEarned is list && data.celebrationsEarned.size() <= 15
+        && (data.celebrationsEarned.size() == 0 || (data.celebrationsEarned[0] is string && data.celebrationsEarned[0].size() <= 40))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidStateBreakerRun(data, userId, runId) {
+      return data.keys().hasAll([
+          'uid', 'id', 'date', 'tool', 'beforeScore', 'afterScore', 'focusNote', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'id', 'date', 'tool', 'beforeScore', 'afterScore', 'focusNote', 'createdAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid.size() <= 128
+        && data.id is string && data.id == runId && data.id.size() <= 128
+        && data.date is string && data.date.size() >= 8 && data.date.size() <= 12
+        && data.tool is string && data.tool in ['breath_2m', 'breath_3m_e10', 'posture_30s', 'focus_question', 'all_three']
+        && data.beforeScore is int && data.beforeScore >= 0 && data.beforeScore <= 10
+        && data.afterScore is int && data.afterScore >= 0 && data.afterScore <= 10
+        && data.focusNote is string && data.focusNote.size() <= 150
+        && data.createdAt is timestamp;
+    }
+
+    function isValidNeedReflections(r) {
+      return r is map
+        && r.keys().hasAll(['q1Choice', 'q1Note', 'q2Choice', 'q2Note', 'q3Choice', 'q3Note'])
+        && r.keys().hasOnly(['q1Choice', 'q1Note', 'q2Choice', 'q2Note', 'q3Choice', 'q3Note'])
+        && r.q1Choice is string && r.q1Choice.size() <= 120
+        && r.q1Note is string && r.q1Note.size() <= 200
+        && r.q2Choice is string && r.q2Choice.size() <= 120
+        && r.q2Note is string && r.q2Note.size() <= 200
+        && r.q3Choice is string && r.q3Choice.size() <= 120
+        && r.q3Note is string && r.q3Note.size() <= 200;
+    }
+
+    function isValidNeedScoresMap(s) {
+      return s is map
+        && s.keys().hasAll(['certainty', 'variety', 'significance', 'connection', 'growth', 'contribution'])
+        && s.keys().hasOnly(['certainty', 'variety', 'significance', 'connection', 'growth', 'contribution'])
+        && s.certainty is int && s.certainty >= 0 && s.certainty <= 12
+        && s.variety is int && s.variety >= 0 && s.variety <= 12
+        && s.significance is int && s.significance >= 0 && s.significance <= 12
+        && s.connection is int && s.connection >= 0 && s.connection <= 12
+        && s.growth is int && s.growth >= 0 && s.growth <= 12
+        && s.contribution is int && s.contribution >= 0 && s.contribution <= 12;
+    }
+
+    function isValidWhatDoINeed(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'step', 'currentQuestionIndex', 'answers',
+          'reflections', 'recentResults', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'step', 'currentQuestionIndex', 'answers',
+          'reflections', 'recentResults', 'celebrationsEarned', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid.size() <= 128
+        && data.step is int && data.step >= 1 && data.step <= 3
+        && data.currentQuestionIndex is int && data.currentQuestionIndex >= 0 && data.currentQuestionIndex <= 11
+        && data.answers is list && data.answers.size() <= 12
+        && (data.answers.size() == 0 || (data.answers[0] is string && data.answers[0].size() <= 25))
+        && isValidNeedReflections(data.reflections)
+        && data.recentResults is list && data.recentResults.size() <= 3
+        && (data.recentResults.size() == 0 || (
+          data.recentResults[0] is map
+          && data.recentResults[0].keys().hasAll(['date', 'topNeeds', 'scores', 'reflectionNote'])
+          && data.recentResults[0].keys().hasOnly(['date', 'topNeeds', 'scores', 'reflectionNote'])
+          && data.recentResults[0].date is string && data.recentResults[0].date.size() <= 12
+          && data.recentResults[0].topNeeds is list && data.recentResults[0].topNeeds.size() <= 2
+          && (data.recentResults[0].topNeeds.size() == 0 || (data.recentResults[0].topNeeds[0] is string && data.recentResults[0].topNeeds[0].size() <= 25))
+          && isValidNeedScoresMap(data.recentResults[0].scores)
+          && data.recentResults[0].reflectionNote is string && data.recentResults[0].reflectionNote.size() <= 200
+        ))
+        && data.celebrationsEarned is list && data.celebrationsEarned.size() <= 15
+        && (data.celebrationsEarned.size() == 0 || (data.celebrationsEarned[0] is string && data.celebrationsEarned[0].size() <= 40))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidNpcFriend(data, userId, friendId) {
+      return data.keys().hasAll([
+          'uid', 'id', 'name', 'note', 'avatar', 'ratings',
+          'situations', 'ratedComplete', 'situationsComplete', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'id', 'name', 'note', 'avatar', 'ratings',
+          'situations', 'ratedComplete', 'situationsComplete', 'createdAt', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid.size() <= 128
+        && data.id is string && data.id == friendId && data.id.size() <= 128
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 50
+        && data.note is string && data.note.size() <= 240
+        && isValidAvatar(data.avatar)
+        && data.ratings is list && data.ratings.size() <= 5
+        && (data.ratings.size() == 0 || (
+          data.ratings[0] is map
+          && data.ratings[0].keys().hasAll(['valueId', 'score'])
+          && data.ratings[0].keys().hasOnly(['valueId', 'score'])
+          && data.ratings[0].valueId is string && data.ratings[0].valueId.size() <= 40
+          && (data.ratings[0].score == null || (data.ratings[0].score is int && data.ratings[0].score >= 1 && data.ratings[0].score <= 5))
+        ))
+        && data.situations is list && data.situations.size() <= 6
+        && (data.situations.size() == 0 || (
+          data.situations[0] is map
+          && data.situations[0].keys().hasAll(['situationId', 'frequency', 'feeling'])
+          && data.situations[0].keys().hasOnly(['situationId', 'frequency', 'feeling'])
+          && data.situations[0].situationId is int && data.situations[0].situationId >= 1 && data.situations[0].situationId <= 6
+          && data.situations[0].frequency is string && data.situations[0].frequency.size() <= 30
+          && data.situations[0].feeling is string && data.situations[0].feeling.size() <= 30
+        ))
+        && data.ratedComplete is bool
+        && data.situationsComplete is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidLibraryCard(data, userId, cardId) {
+      return data.keys().hasAll([
+          'uid', 'id', 'gameId', 'title', 'subtitle',
+          'commitmentText', 'xpAwarded', 'avatar', 'expression', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'id', 'gameId', 'title', 'subtitle',
+          'commitmentText', 'xpAwarded', 'avatar', 'expression',
+          'quoteId', 'quoteText', 'quoteAuthor', 'quoteConfidence', 'createdAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid.size() <= 128
+        && data.id is string && data.id == cardId && data.id.size() <= 128
+        && data.gameId is string && data.gameId.size() >= 1 && data.gameId.size() <= 40
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 100
+        && data.subtitle is string && data.subtitle.size() <= 240
+        && data.commitmentText is string && data.commitmentText.size() <= 500
+        && data.xpAwarded is int && data.xpAwarded >= 0 && data.xpAwarded <= 1000
+        && isValidAvatar(data.avatar)
+        && data.expression is string && data.expression.size() >= 1 && data.expression.size() <= 30
+        && (!('quoteId' in data) || (data.quoteId is int && data.quoteId >= 1 && data.quoteId <= 1000))
+        && (!('quoteText' in data) || (data.quoteText is string && data.quoteText.size() <= 500))
+        && (!('quoteAuthor' in data) || (data.quoteAuthor is string && data.quoteAuthor.size() <= 140))
+        && (!('quoteConfidence' in data) || (data.quoteConfidence is string && data.quoteConfidence.size() <= 5))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidInvitedEmail(data, emailId) {
+      return data.keys().hasAll(['email', 'label', 'addedBy', 'createdAt'])
+        && data.keys().hasOnly(['email', 'label', 'addedBy', 'createdAt'])
+        && data.email is string && data.email.lower() == emailId && isValidEmailId(data.email.lower())
+        && data.label is string && data.label.size() >= 1 && data.label.size() <= 60
+        && data.addedBy is string && data.addedBy == request.auth.uid && data.addedBy.size() <= 128
+        && data.createdAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // Allow-list of invited Google accounts
+    match /invitedEmails/{emailId} {
+      // A signed-in user may ONLY check whether her own verified email is invited
+      allow get: if isValidEmailId(emailId)
+        && isSignedIn()
+        && request.auth.token.email.lower() == emailId;
+
+      // Only the organizer can list, add, or remove invited emails
+      allow list: if isOrganizer();
+      allow create: if isValidEmailId(emailId)
+        && isOrganizer()
+        && isValidInvitedEmail(incoming(), emailId)
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidEmailId(emailId) && isOrganizer();
+    }
+
+    // Private per-player root document (never listable, never readable by anyone else)
+    match /players/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidPlayer(incoming(), userId)
+        && incoming().xp == 0
+        && incoming().level == 1
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidPlayer(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'avatar', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['helpSeenGames', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['xp', 'level', 'completedGames', 'closingCommitment', 'updatedAt'])
+        );
+      allow delete: if false;
+
+      // Modular game state (e.g. /players/{userId}/games/my_criteria, mirror_or_warning, say_no_keep_friendship, whos_on_my_team, quotes_state)
+      match /games/{gameId} {
+        allow get: if isValidId(userId) && isValidId(gameId) && ownsParentPlayer(userId);
+        allow list: if false;
+        allow create: if isValidId(userId)
+          && isValidId(gameId)
+          && ownsParentPlayer(userId)
+          && incoming().updatedAt == request.time
+          && (
+            (gameId == 'my_criteria' && isValidMyCriteria(incoming(), userId)) ||
+            (gameId == 'mirror_or_warning' && isValidMirrorOrWarning(incoming(), userId)) ||
+            (gameId == 'say_no_keep_friendship' && isValidSayNoGame(incoming(), userId)) ||
+            (gameId == 'whos_on_my_team' && isValidWhosOnMyTeam(incoming(), userId)) ||
+            (gameId == 'quotes_state' && isValidQuotesState(incoming(), userId)) ||
+            (gameId == 'jar_of_rocks' && isValidJarOfRocks(incoming(), userId)) ||
+            (gameId == 'eisenhower_matrix' && isValidEisenhowerMatrix(incoming(), userId)) ||
+            (gameId == 'pareto_80_20' && isValidPareto8020(incoming(), userId)) ||
+            (gameId == 'hours_168' && isValidHours168(incoming(), userId)) ||
+            (gameId == 'two_good_things' && isValidTwoGoodThings(incoming(), userId)) ||
+            (gameId == 'success_cycle' && isValidSuccessCycle(incoming(), userId)) ||
+            (gameId == 'inner_critic' && isValidInnerCritic(incoming(), userId)) ||
+            (gameId == 'failure_lab' && isValidFailureLab(incoming(), userId)) ||
+            (gameId == 'how_to_tell_bad_news' && isValidHowToTellBadNews(incoming(), userId)) ||
+            (gameId == 'relationship_accounts' && isValidRelationshipAccounts(incoming(), userId)) ||
+            (gameId == 'energy_bars' && isValidEnergyBars(incoming(), userId)) ||
+            (gameId == 'bars_dashboard' && isValidBarsDashboard(incoming(), userId)) ||
+            (gameId == 'what_if_simulator' && isValidWhatIfSimulator(incoming(), userId)) ||
+            (gameId == 'three_circles' && isValidThreeCircles(incoming(), userId)) ||
+            (gameId == 'state_breaker' && isValidStateBreaker(incoming(), userId)) ||
+            (gameId == 'what_do_i_need' && isValidWhatDoINeed(incoming(), userId))
+          );
+        allow update: if isValidId(userId)
+          && isValidId(gameId)
+          && ownsParentPlayer(userId)
+          && incoming().uid == existing().uid
+          && incoming().updatedAt == request.time
+          && (
+            (
+              gameId == 'my_criteria'
+              && isValidMyCriteria(incoming(), userId)
+              && (
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'selectedValues', 'celebrationsEarned', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'reflections', 'closingCommitment', 'celebrationsEarned', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'selectedValues', 'reflections', 'closingCommitment', 'celebrationsEarned', 'updatedAt'])
+              )
+            ) ||
+            (
+              gameId == 'mirror_or_warning'
+              && isValidMirrorOrWarning(incoming(), userId)
+              && (
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'currentStoryIndex', 'stories', 'celebrationsEarned', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'closingChoice', 'celebrationsEarned', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'currentStoryIndex', 'stories', 'closingChoice', 'celebrationsEarned', 'updatedAt'])
+              )
+            ) ||
+            (
+              gameId == 'say_no_keep_friendship'
+              && isValidSayNoGame(incoming(), userId)
+              && (
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'activeScenarioIndex', 'scenarios', 'celebrationsEarned', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'closingPhrase', 'celebrationsEarned', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'activeScenarioIndex', 'scenarios', 'closingPhrase', 'celebrationsEarned', 'updatedAt'])
+              )
+            ) ||
+            (
+              gameId == 'whos_on_my_team'
+              && isValidWhosOnMyTeam(incoming(), userId)
+              && (
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'selectedNpcIds', 'fallbackValues', 'celebrationsEarned', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'fallbackValues', 'reflections', 'celebrationsEarned', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'closingCommitment', 'celebrationsEarned', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'selectedNpcIds', 'fallbackValues', 'reflections', 'closingCommitment', 'celebrationsEarned', 'updatedAt'])
+              )
+            ) ||
+            (
+              gameId == 'quotes_state'
+              && isValidQuotesState(incoming(), userId)
+              && (
+                incoming().diff(existing()).affectedKeys().hasOnly(['seenQuoteIds', 'cycleSeenQuoteIds', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['favoriteQuoteIds', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['seenQuoteIds', 'cycleSeenQuoteIds', 'favoriteQuoteIds', 'updatedAt'])
+              )
+            ) ||
+            (
+              gameId == 'jar_of_rocks'
+              && isValidJarOfRocks(incoming(), userId)
+              && (
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'bigRocks', 'customRock', 'celebrationsEarned', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'round1Order', 'round1OverflowCount', 'celebrationsEarned', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'round2Order', 'round2AllFit', 'celebrationsEarned', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'rarestRock', 'closingNote', 'celebrationsEarned', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'bigRocks', 'customRock', 'round1Order', 'round1OverflowCount', 'round2Order', 'round2AllFit', 'rarestRock', 'closingNote', 'celebrationsEarned', 'updatedAt'])
+              )
+            ) ||
+            (
+              gameId == 'eisenhower_matrix'
+              && isValidEisenhowerMatrix(incoming(), userId)
+              && (
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'placements', 'celebrationsEarned', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'desiredBox', 'closingNote', 'celebrationsEarned', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'placements', 'desiredBox', 'closingNote', 'celebrationsEarned', 'updatedAt'])
+              )
+            ) ||
+            (
+              gameId == 'pareto_80_20'
+              && isValidPareto8020(incoming(), userId)
+              && (
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'selectedGoalId', 'selectedCardIds', 'revealedImpact', 'celebrationsEarned', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'weeklyExperiment', 'celebrationsEarned', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'selectedGoalId', 'selectedCardIds', 'revealedImpact', 'weeklyExperiment', 'celebrationsEarned', 'updatedAt'])
+              )
+            ) ||
+            (
+              gameId == 'hours_168'
+              && isValidHours168(incoming(), userId)
+              && (
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'fixedHours', 'flexibleHours', 'celebrationsEarned', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'fixedHours', 'flexibleHours', 'moveFrom', 'moveTo', 'experimentSimulated', 'concreteStep', 'celebrationsEarned', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'moveFrom', 'moveTo', 'experimentSimulated', 'concreteStep', 'celebrationsEarned', 'updatedAt'])
+              )
+            ) ||
+            (
+              gameId == 'two_good_things'
+              && isValidTwoGoodThings(incoming(), userId)
+              && (
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'currentDilemmaIndex', 'dilemmas', 'celebrationsEarned', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'closingCommitment', 'celebrationsEarned', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'currentDilemmaIndex', 'dilemmas', 'closingCommitment', 'celebrationsEarned', 'updatedAt'])
+              )
+            ) ||
+            (
+              gameId == 'success_cycle'
+              && isValidSuccessCycle(incoming(), userId)
+              && (
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'currentStoryIndex', 'stories', 'celebrationsEarned', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'ownSituation', 'ownBelief', 'ownAction', 'ownResult', 'ownCycleSaved', 'celebrationsEarned', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'currentStoryIndex', 'stories', 'ownSituation', 'ownBelief', 'ownAction', 'ownResult', 'ownCycleSaved', 'celebrationsEarned', 'updatedAt'])
+              )
+            ) ||
+            (
+              gameId == 'inner_critic'
+              && isValidInnerCritic(incoming(), userId)
+              && (
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'currentRound', 'criticSize', 'roundChoices', 'completedRounds', 'celebrationsEarned', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'mostFrequentPhraseId', 'friendReplyNote', 'celebrationsEarned', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'currentRound', 'criticSize', 'roundChoices', 'completedRounds', 'mostFrequentPhraseId', 'friendReplyNote', 'celebrationsEarned', 'updatedAt'])
+              )
+            ) ||
+            (
+              gameId == 'failure_lab'
+              && isValidFailureLab(incoming(), userId)
+              && (
+                incoming().diff(existing()).affectedKeys().hasOnly(['totalDebriefs', 'dailyDebriefDate', 'dailyDebriefCount', 'celebrationsEarned', 'updatedAt'])
+              )
+            ) ||
+            (
+              gameId == 'how_to_tell_bad_news'
+              && isValidHowToTellBadNews(incoming(), userId)
+              && (
+                incoming().diff(existing()).affectedKeys().hasOnly(['parentPersonality', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'parentPersonality', 'activeScenarioIndex', 'scenarios', 'celebrationsEarned', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'activeScenarioIndex', 'scenarios', 'celebrationsEarned', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'closingNote', 'celebrationsEarned', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'parentPersonality', 'activeScenarioIndex', 'scenarios', 'closingNote', 'celebrationsEarned', 'updatedAt'])
+              )
+            ) ||
+            (
+              gameId == 'relationship_accounts'
+              && isValidRelationshipAccounts(incoming(), userId)
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'firstUsed', 'totalActionsLogged', 'bestOverallScore',
+                'apologyOrHonestDone', 'weeklySnapshots', 'celebrationsEarned', 'updatedAt'
+              ])
+            ) ||
+            (
+              gameId == 'energy_bars'
+              && isValidEnergyBars(incoming(), userId)
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'firstUsed', 'completedDaysCount', 'celebrationsEarned', 'updatedAt'
+              ])
+            ) ||
+            (
+              gameId == 'bars_dashboard'
+              && isValidBarsDashboard(incoming(), userId)
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'firstUsed', 'reflectionNote', 'celebrationsEarned', 'updatedAt'
+              ])
+            ) ||
+            (
+              gameId == 'what_if_simulator'
+              && isValidWhatIfSimulator(incoming(), userId)
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'firstUsed', 'triedCount', 'celebrationsEarned', 'updatedAt'
+              ])
+            ) ||
+            (
+              gameId == 'three_circles'
+              && isValidThreeCircles(incoming(), userId)
+              && (
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'placements', 'celebrationsEarned', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'pickedConcernCardId', 'smallStepNote', 'celebrationsEarned', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'placements', 'pickedConcernCardId', 'smallStepNote', 'celebrationsEarned', 'updatedAt'])
+              )
+            ) ||
+            (
+              gameId == 'state_breaker'
+              && isValidStateBreaker(incoming(), userId)
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'totalRuns', 'dailyDate', 'dailyXpRuns', 'celebrationsEarned', 'updatedAt'
+              ])
+            ) ||
+            (
+              gameId == 'what_do_i_need'
+              && isValidWhatDoINeed(incoming(), userId)
+              && (
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'currentQuestionIndex', 'answers', 'celebrationsEarned', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'reflections', 'recentResults', 'celebrationsEarned', 'updatedAt']) ||
+                incoming().diff(existing()).affectedKeys().hasOnly(['step', 'currentQuestionIndex', 'answers', 'reflections', 'recentResults', 'celebrationsEarned', 'updatedAt'])
+              )
+            )
+          );
+        allow delete: if isValidId(userId) && isValidId(gameId) && ownsParentPlayer(userId);
+      }
+
+      // NPC friends created inside Game 1 (private to the player)
+      match /npcFriends/{friendId} {
+        allow get: if isValidId(userId) && isValidId(friendId) && ownsParentPlayer(userId);
+        allow list: if isSignedIn() && request.auth.uid == userId && resource.data.uid == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(friendId)
+          && ownsParentPlayer(userId)
+          && isValidNpcFriend(incoming(), userId, friendId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId)
+          && isValidId(friendId)
+          && ownsParentPlayer(userId)
+          && isValidNpcFriend(incoming(), userId, friendId)
+          && incoming().uid == existing().uid
+          && incoming().id == existing().id
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            incoming().diff(existing()).affectedKeys().hasOnly(['name', 'note', 'avatar', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['ratings', 'ratedComplete', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['situations', 'situationsComplete', 'updatedAt'])
+          );
+        allow delete: if isValidId(userId) && isValidId(friendId) && ownsParentPlayer(userId);
+      }
+
+      // Private milestone Library snapshot cards
+      match /library/{cardId} {
+        allow get: if isValidId(userId) && isValidId(cardId) && ownsParentPlayer(userId);
+        allow list: if isSignedIn() && request.auth.uid == userId && resource.data.uid == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(cardId)
+          && ownsParentPlayer(userId)
+          && isValidLibraryCard(incoming(), userId, cardId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(cardId) && ownsParentPlayer(userId);
+      }
+
+      // Private lessons saved from Game C (Εργαστήριο αποτυχιών)
+      match /lessons/{lessonId} {
+        allow get: if isValidId(userId) && isValidId(lessonId) && ownsParentPlayer(userId);
+        allow list: if isSignedIn() && request.auth.uid == userId && resource.data.uid == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(lessonId)
+          && ownsParentPlayer(userId)
+          && isValidLesson(incoming(), userId, lessonId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(lessonId) && ownsParentPlayer(userId);
+      }
+
+      // Private NPC people for Relationship Accounts (Feature A)
+      match /barPeople/{personId} {
+        allow get: if isValidId(userId) && isValidId(personId) && ownsParentPlayer(userId);
+        allow list: if isSignedIn() && request.auth.uid == userId && resource.data.uid == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(personId)
+          && ownsParentPlayer(userId)
+          && isValidBarPerson(incoming(), userId, personId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId)
+          && isValidId(personId)
+          && ownsParentPlayer(userId)
+          && isValidBarPerson(incoming(), userId, personId)
+          && incoming().uid == existing().uid
+          && incoming().id == existing().id
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            incoming().diff(existing()).affectedKeys().hasOnly(['score', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['name', 'role', 'avatar', 'updatedAt'])
+          );
+        allow delete: if isValidId(userId) && isValidId(personId) && ownsParentPlayer(userId);
+      }
+
+      // Private logged actions for Relationship Accounts & Energy Bars (Features A, B, C, D)
+      match /barLogs/{logId} {
+        allow get: if isValidId(userId) && isValidId(logId) && ownsParentPlayer(userId);
+        allow list: if isSignedIn() && request.auth.uid == userId && resource.data.uid == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(logId)
+          && ownsParentPlayer(userId)
+          && isValidBarLog(incoming(), userId, logId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(logId) && ownsParentPlayer(userId);
+      }
+
+      // Private daily energy bars & reflections (Feature B)
+      match /energyDays/{dateId} {
+        allow get: if isValidId(userId) && isValidId(dateId) && ownsParentPlayer(userId);
+        allow list: if isSignedIn() && request.auth.uid == userId && resource.data.uid == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(dateId)
+          && ownsParentPlayer(userId)
+          && isValidEnergyDay(incoming(), userId, dateId)
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId)
+          && isValidId(dateId)
+          && ownsParentPlayer(userId)
+          && isValidEnergyDay(incoming(), userId, dateId)
+          && incoming().uid == existing().uid
+          && incoming().date == existing().date
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'sleepChoice', 'body', 'mind', 'emotion', 'meaning',
+            'tomorrowFocus', 'eodCompleted', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(dateId) && ownsParentPlayer(userId);
+      }
+
+      // Private 'Θα το κάνω' plans saved from What-If Simulator (Feature D)
+      match /barPlans/{planId} {
+        allow get: if isValidId(userId) && isValidId(planId) && ownsParentPlayer(userId);
+        allow list: if isSignedIn() && request.auth.uid == userId && resource.data.uid == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(planId)
+          && ownsParentPlayer(userId)
+          && isValidBarPlan(incoming(), userId, planId)
+          && incoming().createdAt == request.time;
+        allow update: if isValidId(userId)
+          && isValidId(planId)
+          && ownsParentPlayer(userId)
+          && isValidBarPlan(incoming(), userId, planId)
+          && incoming().uid == existing().uid
+          && incoming().id == existing().id
+          && incoming().createdAt == existing().createdAt
+          && incoming().diff(existing()).affectedKeys().hasOnly(['done']);
+        allow delete: if isValidId(userId) && isValidId(planId) && ownsParentPlayer(userId);
+      }
+
+      // Private State Breaker recent runs (Chapter «Ηρεμία και αυτογνωσία» Game B)
+      match /stateBreakerRuns/{runId} {
+        allow get: if isValidId(userId) && isValidId(runId) && ownsParentPlayer(userId);
+        allow list: if isSignedIn() && request.auth.uid == userId && resource.data.uid == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(runId)
+          && ownsParentPlayer(userId)
+          && isValidStateBreakerRun(incoming(), userId, runId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(runId) && ownsParentPlayer(userId);
+      }
+    }
+  }
+}
