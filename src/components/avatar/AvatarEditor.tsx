@@ -66,7 +66,7 @@ export const AvatarEditor: React.FC<AvatarEditorProps> = ({
     >
       {/* Full-Body 3D Studio Preview Card */}
       <div className="lg:col-span-5 bg-white border border-stone-200 rounded-3xl p-6 sm:p-7 flex flex-col items-center text-center shadow-xs lg:sticky lg:top-24">
-        <div className="w-full bg-gradient-to-b from-[#EFF6FF] via-[#FAF8F5] to-[#FFE8E2]/70 border border-stone-200/80 rounded-2xl pt-3 pb-2 flex flex-col items-center justify-center mb-4 overflow-hidden">
+        <div className="w-full bg-gradient-to-b from-[#EFF6FF] via-bm-canvas to-bm-primary-soft/70 border border-stone-200/80 rounded-2xl pt-3 pb-2 flex flex-col items-center justify-center mb-4 overflow-hidden">
           <AvatarCanvas avatar={avatar} expression="neutral" size={220} interactive />
           <span className="text-[11px] font-medium text-stone-500 mt-1">
             Σύρε για περιστροφή 360°
@@ -95,7 +95,7 @@ export const AvatarEditor: React.FC<AvatarEditorProps> = ({
             value={displayName}
             onChange={(e) => setDisplayName(e.target.value)}
             placeholder="π.χ. Ελένη"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-[#FAF8F5] text-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#FF493C]"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-bm-canvas text-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-bm-primary"
           />
         </div>
 
@@ -114,7 +114,7 @@ export const AvatarEditor: React.FC<AvatarEditorProps> = ({
           <button
             type="submit"
             disabled={saving || !displayName.trim()}
-            className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#FF493C] text-white text-sm font-semibold hover:bg-[#E03528] disabled:opacity-50 transition-colors cursor-pointer"
+            className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover disabled:opacity-50 transition-colors cursor-pointer"
           >
             {savedNotice ? (
               <>
@@ -134,7 +134,7 @@ export const AvatarEditor: React.FC<AvatarEditorProps> = ({
       {/* Category Tabs & Trait Controls */}
       <div className="lg:col-span-7 bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xs">
         {/* Category Segmented Bar */}
-        <div className="flex flex-wrap gap-1.5 p-1.5 bg-[#FAF8F5] border border-stone-200 rounded-2xl">
+        <div className="flex flex-wrap gap-1.5 p-1.5 bg-bm-canvas border border-stone-200 rounded-2xl">
           {CATEGORIES.map((cat) => {
             const active = activeCategory === cat.id;
             return (
@@ -200,7 +200,7 @@ export const AvatarEditor: React.FC<AvatarEditorProps> = ({
                       onClick={() => setAvatar({ ...avatar, hairStyle: style.id })}
                       className={`px-3.5 py-2.5 rounded-xl border text-xs text-left transition-colors cursor-pointer ${
                         selected
-                          ? 'border-[#FF493C] bg-[#FF493C]/10 font-semibold text-stone-900'
+                          ? 'border-bm-primary bg-bm-primary/10 font-semibold text-stone-900'
                           : 'border-stone-200 bg-white text-stone-700 hover:border-stone-300'
                       }`}
                     >
@@ -252,7 +252,7 @@ export const AvatarEditor: React.FC<AvatarEditorProps> = ({
                       onClick={() => setAvatar({ ...avatar, eyeStyle: eye.id })}
                       className={`px-3.5 py-2 rounded-xl border text-xs transition-colors cursor-pointer whitespace-nowrap ${
                         selected
-                          ? 'border-[#FF493C] bg-[#FF493C]/10 font-semibold text-stone-900'
+                          ? 'border-bm-primary bg-bm-primary/10 font-semibold text-stone-900'
                           : 'border-stone-200 bg-white text-stone-700 hover:border-stone-300'
                       }`}
                     >
@@ -282,7 +282,7 @@ export const AvatarEditor: React.FC<AvatarEditorProps> = ({
                       onClick={() => setAvatar({ ...avatar, outfit: outfit.id })}
                       className={`px-3.5 py-2.5 rounded-xl border text-xs text-left transition-colors cursor-pointer ${
                         selected
-                          ? 'border-[#FF493C] bg-[#FF493C]/10 font-semibold text-stone-900'
+                          ? 'border-bm-primary bg-bm-primary/10 font-semibold text-stone-900'
                           : 'border-stone-200 bg-white text-stone-700 hover:border-stone-300'
                       }`}
                     >
@@ -341,7 +341,7 @@ export const AvatarEditor: React.FC<AvatarEditorProps> = ({
                       onClick={() => setAvatar({ ...avatar, shoes: shoe.id })}
                       className={`px-3.5 py-2.5 rounded-xl border text-xs text-left transition-colors cursor-pointer ${
                         selected
-                          ? 'border-[#FF493C] bg-[#FF493C]/10 font-semibold text-stone-900'
+                          ? 'border-bm-primary bg-bm-primary/10 font-semibold text-stone-900'
                           : 'border-stone-200 bg-white text-stone-700 hover:border-stone-300'
                       }`}
                     >
@@ -399,7 +399,7 @@ export const AvatarEditor: React.FC<AvatarEditorProps> = ({
                     onClick={() => setAvatar({ ...avatar, accessory: acc.id })}
                     className={`px-3.5 py-2.5 rounded-xl border text-xs text-left transition-colors cursor-pointer ${
                       selected
-                        ? 'border-[#FF493C] bg-[#FF493C]/10 font-semibold text-stone-900'
+                        ? 'border-bm-primary bg-bm-primary/10 font-semibold text-stone-900'
                         : 'border-stone-200 bg-white text-stone-700 hover:border-stone-300'
                     }`}
                   >

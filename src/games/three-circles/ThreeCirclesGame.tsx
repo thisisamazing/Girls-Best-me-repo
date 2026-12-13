@@ -300,7 +300,7 @@ export const ThreeCirclesGame: React.FC<ThreeCirclesGameProps> = ({
           <div className="lg:col-span-5 space-y-4">
             <div className="bg-white border border-stone-200 rounded-3xl p-6 shadow-xs">
               <div className="flex items-center justify-between text-xs text-stone-500 mb-3">
-                <span className="font-semibold text-[#0D9488]">
+                <span className="font-semibold text-bm-secondary">
                   Κάρτες: {gameState.placements.length}/{WORRY_CARDS.length}
                 </span>
                 <span>Σύρε ή πάτησε κύκλο</span>
@@ -311,10 +311,10 @@ export const ThreeCirclesGame: React.FC<ThreeCirclesGameProps> = ({
                   draggable
                   onDragStart={() => setDragCardId(activeCard.id)}
                   onDragEnd={() => setDragCardId(null)}
-                  className="bg-[#FAF8F5] border-2 border-stone-900 rounded-2xl p-5 cursor-grab active:cursor-grabbing select-none"
+                  className="bg-bm-canvas border-2 border-stone-900 rounded-2xl p-5 cursor-grab active:cursor-grabbing select-none"
                 >
                   <div className="flex items-center gap-2 text-[11px] font-semibold text-stone-500 mb-2">
-                    <Hand className="w-3.5 h-3.5 text-[#E05A47]" />
+                    <Hand className="w-3.5 h-3.5 text-bm-primary" />
                     <span>
                       {selectedCardId !== null
                         ? `Επιλεγμένη κάρτα #${activeCard.id}`
@@ -342,8 +342,8 @@ export const ThreeCirclesGame: React.FC<ThreeCirclesGameProps> = ({
                   </div>
                 </div>
               ) : (
-                <div className="bg-[#F0FDFA] border border-[#99F6E4] rounded-2xl p-5 space-y-3">
-                  <div className="flex items-center gap-2 text-sm font-bold text-[#0F766E]">
+                <div className="bg-bm-secondary-soft border border-bm-secondary-border rounded-2xl p-5 space-y-3">
+                  <div className="flex items-center gap-2 text-sm font-bold text-bm-secondary-dark">
                     <CheckCircle2 className="w-5 h-5" />
                     Όλες οι 20 κάρτες μπήκαν στους κύκλους!
                   </div>
@@ -371,7 +371,7 @@ export const ThreeCirclesGame: React.FC<ThreeCirclesGameProps> = ({
                   <button
                     type="button"
                     onClick={() => void handleGoToStep2()}
-                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] transition-colors cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover transition-colors cursor-pointer"
                   >
                     Συνέχεια στο Βήμα 2
                     <ArrowRight className="w-4 h-4" />
@@ -404,7 +404,7 @@ export const ThreeCirclesGame: React.FC<ThreeCirclesGameProps> = ({
                       className={`text-left px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
                         activeCard?.id === c.id
                           ? 'bg-stone-900 text-white border-stone-900'
-                          : 'bg-[#FAF8F5] text-stone-700 border-stone-200 hover:border-stone-400'
+                          : 'bg-bm-canvas text-stone-700 border-stone-200 hover:border-stone-400'
                       }`}
                     >
                       {c.text}
@@ -437,11 +437,11 @@ export const ThreeCirclesGame: React.FC<ThreeCirclesGameProps> = ({
               onClick={() => {
                 if (activeCard) void handlePlaceCard(activeCard.id, 'concern');
               }}
-              className="rounded-3xl border-2 border-[#E05A47]/60 bg-[#FFF5F3] p-4 sm:p-5 transition-colors cursor-pointer"
+              className="rounded-3xl border-2 border-bm-primary/60 bg-bm-primary-soft p-4 sm:p-5 transition-colors cursor-pointer"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div>
-                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#E05A47] text-white text-xs font-bold">
+                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-bm-primary text-white text-xs font-bold">
                     3. {CIRCLE_ZONE_META.concern.title} ({counts.concern})
                   </span>
                   <p className="text-xs text-stone-600 mt-1">
@@ -463,7 +463,7 @@ export const ThreeCirclesGame: React.FC<ThreeCirclesGameProps> = ({
                       className={`px-2.5 py-1 rounded-lg text-[11px] font-medium border cursor-pointer ${
                         activeCard?.id === card.id
                           ? 'bg-stone-900 text-white border-stone-900'
-                          : 'bg-white text-stone-800 border-[#E05A47]/30 hover:border-[#E05A47]'
+                          : 'bg-white text-stone-800 border-bm-primary/30 hover:border-bm-primary'
                       }`}
                     >
                       {card.text}
@@ -537,11 +537,11 @@ export const ThreeCirclesGame: React.FC<ThreeCirclesGameProps> = ({
                     e.stopPropagation();
                     if (activeCard) void handlePlaceCard(activeCard.id, 'control');
                   }}
-                  className="rounded-3xl border-2 border-[#0D9488] bg-[#F0FDFA] p-4 sm:p-5 transition-colors cursor-pointer"
+                  className="rounded-3xl border-2 border-bm-secondary bg-bm-secondary-soft p-4 sm:p-5 transition-colors cursor-pointer"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <div>
-                      <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#0D9488] text-white text-xs font-bold">
+                      <span className="inline-block px-2.5 py-0.5 rounded-full bg-bm-secondary text-white text-xs font-bold">
                         1. {CIRCLE_ZONE_META.control.title} ({counts.control})
                       </span>
                       <p className="text-xs text-stone-600 mt-1">
@@ -563,7 +563,7 @@ export const ThreeCirclesGame: React.FC<ThreeCirclesGameProps> = ({
                           className={`px-2.5 py-1 rounded-lg text-[11px] font-medium border cursor-pointer ${
                             activeCard?.id === card.id
                               ? 'bg-stone-900 text-white border-stone-900'
-                              : 'bg-white text-stone-800 border-[#0D9488]/30 hover:border-[#0D9488]'
+                              : 'bg-white text-stone-800 border-bm-secondary/30 hover:border-bm-secondary'
                           }`}
                         >
                           {card.text}
@@ -586,7 +586,7 @@ export const ThreeCirclesGame: React.FC<ThreeCirclesGameProps> = ({
       {gameState.step === 2 && (
         <div className="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-xs space-y-6 max-w-3xl mx-auto">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wide text-[#0D9488] mb-1">
+            <p className="text-xs font-bold uppercase tracking-wide text-bm-secondary mb-1">
               Βήμα 2 · Ένα μικρό βήμα
             </p>
             <h2 className="text-2xl font-bold text-stone-900">
@@ -609,8 +609,8 @@ export const ThreeCirclesGame: React.FC<ThreeCirclesGameProps> = ({
                   onClick={() => setPickedConcernId(c.id)}
                   className={`text-left p-3.5 rounded-2xl border text-sm font-medium transition-colors cursor-pointer ${
                     selected
-                      ? 'bg-[#FFF5F3] border-[#E05A47] text-stone-900 font-semibold'
-                      : 'bg-[#FAF8F5] border-stone-200 text-stone-700 hover:border-stone-400'
+                      ? 'bg-bm-primary-soft border-bm-primary text-stone-900 font-semibold'
+                      : 'bg-bm-canvas border-stone-200 text-stone-700 hover:border-stone-400'
                   }`}
                 >
                   {c.text}
@@ -633,7 +633,7 @@ export const ThreeCirclesGame: React.FC<ThreeCirclesGameProps> = ({
               maxLength={200}
               rows={3}
               placeholder="Προαιρετική ιδιωτική σημείωση (έως 200 χαρακτήρες)..."
-              className="w-full rounded-2xl border border-stone-300 bg-[#FAF8F5] px-4 py-3 text-sm text-stone-900 focus:outline-none focus:border-[#0D9488]"
+              className="w-full rounded-2xl border border-stone-300 bg-bm-canvas px-4 py-3 text-sm text-stone-900 focus:outline-none focus:border-bm-secondary"
             />
             <div className="flex justify-between text-xs text-stone-400">
               <span>Μένει μόνο δική σου</span>
@@ -653,7 +653,7 @@ export const ThreeCirclesGame: React.FC<ThreeCirclesGameProps> = ({
               type="button"
               disabled={saving || !pickedConcernId}
               onClick={() => void handleSubmitStep2()}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover disabled:opacity-50 cursor-pointer"
             >
               Κράτα το μικρό βήμα
               <ArrowRight className="w-4 h-4" />
@@ -666,7 +666,7 @@ export const ThreeCirclesGame: React.FC<ThreeCirclesGameProps> = ({
       {gameState.step === 3 && (
         <div className="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-xs space-y-6 max-w-3xl mx-auto">
           <div className="text-center space-y-2">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F0FDFA] border border-[#99F6E4] text-xs font-bold text-[#0F766E]">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-bm-secondary-soft border border-bm-secondary-border text-xs font-bold text-bm-secondary-dark">
               <Sparkles className="w-3.5 h-3.5" />
               Ο Χάρτης των Κύκλων σου
             </div>
@@ -695,8 +695,8 @@ export const ThreeCirclesGame: React.FC<ThreeCirclesGameProps> = ({
           </div>
 
           {pickedConcernId > 0 && (
-            <div className="bg-[#FAF8F5] border border-stone-200 rounded-2xl p-4 space-y-1.5">
-              <p className="text-xs font-bold text-[#0D9488] uppercase">
+            <div className="bg-bm-canvas border border-stone-200 rounded-2xl p-4 space-y-1.5">
+              <p className="text-xs font-bold text-bm-secondary uppercase">
                 Η κάρτα που διάλεξες & το μικρό σου βήμα
               </p>
               <p className="text-sm font-bold text-stone-900">
@@ -722,7 +722,7 @@ export const ThreeCirclesGame: React.FC<ThreeCirclesGameProps> = ({
               type="button"
               disabled={saving}
               onClick={() => void handleFinishMilestone()}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0D9488] text-white text-sm font-semibold hover:bg-[#0F766E] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bm-secondary text-white text-sm font-semibold hover:bg-bm-secondary-dark transition-colors cursor-pointer"
             >
               <Sparkles className="w-4 h-4" />
               Αποθήκευση κάρτας στη Βιβλιοθήκη

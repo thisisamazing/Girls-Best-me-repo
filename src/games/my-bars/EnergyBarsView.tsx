@@ -395,7 +395,7 @@ export const EnergyBarsView: React.FC<EnergyBarsViewProps> = ({
                 </h2>
               </div>
               {todayState.sleepChoice && (
-                <span className="text-xs font-semibold text-[#0D9488] inline-flex items-center gap-1">
+                <span className="text-xs font-semibold text-bm-secondary inline-flex items-center gap-1">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   Έγινε για σήμερα
                 </span>
@@ -452,7 +452,7 @@ export const EnergyBarsView: React.FC<EnergyBarsViewProps> = ({
             </div>
 
             {toast && (
-              <div className="rounded-xl bg-[#F0FDFA] border border-[#99F6E4] px-4 py-2.5 text-xs font-semibold text-[#0F766E] flex items-center gap-2">
+              <div className="rounded-xl bg-bm-secondary-soft border border-bm-secondary-border px-4 py-2.5 text-xs font-semibold text-bm-secondary-dark flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
                 <span>{toast}</span>
               </div>
@@ -473,7 +473,7 @@ export const EnergyBarsView: React.FC<EnergyBarsViewProps> = ({
                     type="button"
                     disabled={saving}
                     onClick={() => void handleLogActivity(act)}
-                    className="text-left rounded-2xl border border-stone-200 bg-[#FAF8F5] hover:bg-white hover:border-[#0D9488] p-3.5 transition-colors cursor-pointer flex items-start justify-between gap-3"
+                    className="text-left rounded-2xl border border-stone-200 bg-bm-canvas hover:bg-white hover:border-bm-secondary p-3.5 transition-colors cursor-pointer flex items-start justify-between gap-3"
                   >
                     <div className="space-y-1 min-w-0">
                       <p className="text-sm font-semibold text-stone-900">
@@ -490,7 +490,7 @@ export const EnergyBarsView: React.FC<EnergyBarsViewProps> = ({
                         </p>
                       )}
                     </div>
-                    <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-white border border-stone-200 text-[#0D9488] shrink-0">
+                    <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-white border border-stone-200 text-bm-secondary shrink-0">
                       <Plus className="w-4 h-4" />
                     </span>
                   </button>
@@ -520,7 +520,7 @@ export const EnergyBarsView: React.FC<EnergyBarsViewProps> = ({
           {/* End-of-day Summary */}
           <section className="bg-white border border-stone-200 rounded-3xl p-5 sm:p-6 space-y-4">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#E05A47]" />
+              <Sparkles className="w-4 h-4 text-bm-primary" />
               <h2 className="text-lg font-bold text-stone-900">
                 Απολογισμός τέλους ημέρας
               </h2>
@@ -540,7 +540,7 @@ export const EnergyBarsView: React.FC<EnergyBarsViewProps> = ({
                     onClick={() => setSelectedFocus(dim)}
                     className={`rounded-2xl border p-3.5 text-left transition-colors cursor-pointer ${
                       isSelected
-                        ? 'border-[#E05A47] bg-[#FFF5F3] text-stone-900 ring-1 ring-[#E05A47]/30'
+                        ? 'border-bm-primary bg-bm-primary-soft text-stone-900 ring-1 ring-bm-primary/30'
                         : 'border-stone-200 bg-white text-stone-700 hover:border-stone-300'
                     }`}
                   >
@@ -558,14 +558,14 @@ export const EnergyBarsView: React.FC<EnergyBarsViewProps> = ({
                 type="button"
                 disabled={saving || !effectiveFocus}
                 onClick={() => void handleCompleteEod()}
-                className="px-6 py-2.5 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] disabled:opacity-50 transition-colors cursor-pointer"
+                className="px-6 py-2.5 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover disabled:opacity-50 transition-colors cursor-pointer"
               >
                 {todayState.eodCompleted
                   ? 'Ενημέρωση απολογισμού'
                   : 'Ολοκλήρωση ημέρας'}
               </button>
               {todayState.eodCompleted && todayState.tomorrowFocus && (
-                <span className="text-xs font-semibold text-[#0D9488]">
+                <span className="text-xs font-semibold text-bm-secondary">
                   ✓ Σημειώθηκε για αύριο:{' '}
                   {ENERGY_DIMENSION_LABELS[todayState.tomorrowFocus].label}
                 </span>
@@ -579,7 +579,7 @@ export const EnergyBarsView: React.FC<EnergyBarsViewProps> = ({
       {tab === 'week' && (
         <section className="bg-white border border-stone-200 rounded-3xl p-5 sm:p-6 space-y-5">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wide text-[#0D9488]">
+            <p className="text-xs font-bold uppercase tracking-wide text-bm-secondary">
               Τελευταίες 7 ημέρες
             </p>
             <h2 className="text-xl font-bold text-stone-900 mt-0.5">

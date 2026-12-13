@@ -210,7 +210,7 @@ export const BarsDashboardView: React.FC<BarsDashboardViewProps> = ({
         <button
           type="button"
           onClick={onOpenSimulator}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] transition-colors cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover transition-colors cursor-pointer whitespace-nowrap"
         >
           <Wand2 className="w-4 h-4" />
           Τι θα γινόταν αν;
@@ -220,8 +220,8 @@ export const BarsDashboardView: React.FC<BarsDashboardViewProps> = ({
       <BarsReflectionBanner />
 
       {!gameState.firstUsed && (
-        <div className="rounded-2xl bg-[#F0FDFA] border border-[#99F6E4] p-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 text-xs sm:text-sm text-[#0F766E]">
+        <div className="rounded-2xl bg-bm-secondary-soft border border-bm-secondary-border p-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 text-xs sm:text-sm text-bm-secondary-dark">
             <Compass className="w-5 h-5 shrink-0" />
             <span>
               Είναι η πρώτη φορά που ανοίγεις την επισκόπηση όλων των μπαρών!
@@ -231,7 +231,7 @@ export const BarsDashboardView: React.FC<BarsDashboardViewProps> = ({
             type="button"
             disabled={saving}
             onClick={() => void handleFirstVisitCheckIn()}
-            className="px-4 py-2 rounded-xl bg-[#0D9488] text-white text-xs font-semibold hover:bg-[#0f766e] cursor-pointer whitespace-nowrap"
+            className="px-4 py-2 rounded-xl bg-bm-secondary text-white text-xs font-semibold hover:bg-[#0f766e] cursor-pointer whitespace-nowrap"
           >
             Πρώτη ματιά (+40 XP)
           </button>
@@ -242,7 +242,7 @@ export const BarsDashboardView: React.FC<BarsDashboardViewProps> = ({
       <section className="bg-white border border-stone-200 rounded-3xl p-5 sm:p-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wide text-[#0D9488]">
+            <p className="text-xs font-bold uppercase tracking-wide text-bm-secondary">
               1. Σχέσεις — Συνολική πρόοδος
             </p>
             <p className="text-xs text-stone-500 mt-0.5">
@@ -252,7 +252,7 @@ export const BarsDashboardView: React.FC<BarsDashboardViewProps> = ({
           <button
             type="button"
             onClick={onOpenRelationships}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-[#0D9488] hover:underline cursor-pointer"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-bm-secondary hover:underline cursor-pointer"
           >
             Άνοιγμα λογαριασμού σχέσεων
             <ArrowRight className="w-3.5 h-3.5" />
@@ -286,7 +286,7 @@ export const BarsDashboardView: React.FC<BarsDashboardViewProps> = ({
             2. Κάθε NPC πρόσωπο ξεχωριστά
           </h2>
           {people.length === 0 ? (
-            <div className="rounded-2xl bg-[#FAF8F5] border border-stone-200 p-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="rounded-2xl bg-bm-canvas border border-stone-200 p-4 flex flex-wrap items-center justify-between gap-3">
               <p className="text-xs text-stone-600">
                 Δεν έχεις προσθέσει ακόμη NPC πρόσωπα στον λογαριασμό σχέσεων.
               </p>
@@ -303,7 +303,7 @@ export const BarsDashboardView: React.FC<BarsDashboardViewProps> = ({
               {people.map((person) => (
                 <div
                   key={person.id}
-                  className="rounded-2xl border border-stone-200 bg-[#FAF8F5] p-3.5 flex items-center gap-3"
+                  className="rounded-2xl border border-stone-200 bg-bm-canvas p-3.5 flex items-center gap-3"
                 >
                   <div className="bg-white border border-stone-200 rounded-xl px-1 pt-0.5 shrink-0">
                     <AvatarCanvas avatar={person.avatar} size={46} />
@@ -391,7 +391,7 @@ export const BarsDashboardView: React.FC<BarsDashboardViewProps> = ({
               {last5Logs.map((log) => (
                 <div
                   key={log.id}
-                  className="rounded-xl border border-stone-200 bg-[#FAF8F5] px-3.5 py-2.5 text-xs flex items-center justify-between gap-2"
+                  className="rounded-xl border border-stone-200 bg-bm-canvas px-3.5 py-2.5 text-xs flex items-center justify-between gap-2"
                 >
                   <div className="min-w-0">
                     <p className="font-semibold text-stone-900 truncate">
@@ -418,7 +418,7 @@ export const BarsDashboardView: React.FC<BarsDashboardViewProps> = ({
         <div className="lg:col-span-6 bg-white border border-stone-200 rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4">
           <form onSubmit={handleSaveReflectionMilestone} className="space-y-3">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#E05A47]" />
+              <Sparkles className="w-4 h-4 text-bm-primary" />
               <h2 className="text-base font-bold text-stone-900">
                 5. Μικρή σκέψη πάνω στη συνολική εικόνα
               </h2>
@@ -432,7 +432,7 @@ export const BarsDashboardView: React.FC<BarsDashboardViewProps> = ({
               maxLength={200}
               rows={2}
               placeholder="π.χ. Θέλω αύριο να δώσω λίγο χρόνο στον ύπνο και ένα μήνυμα στη φίλη μου..."
-              className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm text-stone-900 focus:outline-none focus:border-[#0D9488]"
+              className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm text-stone-900 focus:outline-none focus:border-bm-secondary"
             />
             <div className="flex flex-wrap gap-2.5">
               <button
@@ -447,7 +447,7 @@ export const BarsDashboardView: React.FC<BarsDashboardViewProps> = ({
               <button
                 type="button"
                 onClick={onOpenSimulator}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#E05A47] text-white text-xs font-semibold hover:bg-[#c94b39] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-bm-primary text-white text-xs font-semibold hover:bg-bm-primary-hover cursor-pointer"
               >
                 <Wand2 className="w-3.5 h-3.5" />
                 Δοκίμασε «Τι θα γινόταν αν;»

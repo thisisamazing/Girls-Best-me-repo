@@ -38,14 +38,14 @@ const KIND_META: Record<
 > = {
   rock: {
     badge: 'Πέτρα',
-    chipClass: 'bg-[#FFF5F3] border-[#F8B4AA] text-[#B43C2D]',
-    stoneClass: 'bg-gradient-to-br from-[#E05A47] to-[#C84432] text-white border-[#B43C2D]',
+    chipClass: 'bg-bm-primary-soft border-[#F8B4AA] text-[#B43C2D]',
+    stoneClass: 'bg-gradient-to-br from-bm-primary to-[#C84432] text-white border-[#B43C2D]',
     sizeLabel: 'Μεγάλη',
   },
   pebble: {
     badge: 'Βότσαλο',
-    chipClass: 'bg-[#F0FDFA] border-[#99F6E4] text-[#0F766E]',
-    stoneClass: 'bg-gradient-to-br from-[#0D9488] to-[#0F766E] text-white border-[#0F766E]',
+    chipClass: 'bg-bm-secondary-soft border-bm-secondary-border text-bm-secondary-dark',
+    stoneClass: 'bg-gradient-to-br from-bm-secondary to-bm-secondary-dark text-white border-bm-secondary-dark',
     sizeLabel: 'Μεσαίο',
   },
   sand: {
@@ -338,11 +338,11 @@ export const JarOfRocksGame: React.FC<JarOfRocksGameProps> = ({
 
           <div className="flex flex-wrap items-center gap-4 text-[11px] text-stone-600 pb-2 border-b border-stone-100">
             <span className="inline-flex items-center gap-1.5 font-semibold text-stone-800">
-              <span className="w-5 h-4 rounded-md bg-[#E05A47] inline-block" />
+              <span className="w-5 h-4 rounded-md bg-bm-primary inline-block" />
               Πέτρα = πολύ μεγάλη
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-3 h-2.5 rounded-full bg-[#0D9488] inline-block" />
+              <span className="w-3 h-2.5 rounded-full bg-bm-secondary inline-block" />
               Βότσαλο = μεσαίο
             </span>
             <span className="inline-flex items-center gap-1.5">
@@ -352,7 +352,7 @@ export const JarOfRocksGame: React.FC<JarOfRocksGameProps> = ({
           </div>
 
           {remainingItems.length === 0 ? (
-            <div className="bg-[#FAF8F5] border border-stone-200 rounded-2xl p-5 text-center space-y-2">
+            <div className="bg-bm-canvas border border-stone-200 rounded-2xl p-5 text-center space-y-2">
               <p className="text-sm font-bold text-stone-900">
                 Έβαλες και τα {allItems.length} στοιχεία!
               </p>
@@ -368,9 +368,9 @@ export const JarOfRocksGame: React.FC<JarOfRocksGameProps> = ({
                 const meta = KIND_META[item.kind];
                 const previewIcon =
                   item.kind === 'rock' ? (
-                    <span className="w-7 h-5 rounded-lg bg-[#E05A47] border border-[#B43C2D] shrink-0 shadow-xs" />
+                    <span className="w-7 h-5 rounded-lg bg-bm-primary border border-[#B43C2D] shrink-0 shadow-xs" />
                   ) : item.kind === 'pebble' ? (
-                    <span className="w-4 h-3 rounded-full bg-[#0D9488] border border-[#0F766E] shrink-0" />
+                    <span className="w-4 h-3 rounded-full bg-bm-secondary border border-bm-secondary-dark shrink-0" />
                   ) : (
                     <span className="w-2 h-2 rounded-full bg-amber-400 border border-amber-500 shrink-0" />
                   );
@@ -390,9 +390,9 @@ export const JarOfRocksGame: React.FC<JarOfRocksGameProps> = ({
                     onClick={() => void handleDropItemIntoJar(item.id)}
                     className={`text-left p-3 rounded-2xl border transition-transform active:scale-[0.98] hover:-translate-y-0.5 cursor-pointer flex items-center justify-between gap-2.5 ${
                       item.kind === 'rock'
-                        ? 'bg-[#FFF5F3] border-[#F8B4AA]'
+                        ? 'bg-bm-primary-soft border-[#F8B4AA]'
                         : item.kind === 'pebble'
-                        ? 'bg-[#F0FDFA] border-[#99F6E4]'
+                        ? 'bg-bm-secondary-soft border-bm-secondary-border'
                         : 'bg-amber-50/70 border-amber-200'
                     }`}
                   >
@@ -451,7 +451,7 @@ export const JarOfRocksGame: React.FC<JarOfRocksGameProps> = ({
               if (id) void handleDropItemIntoJar(id);
             }}
             className={`bg-white border-2 rounded-3xl p-5 sm:p-6 transition-colors ${
-              isOverJar ? 'border-[#0D9488] bg-[#F0FDFA]/40' : 'border-stone-200'
+              isOverJar ? 'border-bm-secondary bg-bm-secondary-soft/40' : 'border-stone-200'
             }`}
           >
             <div className="flex items-center justify-between mb-3">
@@ -510,7 +510,7 @@ export const JarOfRocksGame: React.FC<JarOfRocksGameProps> = ({
 
             {/* Overflow items outside the jar */}
             {overflowItems.length > 0 && (
-              <div className="mt-4 bg-[#FAF8F5] border border-stone-200 rounded-2xl p-4 space-y-2.5">
+              <div className="mt-4 bg-bm-canvas border border-stone-200 rounded-2xl p-4 space-y-2.5">
                 <p className="text-xs font-bold text-stone-800">
                   Έξω από το βάζο (δεν χωράνε από πάνω):
                 </p>
@@ -543,7 +543,7 @@ export const JarOfRocksGame: React.FC<JarOfRocksGameProps> = ({
                   type="button"
                   disabled={saving}
                   onClick={() => void handleFinishRound1()}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover transition-colors cursor-pointer"
                 >
                   <Sparkles className="w-4 h-4" />
                   Πάμε στον Γύρο 2
@@ -556,8 +556,8 @@ export const JarOfRocksGame: React.FC<JarOfRocksGameProps> = ({
             {roundNumber === 2 && currentRoundOrder.length === allItems.length && (
               <div className="mt-4 pt-4 border-t border-stone-100 space-y-4">
                 {packing.allFit ? (
-                  <div className="bg-[#F0FDFA] border border-[#99F6E4] rounded-2xl p-4 space-y-1.5">
-                    <p className="text-sm font-bold text-[#0F766E]">
+                  <div className="bg-bm-secondary-soft border border-bm-secondary-border rounded-2xl p-4 space-y-1.5">
+                    <p className="text-sm font-bold text-bm-secondary-dark">
                       Η άμμος χωράει πάντα, όταν μπαίνει τελευταία. Δεν χρειάζεται να τη διώξεις.
                     </p>
                     <p className="text-xs text-stone-700 leading-relaxed">
@@ -588,7 +588,7 @@ export const JarOfRocksGame: React.FC<JarOfRocksGameProps> = ({
                   <button
                     type="button"
                     onClick={() => void onSaveGameState({ step: 4 })}
-                    className="ml-auto inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0D9488] text-white text-sm font-semibold hover:bg-[#0b7e74] transition-colors cursor-pointer"
+                    className="ml-auto inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-bm-secondary text-white text-sm font-semibold hover:bg-[#0b7e74] transition-colors cursor-pointer"
                   >
                     Συνέχεια στο κλείσιμο
                     <ArrowRight className="w-4 h-4" />
@@ -649,7 +649,7 @@ export const JarOfRocksGame: React.FC<JarOfRocksGameProps> = ({
                   active
                     ? 'bg-stone-900 text-white border-stone-900'
                     : canClick
-                    ? 'bg-[#FAF8F5] text-stone-700 border-stone-200 hover:border-stone-400 cursor-pointer'
+                    ? 'bg-bm-canvas text-stone-700 border-stone-200 hover:border-stone-400 cursor-pointer'
                     : 'bg-stone-50 text-stone-400 border-stone-200/70 cursor-not-allowed'
                 }`}
               >
@@ -664,7 +664,7 @@ export const JarOfRocksGame: React.FC<JarOfRocksGameProps> = ({
       {step === 1 && (
         <div className="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
           <div>
-            <p className="text-xs font-bold text-[#E05A47] mb-1">
+            <p className="text-xs font-bold text-bm-primary mb-1">
               Βήμα 1 από 4 · Επιλογή {selectedRocks.length}/4
             </p>
             <h2 className="text-xl font-bold text-stone-900 mb-1">
@@ -685,13 +685,13 @@ export const JarOfRocksGame: React.FC<JarOfRocksGameProps> = ({
                   onClick={() => toggleRockChoice(rock)}
                   className={`text-left p-4 rounded-2xl border-2 transition-colors cursor-pointer flex items-center justify-between gap-2 ${
                     selected
-                      ? 'border-[#0D9488] bg-[#F0FDFA] text-stone-900'
-                      : 'border-stone-200 bg-[#FAF8F5] hover:border-stone-300 text-stone-800'
+                      ? 'border-bm-secondary bg-bm-secondary-soft text-stone-900'
+                      : 'border-stone-200 bg-bm-canvas hover:border-stone-300 text-stone-800'
                   }`}
                 >
                   <span className="text-sm font-semibold">{rock}</span>
                   {selected && (
-                    <CheckCircle2 className="w-4 h-4 text-[#0D9488] shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-bm-secondary shrink-0" />
                   )}
                 </button>
               );
@@ -699,7 +699,7 @@ export const JarOfRocksGame: React.FC<JarOfRocksGameProps> = ({
           </div>
 
           {/* Custom 1 rock input (max 40 chars) */}
-          <div className="bg-[#FAF8F5] border border-stone-200 rounded-2xl p-4 space-y-2">
+          <div className="bg-bm-canvas border border-stone-200 rounded-2xl p-4 space-y-2">
             <label
               htmlFor="custom-big-rock"
               className="block text-xs font-semibold text-stone-800"
@@ -732,9 +732,9 @@ export const JarOfRocksGame: React.FC<JarOfRocksGameProps> = ({
                     key={r}
                     type="button"
                     onClick={() => toggleRockChoice(r)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-[#0D9488] text-xs font-semibold text-stone-900 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-bm-secondary text-xs font-semibold text-stone-900 cursor-pointer"
                   >
-                    <Check className="w-3.5 h-3.5 text-[#0D9488]" />
+                    <Check className="w-3.5 h-3.5 text-bm-secondary" />
                     <span>{r}</span>
                   </button>
                 ))}
@@ -747,7 +747,7 @@ export const JarOfRocksGame: React.FC<JarOfRocksGameProps> = ({
               type="button"
               disabled={selectedRocks.length !== 4 || saving}
               onClick={() => void handleConfirmRocks()}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] disabled:opacity-40 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover disabled:opacity-40 transition-colors cursor-pointer"
             >
               Αποθήκευση 4 πετρών & Πάμε στο βάζο
               <ArrowRight className="w-4 h-4" />
@@ -764,7 +764,7 @@ export const JarOfRocksGame: React.FC<JarOfRocksGameProps> = ({
       {step === 4 && (
         <div className="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-xs max-w-2xl mx-auto space-y-6">
           <div>
-            <p className="text-xs font-bold text-[#0D9488] mb-1">
+            <p className="text-xs font-bold text-bm-secondary mb-1">
               Κλείσιμο · Μόνο για εσένα
             </p>
             <h2 className="text-xl sm:text-2xl font-bold text-stone-900">
@@ -785,13 +785,13 @@ export const JarOfRocksGame: React.FC<JarOfRocksGameProps> = ({
                   onClick={() => setRarestRock(rock)}
                   className={`text-left p-4 rounded-2xl border-2 transition-colors cursor-pointer flex items-center justify-between gap-2 ${
                     selected
-                      ? 'border-[#0D9488] bg-[#F0FDFA] text-stone-900'
-                      : 'border-stone-200 bg-[#FAF8F5] hover:border-stone-300 text-stone-800'
+                      ? 'border-bm-secondary bg-bm-secondary-soft text-stone-900'
+                      : 'border-stone-200 bg-bm-canvas hover:border-stone-300 text-stone-800'
                   }`}
                 >
                   <span className="text-sm font-bold">{rock}</span>
                   {selected && (
-                    <CheckCircle2 className="w-4 h-4 text-[#0D9488] shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-bm-secondary shrink-0" />
                   )}
                 </button>
               );
@@ -812,7 +812,7 @@ export const JarOfRocksGame: React.FC<JarOfRocksGameProps> = ({
               value={closingNote}
               onChange={(e) => setClosingNote(e.target.value.slice(0, 200))}
               placeholder="Π.χ. Αυτή την εβδομάδα άφησα τον ύπνο για πιο αργά — θέλω να του δώσω χώρο..."
-              className="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900 resize-none"
+              className="w-full px-4 py-3 rounded-xl bg-bm-canvas border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900 resize-none"
             />
             <p className="text-[11px] text-stone-500 text-right tabular-nums">
               {closingNote.length}/200
@@ -833,7 +833,7 @@ export const JarOfRocksGame: React.FC<JarOfRocksGameProps> = ({
               type="button"
               disabled={!rarestRock || saving}
               onClick={() => void handleCompleteGame()}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] disabled:opacity-40 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover disabled:opacity-40 transition-colors cursor-pointer"
             >
               <Sparkles className="w-4 h-4" />
               Αποθήκευση & Μεγάλος Εορτασμός

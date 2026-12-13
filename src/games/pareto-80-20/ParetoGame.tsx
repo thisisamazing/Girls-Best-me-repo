@@ -247,8 +247,8 @@ export const ParetoGame: React.FC<ParetoGameProps> = ({
         </h1>
 
         {/* Info card */}
-        <div className="bg-[#FAF8F5] border border-stone-200 rounded-2xl p-4 flex items-start gap-3">
-          <Info className="w-4 h-4 text-[#0D9488] shrink-0 mt-0.5" />
+        <div className="bg-bm-canvas border border-stone-200 rounded-2xl p-4 flex items-start gap-3">
+          <Info className="w-4 h-4 text-bm-secondary shrink-0 mt-0.5" />
           <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
             {PARETO_INFO_TEXT}
           </p>
@@ -277,7 +277,7 @@ export const ParetoGame: React.FC<ParetoGameProps> = ({
                   active
                     ? 'bg-stone-900 text-white border-stone-900'
                     : canClick
-                    ? 'bg-[#FAF8F5] text-stone-700 border-stone-200 hover:border-stone-400 cursor-pointer'
+                    ? 'bg-bm-canvas text-stone-700 border-stone-200 hover:border-stone-400 cursor-pointer'
                     : 'bg-stone-50 text-stone-400 border-stone-200/70 cursor-not-allowed'
                 }`}
               >
@@ -307,7 +307,7 @@ export const ParetoGame: React.FC<ParetoGameProps> = ({
                 type="button"
                 disabled={saving}
                 onClick={() => void handleSelectGoal(goal.id)}
-                className="text-left p-5 rounded-2xl border-2 border-stone-200 bg-[#FAF8F5] hover:border-[#E05A47] hover:bg-[#FFF5F3]/50 transition-colors cursor-pointer space-y-1.5"
+                className="text-left p-5 rounded-2xl border-2 border-stone-200 bg-bm-canvas hover:border-bm-primary hover:bg-bm-primary-soft/50 transition-colors cursor-pointer space-y-1.5"
               >
                 <p className="text-base font-bold text-stone-900">{goal.title}</p>
                 <p className="text-xs text-stone-600 leading-relaxed">
@@ -324,14 +324,14 @@ export const ParetoGame: React.FC<ParetoGameProps> = ({
         <div className="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-xs font-bold text-[#E05A47] mb-1">
+              <p className="text-xs font-bold text-bm-primary mb-1">
                 Στόχος: {activeGoal.title}
               </p>
               <h2 className="text-xl font-bold text-stone-900">
                 Ποιες 3 κάρτες πιστεύεις ότι μετράνε περισσότερο;
               </h2>
             </div>
-            <span className="text-sm font-mono font-bold text-[#0D9488] tabular-nums">
+            <span className="text-sm font-mono font-bold text-bm-secondary tabular-nums">
               {selectedCardIds.length}/3 επιλεγμένες
             </span>
           </div>
@@ -346,13 +346,13 @@ export const ParetoGame: React.FC<ParetoGameProps> = ({
                   onClick={() => toggleCardSelection(card.id)}
                   className={`text-left p-4 rounded-2xl border-2 transition-colors cursor-pointer flex items-center justify-between gap-3 ${
                     selected
-                      ? 'border-[#0D9488] bg-[#F0FDFA] text-stone-900'
-                      : 'border-stone-200 bg-[#FAF8F5] hover:border-stone-300 text-stone-800'
+                      ? 'border-bm-secondary bg-bm-secondary-soft text-stone-900'
+                      : 'border-stone-200 bg-bm-canvas hover:border-stone-300 text-stone-800'
                   }`}
                 >
                   <span className="text-sm font-semibold">{card.label}</span>
                   {selected && (
-                    <CheckCircle2 className="w-4 h-4 text-[#0D9488] shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-bm-secondary shrink-0" />
                   )}
                 </button>
               );
@@ -364,7 +364,7 @@ export const ParetoGame: React.FC<ParetoGameProps> = ({
               type="button"
               disabled={selectedCardIds.length !== 3 || saving}
               onClick={() => void handleConfirmThreeCards()}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] disabled:opacity-40 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover disabled:opacity-40 transition-colors cursor-pointer"
             >
               <Sparkles className="w-4 h-4" />
               Κλείδωσε τις 3 επιλογές μου
@@ -407,11 +407,11 @@ export const ParetoGame: React.FC<ParetoGameProps> = ({
                   </p>
                 </div>
 
-                <div className="bg-[#F0FDFA] border border-[#99F6E4] rounded-2xl px-4 py-2.5 text-right">
-                  <p className="text-[11px] font-semibold text-[#0F766E]">
+                <div className="bg-bm-secondary-soft border border-bm-secondary-border rounded-2xl px-4 py-2.5 text-right">
+                  <p className="text-[11px] font-semibold text-bm-secondary-dark">
                     Οι 3 επιλογές σου κάλυψαν
                   </p>
-                  <p className="text-xl font-mono font-bold text-[#0F766E] tabular-nums">
+                  <p className="text-xl font-mono font-bold text-bm-secondary-dark tabular-nums">
                     {chosenImpactTotal}%
                   </p>
                 </div>
@@ -425,8 +425,8 @@ export const ParetoGame: React.FC<ParetoGameProps> = ({
                       key={card.id}
                       className={`p-3.5 rounded-2xl border ${
                         isMine
-                          ? 'bg-[#F0FDFA]/70 border-[#0D9488]'
-                          : 'bg-[#FAF8F5] border-stone-200'
+                          ? 'bg-bm-secondary-soft/70 border-bm-secondary'
+                          : 'bg-bm-canvas border-stone-200'
                       }`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
@@ -435,7 +435,7 @@ export const ParetoGame: React.FC<ParetoGameProps> = ({
                             {card.label}
                           </span>
                           {isMine && (
-                            <span className="text-[11px] font-bold text-[#0F766E]">
+                            <span className="text-[11px] font-bold text-bm-secondary-dark">
                               · Δική σου επιλογή
                             </span>
                           )}
@@ -449,7 +449,7 @@ export const ParetoGame: React.FC<ParetoGameProps> = ({
                         <div
                           style={{ width: `${Math.min(100, card.impact * 2.8)}%` }}
                           className={`h-full rounded-full transition-all duration-500 ${
-                            isMine ? 'bg-[#0D9488]' : 'bg-[#E05A47]/80'
+                            isMine ? 'bg-bm-secondary' : 'bg-bm-primary/80'
                           }`}
                         />
                       </div>
@@ -464,7 +464,7 @@ export const ParetoGame: React.FC<ParetoGameProps> = ({
                 <button
                   type="button"
                   onClick={() => void onSaveGameState({ step: 4 })}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover cursor-pointer"
                 >
                   Πάμε στη δική σου δοκιμή
                   <ArrowRight className="w-4 h-4" />
@@ -479,7 +479,7 @@ export const ParetoGame: React.FC<ParetoGameProps> = ({
       {step === 4 && activeGoal && (
         <div className="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-xs max-w-2xl mx-auto space-y-6">
           <div>
-            <p className="text-xs font-bold text-[#0D9488] mb-1">
+            <p className="text-xs font-bold text-bm-secondary mb-1">
               Βήμα 4 από 4 · Ιδιωτική δοκιμή
             </p>
             <h2 className="text-xl sm:text-2xl font-bold text-stone-900">
@@ -500,15 +500,15 @@ export const ParetoGame: React.FC<ParetoGameProps> = ({
                   onClick={() => setWeeklyExperiment(card.label.slice(0, 200))}
                   className={`text-left p-3.5 rounded-2xl border-2 transition-colors cursor-pointer flex items-center justify-between gap-2 ${
                     selected
-                      ? 'border-[#0D9488] bg-[#F0FDFA]'
-                      : 'border-stone-200 bg-[#FAF8F5] hover:border-stone-300'
+                      ? 'border-bm-secondary bg-bm-secondary-soft'
+                      : 'border-stone-200 bg-bm-canvas hover:border-stone-300'
                   }`}
                 >
                   <span className="text-sm font-semibold text-stone-900">
                     {card.label}
                   </span>
                   {selected && (
-                    <CheckCircle2 className="w-4 h-4 text-[#0D9488] shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-bm-secondary shrink-0" />
                   )}
                 </button>
               );
@@ -529,7 +529,7 @@ export const ParetoGame: React.FC<ParetoGameProps> = ({
               value={weeklyExperiment}
               onChange={(e) => setWeeklyExperiment(e.target.value.slice(0, 200))}
               placeholder="Π.χ. Θα αφήνω το κινητό στο σαλόνι για τα πρώτα 25 λεπτά διαβάσματος..."
-              className="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900 resize-none"
+              className="w-full px-4 py-3 rounded-xl bg-bm-canvas border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900 resize-none"
             />
             <p className="text-[11px] text-stone-500 text-right tabular-nums">
               {weeklyExperiment.length}/200
@@ -550,7 +550,7 @@ export const ParetoGame: React.FC<ParetoGameProps> = ({
               type="button"
               disabled={saving}
               onClick={() => void handleCompleteGame()}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] disabled:opacity-40 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover disabled:opacity-40 transition-colors cursor-pointer"
             >
               <Sparkles className="w-4 h-4" />
               Αποθήκευση & Μεγάλος Εορτασμός

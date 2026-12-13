@@ -38,15 +38,15 @@ const CHOICE_META: {
     id: 'mimoumai',
     label: 'Μιμούμαι',
     hint: 'Μου ταιριάζει, θέλω να το κρατήσω',
-    activeClass: 'border-[#0D9488] bg-[#F0FDFA] text-stone-900',
-    columnBadgeClass: 'bg-[#F0FDFA] border-[#99F6E4] text-[#0F766E]',
+    activeClass: 'border-bm-secondary bg-bm-secondary-soft text-stone-900',
+    columnBadgeClass: 'bg-bm-secondary-soft border-bm-secondary-border text-bm-secondary-dark',
   },
   {
     id: 'apofeugo',
     label: 'Αποφεύγω',
     hint: 'Δεν μου ταιριάζει αυτή η συμπεριφορά',
-    activeClass: 'border-[#E05A47] bg-[#FFF5F3] text-stone-900',
-    columnBadgeClass: 'bg-[#FFF5F3] border-[#FECDD3] text-[#BE123C]',
+    activeClass: 'border-bm-primary bg-bm-primary-soft text-stone-900',
+    columnBadgeClass: 'bg-bm-primary-soft border-[#FECDD3] text-[#BE123C]',
   },
   {
     id: 'exartatai',
@@ -297,7 +297,7 @@ export const MirrorOrWarningGame: React.FC<MirrorOrWarningGameProps> = ({
                   active
                     ? 'bg-stone-900 text-white border-stone-900'
                     : canClick
-                    ? 'bg-[#FAF8F5] text-stone-700 border-stone-200 hover:border-stone-400 cursor-pointer'
+                    ? 'bg-bm-canvas text-stone-700 border-stone-200 hover:border-stone-400 cursor-pointer'
                     : 'bg-stone-50 text-stone-400 border-stone-200/70 cursor-not-allowed'
                 }`}
               >
@@ -323,9 +323,9 @@ export const MirrorOrWarningGame: React.FC<MirrorOrWarningGameProps> = ({
                   onClick={() => void onSaveGameState({ currentStoryIndex: idx })}
                   className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                     isCurrent
-                      ? 'bg-[#E05A47] text-white border-[#E05A47]'
+                      ? 'bg-bm-primary text-white border-bm-primary'
                       : entry.completed
-                      ? 'bg-[#F0FDFA] text-[#0F766E] border-[#99F6E4]'
+                      ? 'bg-bm-secondary-soft text-bm-secondary-dark border-bm-secondary-border'
                       : 'bg-white text-stone-600 border-stone-200 hover:border-stone-400'
                   }`}
                 >
@@ -342,7 +342,7 @@ export const MirrorOrWarningGame: React.FC<MirrorOrWarningGameProps> = ({
             <div className="flex flex-col md:flex-row gap-6 items-center md:items-start">
               {/* NPC Avatar */}
               <div className="flex flex-col items-center shrink-0">
-                <div className="bg-gradient-to-b from-[#EFF6FF] to-[#FFE8E2]/60 border border-stone-200/80 rounded-2xl px-3 pt-2 pb-1">
+                <div className="bg-gradient-to-b from-[#EFF6FF] to-bm-primary-soft/60 border border-stone-200/80 rounded-2xl px-3 pt-2 pb-1">
                   <AvatarCanvas
                     avatar={currentStoryDef.avatar}
                     expression="neutral"
@@ -359,7 +359,7 @@ export const MirrorOrWarningGame: React.FC<MirrorOrWarningGameProps> = ({
               {/* Story Body */}
               <div className="flex-1 space-y-5 w-full">
                 <div>
-                  <span className="inline-block text-xs font-semibold text-[#E05A47] mb-1">
+                  <span className="inline-block text-xs font-semibold text-bm-primary mb-1">
                     Ιστορία {currentStoryDef.id} από 6 · {currentStoryDef.shortTag}
                   </span>
                   <p className="text-base sm:text-lg text-stone-800 leading-relaxed">
@@ -383,7 +383,7 @@ export const MirrorOrWarningGame: React.FC<MirrorOrWarningGameProps> = ({
                           className={`text-left p-4 rounded-2xl border-2 transition-all cursor-pointer ${
                             selected
                               ? opt.activeClass
-                              : 'border-stone-200 bg-[#FAF8F5] hover:border-stone-300'
+                              : 'border-stone-200 bg-bm-canvas hover:border-stone-300'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2 mb-1">
@@ -441,8 +441,8 @@ export const MirrorOrWarningGame: React.FC<MirrorOrWarningGameProps> = ({
                 {/* Outcome & Reflection */}
                 {currentEntry.revealed && (
                   <div className="space-y-4 pt-2 border-t border-stone-100">
-                    <div className="bg-[#FAF8F5] border border-stone-200 rounded-2xl p-5 space-y-2">
-                      <p className="text-xs font-bold text-[#0D9488]">
+                    <div className="bg-bm-canvas border border-stone-200 rounded-2xl p-5 space-y-2">
+                      <p className="text-xs font-bold text-bm-secondary">
                         Τι συνέβη μετά
                       </p>
                       <p className="text-sm sm:text-base text-stone-800 leading-relaxed">
@@ -460,7 +460,7 @@ export const MirrorOrWarningGame: React.FC<MirrorOrWarningGameProps> = ({
                         value={currentEntry.reflectionNote}
                         onChange={(e) => handleReflectionNoteChange(e.target.value)}
                         placeholder="Προαιρετική ιδιωτική σημείωση — μόνο εσύ τη βλέπεις..."
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900 resize-none"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-bm-canvas border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900 resize-none"
                       />
                       <p className="text-[11px] text-stone-500 text-right tabular-nums">
                         {currentEntry.reflectionNote.length}/300
@@ -472,7 +472,7 @@ export const MirrorOrWarningGame: React.FC<MirrorOrWarningGameProps> = ({
                         type="button"
                         disabled={saving}
                         onClick={() => void handleCompleteStory()}
-                        className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover transition-colors cursor-pointer"
                       >
                         <Sparkles className="w-4 h-4" />
                         {currentEntry.completed
@@ -490,7 +490,7 @@ export const MirrorOrWarningGame: React.FC<MirrorOrWarningGameProps> = ({
                           type="button"
                           disabled={saving}
                           onClick={() => void handleGoToSummary()}
-                          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0D9488] text-white text-sm font-semibold hover:bg-[#0b7e74] transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-bm-secondary text-white text-sm font-semibold hover:bg-[#0b7e74] transition-colors cursor-pointer"
                         >
                           Δες τη σύνοψη των 6 ιστοριών
                           <ArrowRight className="w-4 h-4" />
@@ -524,7 +524,7 @@ export const MirrorOrWarningGame: React.FC<MirrorOrWarningGameProps> = ({
                 return (
                   <div
                     key={col.id}
-                    className="bg-[#FAF8F5] border border-stone-200 rounded-2xl p-4 space-y-3"
+                    className="bg-bm-canvas border border-stone-200 rounded-2xl p-4 space-y-3"
                   >
                     <div
                       className={`inline-flex items-center gap-2 px-3 py-1 rounded-xl border text-xs font-bold ${col.columnBadgeClass}`}
@@ -603,7 +603,7 @@ export const MirrorOrWarningGame: React.FC<MirrorOrWarningGameProps> = ({
               <button
                 type="button"
                 onClick={() => void onSaveGameState({ step: 3 })}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover transition-colors cursor-pointer"
               >
                 Πάμε στο κλείσιμο
                 <ArrowRight className="w-4 h-4" />
@@ -617,7 +617,7 @@ export const MirrorOrWarningGame: React.FC<MirrorOrWarningGameProps> = ({
       {step === 3 && (
         <div className="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-xs max-w-3xl mx-auto space-y-6">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#FFF5F3] border border-[#FECDD3] text-[#E05A47] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-bm-primary-soft border border-[#FECDD3] text-bm-primary flex items-center justify-center shrink-0">
               <Heart className="w-5 h-5" />
             </div>
             <div>
@@ -640,8 +640,8 @@ export const MirrorOrWarningGame: React.FC<MirrorOrWarningGameProps> = ({
                   onClick={() => setClosingText(storyDef.asFriendOption)}
                   className={`text-left p-4 rounded-2xl border-2 transition-colors cursor-pointer ${
                     selected
-                      ? 'border-[#0D9488] bg-[#F0FDFA]'
-                      : 'border-stone-200 bg-[#FAF8F5] hover:border-stone-300'
+                      ? 'border-bm-secondary bg-bm-secondary-soft'
+                      : 'border-stone-200 bg-bm-canvas hover:border-stone-300'
                   }`}
                 >
                   <p className="text-xs font-semibold text-stone-500 mb-1">
@@ -669,7 +669,7 @@ export const MirrorOrWarningGame: React.FC<MirrorOrWarningGameProps> = ({
               value={closingText}
               onChange={(e) => setClosingText(e.target.value.slice(0, 200))}
               placeholder="Π.χ. Θέλω οι φίλες μου να ξέρουν ότι μπορούν να βασίζονται πάνω μου..."
-              className="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900 resize-none"
+              className="w-full px-4 py-3 rounded-xl bg-bm-canvas border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900 resize-none"
             />
             <p className="text-[11px] text-stone-500 text-right tabular-nums">
               {closingText.length}/200
@@ -699,7 +699,7 @@ export const MirrorOrWarningGame: React.FC<MirrorOrWarningGameProps> = ({
               type="button"
               disabled={!closingText.trim() || saving}
               onClick={() => void handleFinishClosing()}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] disabled:opacity-50 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover disabled:opacity-50 transition-colors cursor-pointer"
             >
               <Sparkles className="w-4 h-4" />
               Αποθήκευση & Μεγάλος Εορτασμός

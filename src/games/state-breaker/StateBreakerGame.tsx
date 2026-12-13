@@ -299,7 +299,7 @@ export const StateBreakerGame: React.FC<StateBreakerGameProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <div className="px-3 py-1.5 rounded-xl bg-[#F0FDFA] border border-[#99F6E4] font-semibold text-[#0F766E] tabular-nums">
+          <div className="px-3 py-1.5 rounded-xl bg-bm-secondary-soft border border-bm-secondary-border font-semibold text-bm-secondary-dark tabular-nums">
             Χορός: {progressTo3}/3 · Ορόσημο: {progressTo10}/10
           </div>
           <div className="px-3 py-1.5 rounded-xl bg-stone-100 text-stone-700 font-semibold tabular-nums">
@@ -326,7 +326,7 @@ export const StateBreakerGame: React.FC<StateBreakerGameProps> = ({
                 >
                   Πώς νιώθεις τώρα;
                 </label>
-                <span className="text-xl font-bold text-[#0D9488] tabular-nums">
+                <span className="text-xl font-bold text-bm-secondary tabular-nums">
                   {beforeScore}/10
                 </span>
               </div>
@@ -337,7 +337,7 @@ export const StateBreakerGame: React.FC<StateBreakerGameProps> = ({
                 max={10}
                 value={beforeScore}
                 onChange={(e) => setBeforeScore(Number(e.target.value))}
-                className="w-full accent-[#0D9488] cursor-pointer"
+                className="w-full accent-bm-secondary cursor-pointer"
               />
               <div className="flex justify-between text-xs text-stone-500">
                 <span>0 (πολύ ήρεμη)</span>
@@ -355,7 +355,7 @@ export const StateBreakerGame: React.FC<StateBreakerGameProps> = ({
                 <button
                   type="button"
                   onClick={() => startTool('breath_3m_e10')}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0D9488] text-white text-xs font-semibold hover:bg-[#0F766E] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-bm-secondary text-white text-xs font-semibold hover:bg-bm-secondary-dark transition-colors cursor-pointer"
                 >
                   <Wind className="w-3.5 h-3.5" />
                   Άμεση Αναπνοή 3′ (Ε10)
@@ -374,14 +374,14 @@ export const StateBreakerGame: React.FC<StateBreakerGameProps> = ({
                     key={tool.id}
                     type="button"
                     onClick={() => startTool(tool.id)}
-                    className="text-left p-4 rounded-2xl border border-stone-200 bg-[#FAF8F5] hover:border-[#0D9488] hover:bg-[#F0FDFA]/50 transition-colors cursor-pointer flex flex-col justify-between gap-2"
+                    className="text-left p-4 rounded-2xl border border-stone-200 bg-bm-canvas hover:border-bm-secondary hover:bg-bm-secondary-soft/50 transition-colors cursor-pointer flex flex-col justify-between gap-2"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-1">
                         <span className="text-sm font-bold text-stone-900">
                           {tool.title}
                         </span>
-                        <span className="text-[11px] font-semibold text-[#0D9488] shrink-0">
+                        <span className="text-[11px] font-semibold text-bm-secondary shrink-0">
                           {tool.durationLabel}
                         </span>
                       </div>
@@ -415,7 +415,7 @@ export const StateBreakerGame: React.FC<StateBreakerGameProps> = ({
                   {runs.slice(0, 8).map((r) => (
                     <div
                       key={r.id}
-                      className="rounded-2xl border border-stone-200 bg-[#FAF8F5] p-3 text-xs space-y-1"
+                      className="rounded-2xl border border-stone-200 bg-bm-canvas p-3 text-xs space-y-1"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-bold text-stone-900">
@@ -462,14 +462,14 @@ export const StateBreakerGame: React.FC<StateBreakerGameProps> = ({
                 <div
                   className={`w-48 h-48 rounded-full flex flex-col items-center justify-center border-4 transition-all duration-1000 ${
                     isInhale
-                      ? 'scale-110 bg-[#F0FDFA] border-[#0D9488]'
+                      ? 'scale-110 bg-bm-secondary-soft border-bm-secondary'
                       : 'scale-90 bg-[#EFF6FF] border-[#3B82F6]'
                   }`}
                 >
                   <span className="text-base font-bold text-stone-900">
                     {isInhale ? 'Εισπνοή' : 'Εκπνοή'}
                   </span>
-                  <span className="text-3xl font-bold text-[#0D9488] tabular-nums mt-1">
+                  <span className="text-3xl font-bold text-bm-secondary tabular-nums mt-1">
                     {phaseRemaining}″
                   </span>
                   <span className="text-[11px] text-stone-500 mt-1">
@@ -503,7 +503,7 @@ export const StateBreakerGame: React.FC<StateBreakerGameProps> = ({
                 <button
                   type="button"
                   onClick={handleCompleteCurrentStep}
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#0D9488] text-white text-xs font-semibold hover:bg-[#0F766E] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-bm-secondary text-white text-xs font-semibold hover:bg-bm-secondary-dark cursor-pointer"
                 >
                   {selectedTool === 'all_three'
                     ? 'Επόμενο: Στάση σώματος'
@@ -537,7 +537,7 @@ export const StateBreakerGame: React.FC<StateBreakerGameProps> = ({
                 <button
                   type="button"
                   onClick={handleCompleteCurrentStep}
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#E05A47] text-white text-xs font-semibold hover:bg-[#c94b39] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-bm-primary text-white text-xs font-semibold hover:bg-bm-primary-hover cursor-pointer"
                 >
                   {selectedTool === 'all_three'
                     ? 'Επόμενο: Ερώτηση εστίασης'
@@ -561,8 +561,8 @@ export const StateBreakerGame: React.FC<StateBreakerGameProps> = ({
                     onClick={() => setFocusNote(idea.slice(0, 150))}
                     className={`text-left p-3 rounded-xl border text-xs font-medium transition-colors cursor-pointer ${
                       focusNote === idea
-                        ? 'bg-[#F0FDFA] border-[#0D9488] text-stone-900'
-                        : 'bg-[#FAF8F5] border-stone-200 text-stone-700 hover:border-stone-400'
+                        ? 'bg-bm-secondary-soft border-bm-secondary text-stone-900'
+                        : 'bg-bm-canvas border-stone-200 text-stone-700 hover:border-stone-400'
                     }`}
                   >
                     {idea}
@@ -576,7 +576,7 @@ export const StateBreakerGame: React.FC<StateBreakerGameProps> = ({
                   maxLength={150}
                   rows={2}
                   placeholder="Ή γράψε κάτι δικό σου (προαιρετικά, έως 150 χαρακτήρες)..."
-                  className="w-full rounded-2xl border border-stone-300 bg-[#FAF8F5] px-4 py-3 text-sm text-stone-900 focus:outline-none focus:border-[#0D9488]"
+                  className="w-full rounded-2xl border border-stone-300 bg-bm-canvas px-4 py-3 text-sm text-stone-900 focus:outline-none focus:border-bm-secondary"
                 />
                 <div className="text-right text-xs text-stone-400 mt-1">
                   {focusNote.length}/150
@@ -589,7 +589,7 @@ export const StateBreakerGame: React.FC<StateBreakerGameProps> = ({
                     setAfterScore(beforeScore);
                     setStage('after');
                   }}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0D9488] text-white text-sm font-semibold hover:bg-[#0F766E] cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bm-secondary text-white text-sm font-semibold hover:bg-bm-secondary-dark cursor-pointer"
                 >
                   Συνέχεια στο «Μετά»
                   <ArrowRight className="w-4 h-4" />
@@ -620,7 +620,7 @@ export const StateBreakerGame: React.FC<StateBreakerGameProps> = ({
               >
                 Τώρα
               </label>
-              <span className="text-2xl font-bold text-[#0D9488] tabular-nums">
+              <span className="text-2xl font-bold text-bm-secondary tabular-nums">
                 {afterScore}/10
               </span>
             </div>
@@ -631,7 +631,7 @@ export const StateBreakerGame: React.FC<StateBreakerGameProps> = ({
               max={10}
               value={afterScore}
               onChange={(e) => setAfterScore(Number(e.target.value))}
-              className="w-full accent-[#0D9488] cursor-pointer"
+              className="w-full accent-bm-secondary cursor-pointer"
             />
             <div className="flex justify-between text-xs text-stone-500">
               <span>0 (πολύ ήρεμη)</span>
@@ -640,11 +640,11 @@ export const StateBreakerGame: React.FC<StateBreakerGameProps> = ({
           </div>
 
           {scoreDiff >= 0 ? (
-            <div className="bg-[#FAF8F5] border border-stone-200 rounded-2xl p-4 text-sm text-stone-700">
+            <div className="bg-bm-canvas border border-stone-200 rounded-2xl p-4 text-sm text-stone-700">
               {STATE_BREAKER_NO_CHANGE_LINE}
             </div>
           ) : (
-            <div className="bg-[#F0FDFA] border border-[#99F6E4] rounded-2xl p-4 text-sm text-[#0F766E]">
+            <div className="bg-bm-secondary-soft border border-bm-secondary-border rounded-2xl p-4 text-sm text-bm-secondary-dark">
               Ο αριθμός κατέβηκε κατά {Math.abs(scoreDiff)} μονάδες — κράτα αυτό το εργαλείο για όποτε το θες.
             </div>
           )}
@@ -661,7 +661,7 @@ export const StateBreakerGame: React.FC<StateBreakerGameProps> = ({
               type="button"
               disabled={saving}
               onClick={() => void handleSaveAfterRun()}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover disabled:opacity-50 cursor-pointer"
             >
               <Sparkles className="w-4 h-4" />
               Αποθήκευση γύρου
@@ -674,7 +674,7 @@ export const StateBreakerGame: React.FC<StateBreakerGameProps> = ({
       {stage === 'done' && (
         <div className="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-xs max-w-2xl mx-auto space-y-6">
           <div className="flex items-start gap-3">
-            <CheckCircle2 className="w-6 h-6 text-[#0D9488] shrink-0 mt-0.5" />
+            <CheckCircle2 className="w-6 h-6 text-bm-secondary shrink-0 mt-0.5" />
             <div>
               <h2 className="text-xl font-bold text-stone-900">
                 Ο γύρος αποθηκεύτηκε ιδιωτικά!
@@ -683,7 +683,7 @@ export const StateBreakerGame: React.FC<StateBreakerGameProps> = ({
                 {TOOL_LABELS[selectedTool]} · Πριν: {beforeScore}/10 → Μετά: {afterScore}/10
               </p>
               {e10LoggedToast && (
-                <p className="text-xs font-semibold text-[#0F766E] mt-1">
+                <p className="text-xs font-semibold text-bm-secondary-dark mt-1">
                   Καταγράφηκε και ως «Ε10 · Αναπνοή 3 λεπτά» στις Μπάρες Ενέργειας (+5 XP).
                 </p>
               )}
@@ -694,7 +694,7 @@ export const StateBreakerGame: React.FC<StateBreakerGameProps> = ({
             <button
               type="button"
               onClick={() => setStage('setup')}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
               Δοκίμασε ξανά
@@ -711,7 +711,7 @@ export const StateBreakerGame: React.FC<StateBreakerGameProps> = ({
       )}
 
       {/* Permanent Support Button visible at the end of Game B */}
-      <div className="bg-[#F0FDFA] border border-[#99F6E4] rounded-3xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="bg-bm-secondary-soft border border-bm-secondary-border rounded-3xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="text-center sm:text-left">
           <p className="text-sm font-bold text-stone-900">
             Αν νιώθεις ότι κάτι σε βαραίνει πολύ, δεν χρειάζεται να το κρατάς μόνη.
@@ -723,7 +723,7 @@ export const StateBreakerGame: React.FC<StateBreakerGameProps> = ({
         <button
           type="button"
           onClick={onOpenSupport}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#0D9488] text-xs font-bold text-[#0F766E] hover:bg-[#CCFBF1]/40 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-bm-secondary text-xs font-bold text-bm-secondary-dark hover:bg-bm-secondary-soft/40 transition-colors cursor-pointer whitespace-nowrap shrink-0"
         >
           <HeartHandshake className="w-4 h-4" />
           Θέλω να μιλήσω με κάποιον

@@ -32,12 +32,12 @@ export const QuoteCard: React.FC<QuoteCardProps> = ({
 
   return (
     <div
-      className={`bg-[#FAF8F5] border border-stone-200 rounded-2xl text-left ${
+      className={`bg-bm-canvas border border-stone-200 rounded-2xl text-left ${
         compact ? 'p-3.5' : 'p-4 sm:p-5'
       }`}
     >
       <div className="flex items-start justify-between gap-2 mb-2">
-        <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#0D9488]">
+        <div className="flex items-center gap-1.5 text-[11px] font-semibold text-bm-secondary">
           <Quote className="w-3.5 h-3.5 shrink-0" />
           <span>{themeLabel ? `Απόφθεγμα · ${themeLabel}` : 'Απόφθεγμα'}</span>
         </div>
@@ -49,8 +49,8 @@ export const QuoteCard: React.FC<QuoteCardProps> = ({
             aria-label={isFavorite ? 'Αφαίρεση από αγαπημένα' : 'Προσθήκη στα αγαπημένα'}
             className={`p-1.5 rounded-full transition-colors cursor-pointer shrink-0 ${
               isFavorite
-                ? 'text-[#E05A47] bg-[#FFF5F3]'
-                : 'text-stone-400 hover:text-[#E05A47] hover:bg-stone-100'
+                ? 'text-bm-primary bg-bm-primary-soft'
+                : 'text-stone-400 hover:text-bm-primary hover:bg-stone-100'
             }`}
           >
             <Heart className={`w-4 h-4 ${isFavorite ? 'fill-current' : ''}`} />

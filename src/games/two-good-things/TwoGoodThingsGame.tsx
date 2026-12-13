@@ -316,7 +316,7 @@ export const TwoGoodThingsGame: React.FC<TwoGoodThingsGameProps> = ({
                   active
                     ? 'bg-stone-900 text-white border-stone-900'
                     : canClick
-                    ? 'bg-[#FAF8F5] text-stone-700 border-stone-200 hover:border-stone-400 cursor-pointer'
+                    ? 'bg-bm-canvas text-stone-700 border-stone-200 hover:border-stone-400 cursor-pointer'
                     : 'bg-stone-50 text-stone-400 border-stone-200/70 cursor-not-allowed'
                 }`}
               >
@@ -344,9 +344,9 @@ export const TwoGoodThingsGame: React.FC<TwoGoodThingsGameProps> = ({
                   }
                   className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                     isCurrent
-                      ? 'bg-[#E05A47] text-white border-[#E05A47]'
+                      ? 'bg-bm-primary text-white border-bm-primary'
                       : entry.completed
-                      ? 'bg-[#F0FDFA] text-[#0F766E] border-[#99F6E4]'
+                      ? 'bg-bm-secondary-soft text-bm-secondary-dark border-bm-secondary-border'
                       : 'bg-white text-stone-600 border-stone-200 hover:border-stone-400'
                   }`}
                 >
@@ -361,7 +361,7 @@ export const TwoGoodThingsGame: React.FC<TwoGoodThingsGameProps> = ({
 
           <div className="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
             <div>
-              <span className="inline-block text-xs font-bold text-[#E05A47] mb-1">
+              <span className="inline-block text-xs font-bold text-bm-primary mb-1">
                 Δίλημμα {currentDef.id} από 6 · {currentDef.titleTag}
               </span>
               <p className="text-base sm:text-lg font-semibold text-stone-900 leading-relaxed">
@@ -384,15 +384,15 @@ export const TwoGoodThingsGame: React.FC<TwoGoodThingsGameProps> = ({
                       onClick={() => void handleSelectOption(opt.id)}
                       className={`text-left p-4 rounded-2xl border-2 transition-colors cursor-pointer flex items-start justify-between gap-2 ${
                         selected
-                          ? 'border-[#0D9488] bg-[#F0FDFA] text-stone-900'
-                          : 'border-stone-200 bg-[#FAF8F5] hover:border-stone-300 text-stone-800'
+                          ? 'border-bm-secondary bg-bm-secondary-soft text-stone-900'
+                          : 'border-stone-200 bg-bm-canvas hover:border-stone-300 text-stone-800'
                       }`}
                     >
                       <span className="text-sm font-medium leading-relaxed">
                         {opt.label}
                       </span>
                       {selected && (
-                        <CheckCircle2 className="w-4 h-4 text-[#0D9488] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-bm-secondary shrink-0 mt-0.5" />
                       )}
                     </button>
                   );
@@ -404,8 +404,8 @@ export const TwoGoodThingsGame: React.FC<TwoGoodThingsGameProps> = ({
             {chosenOption && (
               <div className="space-y-5 pt-4 border-t border-stone-100">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="bg-[#F0FDFA] border border-[#99F6E4] rounded-2xl p-4 space-y-1">
-                    <p className="text-xs font-bold text-[#0F766E]">
+                  <div className="bg-bm-secondary-soft border border-bm-secondary-border rounded-2xl p-4 space-y-1">
+                    <p className="text-xs font-bold text-bm-secondary-dark">
                       Τι κερδίζεις
                     </p>
                     <p className="text-sm text-stone-800 leading-relaxed">
@@ -443,7 +443,7 @@ export const TwoGoodThingsGame: React.FC<TwoGoodThingsGameProps> = ({
                           className={`px-3.5 py-2 rounded-xl border text-xs font-semibold transition-colors cursor-pointer ${
                             selected
                               ? 'bg-stone-900 text-white border-stone-900'
-                              : 'bg-[#FAF8F5] text-stone-700 border-stone-200 hover:border-stone-400'
+                              : 'bg-bm-canvas text-stone-700 border-stone-200 hover:border-stone-400'
                           }`}
                         >
                           {val.name}
@@ -468,7 +468,7 @@ export const TwoGoodThingsGame: React.FC<TwoGoodThingsGameProps> = ({
                     value={currentEntry.note}
                     onChange={(e) => handleNoteChange(e.target.value)}
                     placeholder="Μια σύντομη σκέψη μόνο για εσένα..."
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-bm-canvas border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900"
                   />
                 </div>
 
@@ -477,7 +477,7 @@ export const TwoGoodThingsGame: React.FC<TwoGoodThingsGameProps> = ({
                     type="button"
                     disabled={!currentEntry.servedValueId || saving}
                     onClick={() => void handleCompleteDilemma()}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] disabled:opacity-40 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover disabled:opacity-40 transition-colors cursor-pointer"
                   >
                     <Sparkles className="w-4 h-4" />
                     {currentEntry.completed
@@ -495,7 +495,7 @@ export const TwoGoodThingsGame: React.FC<TwoGoodThingsGameProps> = ({
                       type="button"
                       disabled={saving}
                       onClick={() => void handleGoToSummary()}
-                      className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0D9488] text-white text-sm font-semibold hover:bg-[#0b7e74] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-bm-secondary text-white text-sm font-semibold hover:bg-[#0b7e74] transition-colors cursor-pointer"
                     >
                       Δες τη σύνοψη των 6 διλημμάτων
                       <ArrowRight className="w-4 h-4" />
@@ -521,14 +521,14 @@ export const TwoGoodThingsGame: React.FC<TwoGoodThingsGameProps> = ({
           </div>
 
           {valueSummaryCounts.length > 0 && (
-            <div className="bg-[#F0FDFA] border border-[#99F6E4] rounded-2xl p-4 flex flex-wrap items-center gap-3">
-              <span className="text-xs font-bold text-[#0F766E]">
+            <div className="bg-bm-secondary-soft border border-bm-secondary-border rounded-2xl p-4 flex flex-wrap items-center gap-3">
+              <span className="text-xs font-bold text-bm-secondary-dark">
                 Αξίες που φώτισαν τις επιλογές σου:
               </span>
               {valueSummaryCounts.map((v) => (
                 <span
                   key={v.id}
-                  className="px-3 py-1 rounded-xl bg-white border border-[#99F6E4] text-xs font-semibold text-stone-900 tabular-nums"
+                  className="px-3 py-1 rounded-xl bg-white border border-bm-secondary-border text-xs font-semibold text-stone-900 tabular-nums"
                 >
                   {v.name} ({v.count}x)
                 </span>
@@ -545,14 +545,14 @@ export const TwoGoodThingsGame: React.FC<TwoGoodThingsGameProps> = ({
               return (
                 <div
                   key={def.id}
-                  className="bg-[#FAF8F5] border border-stone-200 rounded-2xl p-4 space-y-2"
+                  className="bg-bm-canvas border border-stone-200 rounded-2xl p-4 space-y-2"
                 >
                   <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="font-bold text-[#E05A47]">
+                    <span className="font-bold text-bm-primary">
                       {def.id}. {def.titleTag}
                     </span>
                     {valName && (
-                      <span className="font-semibold text-[#0F766E]">
+                      <span className="font-semibold text-bm-secondary-dark">
                         {valName}
                       </span>
                     )}
@@ -582,7 +582,7 @@ export const TwoGoodThingsGame: React.FC<TwoGoodThingsGameProps> = ({
             <button
               type="button"
               onClick={() => void onSaveGameState({ step: 3 })}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover cursor-pointer"
             >
               Πάμε στο κλείσιμο
               <ArrowRight className="w-4 h-4" />
@@ -595,7 +595,7 @@ export const TwoGoodThingsGame: React.FC<TwoGoodThingsGameProps> = ({
       {step === 3 && (
         <div className="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-xs max-w-2xl mx-auto space-y-6">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#F0FDFA] border border-[#99F6E4] text-[#0D9488] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-bm-secondary-soft border border-bm-secondary-border text-bm-secondary flex items-center justify-center shrink-0">
               <Scale className="w-5 h-5" />
             </div>
             <div>
@@ -615,7 +615,7 @@ export const TwoGoodThingsGame: React.FC<TwoGoodThingsGameProps> = ({
               value={closingCommitment}
               onChange={(e) => setClosingCommitment(e.target.value.slice(0, 200))}
               placeholder="Π.χ. Θυμάμαι τις αξίες μου και δοκιμάζω να εξηγώ ανοιχτά πότε μπορώ, χωρίς ενοχές..."
-              className="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900 resize-none"
+              className="w-full px-4 py-3 rounded-xl bg-bm-canvas border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900 resize-none"
             />
             <p className="text-[11px] text-stone-500 text-right tabular-nums">
               {closingCommitment.length}/200
@@ -645,7 +645,7 @@ export const TwoGoodThingsGame: React.FC<TwoGoodThingsGameProps> = ({
               type="button"
               disabled={!closingCommitment.trim() || saving}
               onClick={() => void handleFinishClosing()}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] disabled:opacity-40 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover disabled:opacity-40 transition-colors cursor-pointer"
             >
               <Sparkles className="w-4 h-4" />
               Αποθήκευση & Μεγάλος Εορτασμός

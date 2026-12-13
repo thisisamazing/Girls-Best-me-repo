@@ -438,11 +438,11 @@ export const MyCriteriaGame: React.FC<MyCriteriaGameProps> = ({
                 onClick={() => void onSaveGameState({ step: item.step })}
                 className={`px-2.5 py-2 rounded-xl text-xs font-medium text-left transition-colors truncate ${
                   isActive
-                    ? 'bg-[#E05A47] text-white'
+                    ? 'bg-bm-primary text-white'
                     : isPast
-                    ? 'bg-[#0D9488]/10 text-[#0D9488] hover:bg-[#0D9488]/20 cursor-pointer'
+                    ? 'bg-bm-secondary/10 text-bm-secondary hover:bg-bm-secondary/20 cursor-pointer'
                     : canJump
-                    ? 'bg-[#FAF8F5] text-stone-700 hover:bg-stone-200/70 cursor-pointer'
+                    ? 'bg-bm-canvas text-stone-700 hover:bg-stone-200/70 cursor-pointer'
                     : 'bg-stone-100 text-stone-400 cursor-not-allowed'
                 }`}
               >
@@ -463,7 +463,7 @@ export const MyCriteriaGame: React.FC<MyCriteriaGameProps> = ({
               </h2>
               <span
                 className={`text-sm font-mono font-semibold tabular-nums ${
-                  selectedValues.length === 5 ? 'text-[#0D9488]' : 'text-[#E05A47]'
+                  selectedValues.length === 5 ? 'text-bm-secondary' : 'text-bm-primary'
                 }`}
               >
                 {selectedValues.length} / 5 επιλεγμένες
@@ -502,7 +502,7 @@ export const MyCriteriaGame: React.FC<MyCriteriaGameProps> = ({
                         }
                         setDraggedIndex(null);
                       }}
-                      className="flex items-center justify-between gap-3 bg-[#FAF8F5] border border-stone-200 rounded-xl px-4 py-3 cursor-grab active:cursor-grabbing"
+                      className="flex items-center justify-between gap-3 bg-bm-canvas border border-stone-200 rounded-xl px-4 py-3 cursor-grab active:cursor-grabbing"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <GripVertical className="w-4 h-4 text-stone-400 shrink-0 hidden sm:block" />
@@ -553,7 +553,7 @@ export const MyCriteriaGame: React.FC<MyCriteriaGameProps> = ({
                   type="button"
                   disabled={selectedValues.length !== 5 || savingStep}
                   onClick={() => void handleConfirmValues()}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] disabled:opacity-45 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover disabled:opacity-45 transition-colors cursor-pointer"
                 >
                   {savingStep ? 'Αποθήκευση...' : 'Κλείδωσε τις 5 αξίες σου'}
                   <ArrowRight className="w-4 h-4" />
@@ -576,7 +576,7 @@ export const MyCriteriaGame: React.FC<MyCriteriaGameProps> = ({
                   onClick={() => toggleValueSelection(value.id)}
                   className={`text-left rounded-2xl p-4 border transition-all cursor-pointer flex flex-col justify-between min-h-[112px] ${
                     isSelected
-                      ? 'bg-[#E05A47]/8 border-[#E05A47] ring-1 ring-[#E05A47]'
+                      ? 'bg-bm-primary/8 border-bm-primary ring-1 ring-bm-primary'
                       : disabled
                       ? 'bg-stone-100/70 border-stone-200 opacity-55 cursor-not-allowed'
                       : 'bg-white border-stone-200 hover:border-stone-400'
@@ -587,7 +587,7 @@ export const MyCriteriaGame: React.FC<MyCriteriaGameProps> = ({
                       {value.name}
                     </span>
                     {isSelected && (
-                      <span className="w-6 h-6 rounded-full bg-[#E05A47] text-white text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">
+                      <span className="w-6 h-6 rounded-full bg-bm-primary text-white text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">
                         {rankIdx + 1}
                       </span>
                     )}
@@ -621,8 +621,8 @@ export const MyCriteriaGame: React.FC<MyCriteriaGameProps> = ({
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center gap-5 bg-[#FAF8F5] border border-stone-200/80 rounded-2xl p-4">
-              <div className="bg-gradient-to-b from-[#EFF6FF] to-[#FFE8E2]/60 border border-stone-200/80 rounded-2xl px-2 pt-2 pb-1 shrink-0">
+            <div className="flex flex-col sm:flex-row items-center gap-5 bg-bm-canvas border border-stone-200/80 rounded-2xl p-4">
+              <div className="bg-gradient-to-b from-[#EFF6FF] to-bm-primary-soft/60 border border-stone-200/80 rounded-2xl px-2 pt-2 pb-1 shrink-0">
                 <AvatarCanvas avatar={friendAvatar} expression="neutral" size={124} interactive />
               </div>
               <div className="flex-1 w-full space-y-3">
@@ -637,7 +637,7 @@ export const MyCriteriaGame: React.FC<MyCriteriaGameProps> = ({
                     value={friendName}
                     onChange={(e) => setFriendName(e.target.value)}
                     placeholder="π.χ. Σοφία ή Φίλη από το σχολείο"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#E05A47]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-bm-primary"
                   />
                 </div>
                 <div>
@@ -650,7 +650,7 @@ export const MyCriteriaGame: React.FC<MyCriteriaGameProps> = ({
                     value={friendNote}
                     onChange={(e) => setFriendNote(e.target.value)}
                     placeholder="π.χ. Κάνουμε μαζί προπόνηση"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#E05A47]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-bm-primary"
                   />
                 </div>
               </div>
@@ -669,7 +669,7 @@ export const MyCriteriaGame: React.FC<MyCriteriaGameProps> = ({
                       createRandomNpcAvatar(Math.floor(Math.random() * 50) + 1)
                     )
                   }
-                  className="text-xs font-semibold text-[#E05A47] hover:underline cursor-pointer"
+                  className="text-xs font-semibold text-bm-primary hover:underline cursor-pointer"
                 >
                   Τυχαίος συνδυασμός
                 </button>
@@ -862,7 +862,7 @@ export const MyCriteriaGame: React.FC<MyCriteriaGameProps> = ({
             </div>
 
             {friends.length === 0 ? (
-              <div className="bg-[#FAF8F5] border border-stone-200 rounded-xl p-5 text-center">
+              <div className="bg-bm-canvas border border-stone-200 rounded-xl p-5 text-center">
                 <p className="text-sm text-stone-600">
                   Πρόσθεσε τουλάχιστον μία φίλη-χαρακτήρα δίπλα για να συνεχίσεις.
                 </p>
@@ -872,7 +872,7 @@ export const MyCriteriaGame: React.FC<MyCriteriaGameProps> = ({
                 {friends.map((f) => (
                   <div
                     key={f.id}
-                    className="flex items-center justify-between gap-3 bg-[#FAF8F5] border border-stone-200 rounded-xl p-3"
+                    className="flex items-center justify-between gap-3 bg-bm-canvas border border-stone-200 rounded-xl p-3"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <AvatarCanvas avatar={f.avatar} size={42} />
@@ -915,7 +915,7 @@ export const MyCriteriaGame: React.FC<MyCriteriaGameProps> = ({
                 if (friends[0]) setActiveFriendId(friends[0].id);
                 void onSaveGameState({ step: 4 });
               }}
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] disabled:opacity-45 transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover disabled:opacity-45 transition-colors cursor-pointer"
             >
               Συνέχεια στη βαθμολόγηση
               <ArrowRight className="w-4 h-4" />
@@ -938,7 +938,7 @@ export const MyCriteriaGame: React.FC<MyCriteriaGameProps> = ({
             </div>
 
             {friends.length > 1 && (
-              <div className="flex flex-wrap gap-1.5 bg-[#FAF8F5] p-1 rounded-xl border border-stone-200">
+              <div className="flex flex-wrap gap-1.5 bg-bm-canvas p-1 rounded-xl border border-stone-200">
                 {friends.map((f) => (
                   <button
                     key={f.id}
@@ -957,7 +957,7 @@ export const MyCriteriaGame: React.FC<MyCriteriaGameProps> = ({
             )}
           </div>
 
-          <div className="flex items-center gap-3 bg-[#FAF8F5] border border-stone-200/80 rounded-xl px-4 py-3">
+          <div className="flex items-center gap-3 bg-bm-canvas border border-stone-200/80 rounded-xl px-4 py-3">
             <AvatarCanvas avatar={activeFriend.avatar} size={42} />
             <div>
               <p className="text-sm font-bold text-stone-900">{activeFriend.name}</p>
@@ -1012,7 +1012,7 @@ export const MyCriteriaGame: React.FC<MyCriteriaGameProps> = ({
                     <div className="pt-1">
                       <div className="flex items-center justify-between text-xs text-stone-600 mb-1.5">
                         <span>Πόσο ζει αυτή την αξία η {activeFriend.name};</span>
-                        <span className="font-mono font-bold text-[#E05A47] tabular-nums">
+                        <span className="font-mono font-bold text-bm-primary tabular-nums">
                           {currentScore} / 5
                         </span>
                       </div>
@@ -1029,7 +1029,7 @@ export const MyCriteriaGame: React.FC<MyCriteriaGameProps> = ({
                           }))
                         }
                         aria-label={`Βαθμολογία για ${val.name}`}
-                        className="w-full accent-[#E05A47] cursor-pointer"
+                        className="w-full accent-bm-primary cursor-pointer"
                       />
                       <div className="flex justify-between text-[11px] text-stone-400 tabular-nums mt-1">
                         <span>1 · Σχεδόν καθόλου</span>
@@ -1055,7 +1055,7 @@ export const MyCriteriaGame: React.FC<MyCriteriaGameProps> = ({
               type="button"
               disabled={savingStep}
               onClick={() => void handleSaveRatings()}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] disabled:opacity-50 transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover disabled:opacity-50 transition-colors cursor-pointer"
             >
               {savingStep ? 'Αποθήκευση...' : 'Αποθήκευση & Συνέχεια στις 6 καταστάσεις'}
               <ArrowRight className="w-4 h-4" />
@@ -1078,7 +1078,7 @@ export const MyCriteriaGame: React.FC<MyCriteriaGameProps> = ({
             </div>
 
             {friends.length > 1 && (
-              <div className="flex flex-wrap gap-1.5 bg-[#FAF8F5] p-1 rounded-xl border border-stone-200">
+              <div className="flex flex-wrap gap-1.5 bg-bm-canvas p-1 rounded-xl border border-stone-200">
                 {friends.map((f) => (
                   <button
                     key={f.id}
@@ -1106,7 +1106,7 @@ export const MyCriteriaGame: React.FC<MyCriteriaGameProps> = ({
               return (
                 <div
                   key={sit.id}
-                  className="bg-[#FAF8F5] border border-stone-200 rounded-2xl p-5 space-y-4"
+                  className="bg-bm-canvas border border-stone-200 rounded-2xl p-5 space-y-4"
                 >
                   <p className="text-base font-bold text-stone-900">
                     {sit.id}. {sit.text}
@@ -1162,7 +1162,7 @@ export const MyCriteriaGame: React.FC<MyCriteriaGameProps> = ({
                               }
                               className={`px-3 py-2.5 rounded-xl border text-xs font-medium text-left transition-colors cursor-pointer ${
                                 selected
-                                  ? 'bg-[#E05A47] text-white border-[#E05A47]'
+                                  ? 'bg-bm-primary text-white border-bm-primary'
                                   : 'bg-white text-stone-700 border-stone-200 hover:border-stone-400'
                               }`}
                             >
@@ -1190,7 +1190,7 @@ export const MyCriteriaGame: React.FC<MyCriteriaGameProps> = ({
               type="button"
               disabled={!allSituationsAnswered || savingStep}
               onClick={() => void handleSaveSituations()}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] disabled:opacity-45 transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover disabled:opacity-45 transition-colors cursor-pointer"
             >
               {savingStep ? 'Αποθήκευση...' : 'Δες τα αποτελέσματα'}
               <ArrowRight className="w-4 h-4" />
@@ -1214,7 +1214,7 @@ export const MyCriteriaGame: React.FC<MyCriteriaGameProps> = ({
               </div>
 
               {friends.length > 1 && (
-                <div className="flex flex-wrap gap-1.5 bg-[#FAF8F5] p-1 rounded-xl border border-stone-200">
+                <div className="flex flex-wrap gap-1.5 bg-bm-canvas p-1 rounded-xl border border-stone-200">
                   {friends.map((f) => (
                     <button
                       key={f.id}
@@ -1239,7 +1239,7 @@ export const MyCriteriaGame: React.FC<MyCriteriaGameProps> = ({
                 return (
                   <div
                     key={res.value.id}
-                    className="border border-stone-200 rounded-2xl p-4 flex items-center justify-between gap-4 bg-[#FAF8F5]"
+                    className="border border-stone-200 rounded-2xl p-4 flex items-center justify-between gap-4 bg-bm-canvas"
                   >
                     <div className="min-w-0">
                       <p className="text-xs text-stone-500">
@@ -1256,7 +1256,7 @@ export const MyCriteriaGame: React.FC<MyCriteriaGameProps> = ({
                     <div
                       className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 ${
                         isMatch
-                          ? 'bg-[#0D9488]/12 text-[#0D9488]'
+                          ? 'bg-bm-secondary/12 text-bm-secondary'
                           : 'bg-[#4F46E5]/12 text-[#4F46E5]'
                       }`}
                     >
@@ -1301,7 +1301,7 @@ export const MyCriteriaGame: React.FC<MyCriteriaGameProps> = ({
                       }))
                     }
                     placeholder={item.placeholder}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-[#FAF8F5] text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#E05A47]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-bm-canvas text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-bm-primary"
                   />
                 </div>
               ))}
@@ -1319,7 +1319,7 @@ export const MyCriteriaGame: React.FC<MyCriteriaGameProps> = ({
                 type="button"
                 disabled={savingStep}
                 onClick={() => void handleSaveReflections()}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] disabled:opacity-50 transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover disabled:opacity-50 transition-colors cursor-pointer"
               >
                 {savingStep ? 'Αποθήκευση...' : 'Πάμε στο κλείσιμο'}
                 <ArrowRight className="w-4 h-4" />
@@ -1335,7 +1335,7 @@ export const MyCriteriaGame: React.FC<MyCriteriaGameProps> = ({
           onSubmit={handleCompleteGame}
           className="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 max-w-2xl mx-auto space-y-6 shadow-xs"
         >
-          <div className="flex items-center gap-3 text-[#0D9488]">
+          <div className="flex items-center gap-3 text-bm-secondary">
             <HeartHandshake className="w-6 h-6 shrink-0" />
             <span className="text-sm font-semibold">Τελικό βήμα αυτογνωσίας</span>
           </div>
@@ -1363,7 +1363,7 @@ export const MyCriteriaGame: React.FC<MyCriteriaGameProps> = ({
                       `Θέλω να ζω περισσότερο την αξία: ${val.name} — ${val.definition}`
                     )
                   }
-                  className="px-3.5 py-2 rounded-xl border border-stone-200 bg-[#FAF8F5] text-xs font-semibold text-stone-800 hover:border-[#E05A47] transition-colors cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl border border-stone-200 bg-bm-canvas text-xs font-semibold text-stone-800 hover:border-bm-primary transition-colors cursor-pointer"
                 >
                   {val.name}
                 </button>
@@ -1378,7 +1378,7 @@ export const MyCriteriaGame: React.FC<MyCriteriaGameProps> = ({
             value={closingText}
             onChange={(e) => setClosingText(e.target.value)}
             placeholder="Γράψε εδώ την αξία και ένα μικρό βήμα που θέλεις να κάνεις..."
-            className="w-full px-4 py-3 rounded-xl border border-stone-300 bg-[#FAF8F5] text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#E05A47]"
+            className="w-full px-4 py-3 rounded-xl border border-stone-300 bg-bm-canvas text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-bm-primary"
           />
 
           <div className="flex flex-col sm:flex-row justify-between gap-3 pt-1">
@@ -1405,7 +1405,7 @@ export const MyCriteriaGame: React.FC<MyCriteriaGameProps> = ({
               <button
                 type="submit"
                 disabled={savingStep || !closingText.trim()}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] disabled:opacity-50 transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover disabled:opacity-50 transition-colors cursor-pointer"
               >
                 <Sparkles className="w-4 h-4" />
                 {savingStep ? 'Αποθήκευση...' : 'Αποθήκευση & Μεγάλος Εορτασμός!'}

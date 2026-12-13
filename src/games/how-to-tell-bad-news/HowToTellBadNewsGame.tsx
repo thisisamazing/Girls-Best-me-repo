@@ -403,7 +403,7 @@ export const HowToTellBadNewsGame: React.FC<HowToTellBadNewsGameProps> = ({
                   active
                     ? 'bg-stone-900 text-white border-stone-900'
                     : canClick
-                    ? 'bg-[#FAF8F5] text-stone-700 border-stone-200 hover:border-stone-400 cursor-pointer'
+                    ? 'bg-bm-canvas text-stone-700 border-stone-200 hover:border-stone-400 cursor-pointer'
                     : 'bg-stone-50 text-stone-400 border-stone-200/70 cursor-not-allowed'
                 }`}
               >
@@ -436,7 +436,7 @@ export const HowToTellBadNewsGame: React.FC<HowToTellBadNewsGameProps> = ({
                     type="button"
                     disabled={saving}
                     onClick={() => void handleSelectPersonality(opt.id)}
-                    className="text-left p-5 rounded-2xl border-2 border-stone-200 bg-[#FAF8F5] hover:border-[#E05A47] hover:bg-[#FFF5F3]/50 transition-all cursor-pointer space-y-3"
+                    className="text-left p-5 rounded-2xl border-2 border-stone-200 bg-bm-canvas hover:border-bm-primary hover:bg-bm-primary-soft/50 transition-all cursor-pointer space-y-3"
                   >
                     <div className="flex items-center gap-3">
                       <div className="bg-white rounded-xl p-1 border border-stone-200 shrink-0">
@@ -494,9 +494,9 @@ export const HowToTellBadNewsGame: React.FC<HowToTellBadNewsGameProps> = ({
                         }}
                         className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                           isCurrent
-                            ? 'bg-[#E05A47] text-white border-[#E05A47]'
+                            ? 'bg-bm-primary text-white border-bm-primary'
                             : prog.completed
-                            ? 'bg-[#F0FDFA] text-[#0F766E] border-[#99F6E4]'
+                            ? 'bg-bm-secondary-soft text-bm-secondary-dark border-bm-secondary-border'
                             : 'bg-white text-stone-600 border-stone-200 hover:border-stone-400'
                         }`}
                       >
@@ -514,7 +514,7 @@ export const HowToTellBadNewsGame: React.FC<HowToTellBadNewsGameProps> = ({
                   <button
                     type="button"
                     onClick={() => void onSaveGameState({ parentPersonality: '' })}
-                    className="text-xs font-semibold text-[#0D9488] hover:underline cursor-pointer"
+                    className="text-xs font-semibold text-bm-secondary hover:underline cursor-pointer"
                   >
                     Αλλαγή
                   </button>
@@ -525,7 +525,7 @@ export const HowToTellBadNewsGame: React.FC<HowToTellBadNewsGameProps> = ({
                 {/* Top Intro & Two Private Bars */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                   <div className="lg:col-span-7 flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
-                    <div className="bg-gradient-to-b from-[#EFF6FF] to-[#FFE8E2]/60 border border-stone-200/80 rounded-2xl px-2.5 pt-1.5 pb-1 shrink-0">
+                    <div className="bg-gradient-to-b from-[#EFF6FF] to-bm-primary-soft/60 border border-stone-200/80 rounded-2xl px-2.5 pt-1.5 pb-1 shrink-0">
                       <AvatarCanvas
                         avatar={personalityDef.avatar}
                         expression="neutral"
@@ -534,7 +534,7 @@ export const HowToTellBadNewsGame: React.FC<HowToTellBadNewsGameProps> = ({
                       />
                     </div>
                     <div>
-                      <span className="text-xs font-semibold text-[#E05A47]">
+                      <span className="text-xs font-semibold text-bm-primary">
                         Σενάριο {scenarioDef.id}/3 · {personalityDef.npcName} · {personalityDef.label}
                       </span>
                       <h2 className="text-lg sm:text-xl font-bold text-stone-900 mt-0.5 mb-1.5">
@@ -547,7 +547,7 @@ export const HowToTellBadNewsGame: React.FC<HowToTellBadNewsGameProps> = ({
                   </div>
 
                   {/* Two Private Bars */}
-                  <div className="lg:col-span-5 bg-[#FAF8F5] border border-stone-200 rounded-2xl p-4 space-y-3.5">
+                  <div className="lg:col-span-5 bg-bm-canvas border border-stone-200 rounded-2xl p-4 space-y-3.5">
                     <p className="text-[11px] font-semibold text-stone-500">
                       Οι ιδιωτικές σου μπάρες σε αυτό το σενάριο
                     </p>
@@ -555,7 +555,7 @@ export const HowToTellBadNewsGame: React.FC<HowToTellBadNewsGameProps> = ({
                     <div>
                       <div className="flex items-center justify-between text-xs font-semibold text-stone-800 mb-1.5">
                         <span className="inline-flex items-center gap-1.5">
-                          <Shield className="w-3.5 h-3.5 text-[#0D9488]" />
+                          <Shield className="w-3.5 h-3.5 text-bm-secondary" />
                           Εμπιστοσύνη
                         </span>
                         <span className="font-mono tabular-nums">
@@ -564,7 +564,7 @@ export const HowToTellBadNewsGame: React.FC<HowToTellBadNewsGameProps> = ({
                       </div>
                       <div className="h-2.5 rounded-full bg-stone-200 overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-[#0D9488] transition-all duration-300"
+                          className="h-full rounded-full bg-bm-secondary transition-all duration-300"
                           style={{ width: `${scenarioProgress.trustScore * 10}%` }}
                         />
                       </div>
@@ -573,7 +573,7 @@ export const HowToTellBadNewsGame: React.FC<HowToTellBadNewsGameProps> = ({
                     <div>
                       <div className="flex items-center justify-between text-xs font-semibold text-stone-800 mb-1.5">
                         <span className="inline-flex items-center gap-1.5">
-                          <Heart className="w-3.5 h-3.5 text-[#E05A47]" />
+                          <Heart className="w-3.5 h-3.5 text-bm-primary" />
                           Πώς νιώθω
                         </span>
                         <span className="font-mono tabular-nums">
@@ -582,7 +582,7 @@ export const HowToTellBadNewsGame: React.FC<HowToTellBadNewsGameProps> = ({
                       </div>
                       <div className="h-2.5 rounded-full bg-stone-200 overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-[#E05A47] transition-all duration-300"
+                          className="h-full rounded-full bg-bm-primary transition-all duration-300"
                           style={{ width: `${scenarioProgress.feelingScore * 10}%` }}
                         />
                       </div>
@@ -617,7 +617,7 @@ export const HowToTellBadNewsGame: React.FC<HowToTellBadNewsGameProps> = ({
                       Γύρος {scenarioProgress.currentRound + 1} από 3
                     </span>
 
-                    <div className="bg-[#FAF8F5] border border-stone-200 rounded-2xl p-5">
+                    <div className="bg-bm-canvas border border-stone-200 rounded-2xl p-5">
                       <p className="text-xs font-semibold text-stone-500 mb-1">
                         {personalityDef.npcName} λέει:
                       </p>
@@ -637,7 +637,7 @@ export const HowToTellBadNewsGame: React.FC<HowToTellBadNewsGameProps> = ({
                             type="button"
                             disabled={saving}
                             onClick={() => void handleSelectReply(option)}
-                            className="text-left p-4 rounded-2xl border border-stone-200 bg-white hover:border-[#E05A47] hover:bg-[#FFF5F3]/40 transition-all cursor-pointer"
+                            className="text-left p-4 rounded-2xl border border-stone-200 bg-white hover:border-bm-primary hover:bg-bm-primary-soft/40 transition-all cursor-pointer"
                           >
                             <p className="text-sm font-medium text-stone-900 leading-relaxed">
                               {option.text}
@@ -661,7 +661,7 @@ export const HowToTellBadNewsGame: React.FC<HowToTellBadNewsGameProps> = ({
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-3 bg-[#FAF8F5] border border-stone-200 rounded-2xl p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-3 bg-bm-canvas border border-stone-200 rounded-2xl p-4">
                       <p className="text-xs sm:text-sm text-stone-700">
                         Θέλεις να δοκιμάσεις τη συζήτηση ξανά με άλλες φράσεις ή με άλλον χαρακτήρα γονιού;
                       </p>
@@ -669,14 +669,14 @@ export const HowToTellBadNewsGame: React.FC<HowToTellBadNewsGameProps> = ({
                         type="button"
                         disabled={saving}
                         onClick={() => void handleRetryScenario()}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-stone-300 text-xs font-semibold text-stone-800 hover:border-[#E05A47] cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-stone-300 text-xs font-semibold text-stone-800 hover:border-bm-primary cursor-pointer"
                       >
                         <RotateCcw className="w-3.5 h-3.5" />
                         Δοκίμασε ξανά
                       </button>
                     </div>
 
-                    <div className="bg-[#FAF8F5] border border-stone-200 rounded-2xl p-5 space-y-3">
+                    <div className="bg-bm-canvas border border-stone-200 rounded-2xl p-5 space-y-3">
                       <p className="text-sm font-bold text-stone-900">
                         Τι ένιωσες να είναι πιο δύσκολο;
                       </p>
@@ -692,7 +692,7 @@ export const HowToTellBadNewsGame: React.FC<HowToTellBadNewsGameProps> = ({
                               onClick={() => handleHardestPartSelect(opt)}
                               className={`px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                                 selected
-                                  ? 'bg-[#0D9488] text-white border-[#0D9488]'
+                                  ? 'bg-bm-secondary text-white border-bm-secondary'
                                   : 'bg-white text-stone-700 border-stone-200 hover:border-stone-400'
                               }`}
                             >
@@ -720,7 +720,7 @@ export const HowToTellBadNewsGame: React.FC<HowToTellBadNewsGameProps> = ({
                         type="button"
                         disabled={saving}
                         onClick={() => void handleFinishScenario()}
-                        className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover transition-colors cursor-pointer"
                       >
                         <Sparkles className="w-4 h-4" />
                         {scenarioProgress.completed
@@ -738,7 +738,7 @@ export const HowToTellBadNewsGame: React.FC<HowToTellBadNewsGameProps> = ({
                           type="button"
                           disabled={saving}
                           onClick={() => void handleGoToSummary()}
-                          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0D9488] text-white text-sm font-semibold hover:bg-[#0b7e74] transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-bm-secondary text-white text-sm font-semibold hover:bg-[#0b7e74] transition-colors cursor-pointer"
                         >
                           Δες τη σύνοψη των 3 σεναρίων
                           <ArrowRight className="w-4 h-4" />
@@ -771,7 +771,7 @@ export const HowToTellBadNewsGame: React.FC<HowToTellBadNewsGameProps> = ({
               return (
                 <div
                   key={sc.id}
-                  className="bg-[#FAF8F5] border border-stone-200 rounded-2xl p-5 flex flex-col justify-between space-y-4"
+                  className="bg-bm-canvas border border-stone-200 rounded-2xl p-5 flex flex-col justify-between space-y-4"
                 >
                   <div className="space-y-3">
                     <p className="text-sm font-bold text-stone-900">{sc.title}</p>
@@ -783,7 +783,7 @@ export const HowToTellBadNewsGame: React.FC<HowToTellBadNewsGameProps> = ({
                       </div>
                       <div className="h-2 rounded-full bg-stone-200 overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-[#0D9488]"
+                          className="h-full rounded-full bg-bm-secondary"
                           style={{ width: `${prog.trustScore * 10}%` }}
                         />
                       </div>
@@ -794,7 +794,7 @@ export const HowToTellBadNewsGame: React.FC<HowToTellBadNewsGameProps> = ({
                       </div>
                       <div className="h-2 rounded-full bg-stone-200 overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-[#E05A47]"
+                          className="h-full rounded-full bg-bm-primary"
                           style={{ width: `${prog.feelingScore * 10}%` }}
                         />
                       </div>
@@ -817,7 +817,7 @@ export const HowToTellBadNewsGame: React.FC<HowToTellBadNewsGameProps> = ({
                     onClick={() =>
                       void onSaveGameState({ step: 1, activeScenarioIndex: idx })
                     }
-                    className="text-xs font-semibold text-[#E05A47] hover:underline text-left cursor-pointer"
+                    className="text-xs font-semibold text-bm-primary hover:underline text-left cursor-pointer"
                   >
                     Δοκίμασε ξανά
                   </button>
@@ -837,7 +837,7 @@ export const HowToTellBadNewsGame: React.FC<HowToTellBadNewsGameProps> = ({
             <button
               type="button"
               onClick={() => void onSaveGameState({ step: 3 })}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover transition-colors cursor-pointer"
             >
               Πάμε στο κλείσιμο
               <ArrowRight className="w-4 h-4" />
@@ -868,8 +868,8 @@ export const HowToTellBadNewsGame: React.FC<HowToTellBadNewsGameProps> = ({
                   onClick={() => setClosingNote(sc.samplePlanPhrase)}
                   className={`w-full text-left p-4 rounded-2xl border-2 transition-colors cursor-pointer ${
                     selected
-                      ? 'border-[#0D9488] bg-[#F0FDFA]'
-                      : 'border-stone-200 bg-[#FAF8F5] hover:border-stone-300'
+                      ? 'border-bm-secondary bg-bm-secondary-soft'
+                      : 'border-stone-200 bg-bm-canvas hover:border-stone-300'
                   }`}
                 >
                   <p className="text-xs font-semibold text-stone-500 mb-1">
@@ -897,7 +897,7 @@ export const HowToTellBadNewsGame: React.FC<HowToTellBadNewsGameProps> = ({
               value={closingNote}
               onChange={(e) => setClosingNote(e.target.value.slice(0, 200))}
               placeholder="Π.χ. Θέλω να σου πω την αλήθεια ήρεμα και να σου δείξω τι σκέφτομαι να κάνω..."
-              className="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900 resize-none"
+              className="w-full px-4 py-3 rounded-xl bg-bm-canvas border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900 resize-none"
             />
             <p className="text-[11px] text-stone-500 text-right tabular-nums">
               {closingNote.length}/200
@@ -927,7 +927,7 @@ export const HowToTellBadNewsGame: React.FC<HowToTellBadNewsGameProps> = ({
               type="button"
               disabled={!closingNote.trim() || saving}
               onClick={() => void handleFinishClosing()}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] disabled:opacity-50 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover disabled:opacity-50 transition-colors cursor-pointer"
             >
               <Sparkles className="w-4 h-4" />
               Αποθήκευση & Μεγάλος Εορτασμός
@@ -937,16 +937,16 @@ export const HowToTellBadNewsGame: React.FC<HowToTellBadNewsGameProps> = ({
       )}
 
       {/* Permanent Support Card Trigger at the end of Game D */}
-      <div className="bg-[#FAF8F5] border border-stone-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-bm-canvas border border-stone-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs text-stone-600">
           Αν νιώθεις ότι κάτι σε βαραίνει και θέλεις στήριξη από κάποιον ενήλικα:
         </p>
         <button
           type="button"
           onClick={onOpenSupport}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-stone-300 text-xs font-semibold text-stone-800 hover:border-[#0D9488] hover:text-[#0F766E] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-stone-300 text-xs font-semibold text-stone-800 hover:border-bm-secondary hover:text-bm-secondary-dark transition-colors cursor-pointer"
         >
-          <HeartHandshake className="w-4 h-4 text-[#0D9488]" />
+          <HeartHandshake className="w-4 h-4 text-bm-secondary" />
           Θέλω να μιλήσω με κάποιον
         </button>
       </div>

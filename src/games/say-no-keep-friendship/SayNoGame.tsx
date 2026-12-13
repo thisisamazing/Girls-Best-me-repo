@@ -328,7 +328,7 @@ export const SayNoGame: React.FC<SayNoGameProps> = ({
                   active
                     ? 'bg-stone-900 text-white border-stone-900'
                     : canClick
-                    ? 'bg-[#FAF8F5] text-stone-700 border-stone-200 hover:border-stone-400 cursor-pointer'
+                    ? 'bg-bm-canvas text-stone-700 border-stone-200 hover:border-stone-400 cursor-pointer'
                     : 'bg-stone-50 text-stone-400 border-stone-200/70 cursor-not-allowed'
                 }`}
               >
@@ -357,9 +357,9 @@ export const SayNoGame: React.FC<SayNoGameProps> = ({
                   }}
                   className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                     isCurrent
-                      ? 'bg-[#E05A47] text-white border-[#E05A47]'
+                      ? 'bg-bm-primary text-white border-bm-primary'
                       : prog.completed
-                      ? 'bg-[#F0FDFA] text-[#0F766E] border-[#99F6E4]'
+                      ? 'bg-bm-secondary-soft text-bm-secondary-dark border-bm-secondary-border'
                       : 'bg-white text-stone-600 border-stone-200 hover:border-stone-400'
                   }`}
                 >
@@ -376,7 +376,7 @@ export const SayNoGame: React.FC<SayNoGameProps> = ({
             {/* Top Scenario Intro & Two Private Bars */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               <div className="lg:col-span-7 flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
-                <div className="bg-gradient-to-b from-[#EFF6FF] to-[#FFE8E2]/60 border border-stone-200/80 rounded-2xl px-2.5 pt-1.5 pb-1 shrink-0">
+                <div className="bg-gradient-to-b from-[#EFF6FF] to-bm-primary-soft/60 border border-stone-200/80 rounded-2xl px-2.5 pt-1.5 pb-1 shrink-0">
                   <AvatarCanvas
                     avatar={scenarioDef.avatar}
                     expression="neutral"
@@ -385,7 +385,7 @@ export const SayNoGame: React.FC<SayNoGameProps> = ({
                   />
                 </div>
                 <div>
-                  <span className="text-xs font-semibold text-[#E05A47]">
+                  <span className="text-xs font-semibold text-bm-primary">
                     Σενάριο {scenarioDef.id}/3 · {scenarioDef.npcName} (NPC)
                   </span>
                   <h2 className="text-lg sm:text-xl font-bold text-stone-900 mt-0.5 mb-1.5">
@@ -398,7 +398,7 @@ export const SayNoGame: React.FC<SayNoGameProps> = ({
               </div>
 
               {/* Private 2 Bars */}
-              <div className="lg:col-span-5 bg-[#FAF8F5] border border-stone-200 rounded-2xl p-4 space-y-3.5">
+              <div className="lg:col-span-5 bg-bm-canvas border border-stone-200 rounded-2xl p-4 space-y-3.5">
                 <p className="text-[11px] font-semibold text-stone-500">
                   Οι ιδιωτικές σου μπάρες σε αυτό το σενάριο
                 </p>
@@ -406,7 +406,7 @@ export const SayNoGame: React.FC<SayNoGameProps> = ({
                 <div>
                   <div className="flex items-center justify-between text-xs font-semibold text-stone-800 mb-1.5">
                     <span className="inline-flex items-center gap-1.5">
-                      <Heart className="w-3.5 h-3.5 text-[#E05A47]" />
+                      <Heart className="w-3.5 h-3.5 text-bm-primary" />
                       Φιλία
                     </span>
                     <span className="font-mono tabular-nums">
@@ -415,7 +415,7 @@ export const SayNoGame: React.FC<SayNoGameProps> = ({
                   </div>
                   <div className="h-2.5 rounded-full bg-stone-200 overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-[#E05A47] transition-all duration-300"
+                      className="h-full rounded-full bg-bm-primary transition-all duration-300"
                       style={{ width: `${scenarioProgress.friendshipScore * 10}%` }}
                     />
                   </div>
@@ -424,7 +424,7 @@ export const SayNoGame: React.FC<SayNoGameProps> = ({
                 <div>
                   <div className="flex items-center justify-between text-xs font-semibold text-stone-800 mb-1.5">
                     <span className="inline-flex items-center gap-1.5">
-                      <Shield className="w-3.5 h-3.5 text-[#0D9488]" />
+                      <Shield className="w-3.5 h-3.5 text-bm-secondary" />
                       Αυτό που μετράει για μένα
                     </span>
                     <span className="font-mono tabular-nums">
@@ -433,7 +433,7 @@ export const SayNoGame: React.FC<SayNoGameProps> = ({
                   </div>
                   <div className="h-2.5 rounded-full bg-stone-200 overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-[#0D9488] transition-all duration-300"
+                      className="h-full rounded-full bg-bm-secondary transition-all duration-300"
                       style={{ width: `${scenarioProgress.selfValueScore * 10}%` }}
                     />
                   </div>
@@ -465,7 +465,7 @@ export const SayNoGame: React.FC<SayNoGameProps> = ({
                   </span>
                 </div>
 
-                <div className="bg-[#FAF8F5] border border-stone-200 rounded-2xl p-5">
+                <div className="bg-bm-canvas border border-stone-200 rounded-2xl p-5">
                   <p className="text-xs font-semibold text-stone-500 mb-1">
                     Η {scenarioDef.npcName} λέει:
                   </p>
@@ -485,7 +485,7 @@ export const SayNoGame: React.FC<SayNoGameProps> = ({
                         type="button"
                         disabled={saving}
                         onClick={() => void handleSelectReply(option)}
-                        className="text-left p-4 rounded-2xl border border-stone-200 bg-white hover:border-[#E05A47] hover:bg-[#FFF5F3]/40 transition-all cursor-pointer"
+                        className="text-left p-4 rounded-2xl border border-stone-200 bg-white hover:border-bm-primary hover:bg-bm-primary-soft/40 transition-all cursor-pointer"
                       >
                         <p className="text-sm font-medium text-stone-900 leading-relaxed">
                           «{option.text}»
@@ -523,7 +523,7 @@ export const SayNoGame: React.FC<SayNoGameProps> = ({
                 )}
 
                 {!isLowBar && (
-                  <div className="flex flex-wrap items-center justify-between gap-3 bg-[#F0FDFA] border border-[#99F6E4] rounded-2xl p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3 bg-bm-secondary-soft border border-bm-secondary-border rounded-2xl p-4">
                     <p className="text-sm font-medium text-stone-800">
                       Κράτησες καλή ισορροπία ανάμεσα στη φιλία και σε όσα μετρούν για σένα!
                     </p>
@@ -539,7 +539,7 @@ export const SayNoGame: React.FC<SayNoGameProps> = ({
                   </div>
                 )}
 
-                <div className="bg-[#FAF8F5] border border-stone-200 rounded-2xl p-5 space-y-3">
+                <div className="bg-bm-canvas border border-stone-200 rounded-2xl p-5 space-y-3">
                   <p className="text-xs font-bold text-stone-700">
                     Σκέψεις για το σενάριο
                   </p>
@@ -566,7 +566,7 @@ export const SayNoGame: React.FC<SayNoGameProps> = ({
                     type="button"
                     disabled={saving}
                     onClick={() => void handleFinishScenario()}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover transition-colors cursor-pointer"
                   >
                     <Sparkles className="w-4 h-4" />
                     {scenarioProgress.completed
@@ -584,7 +584,7 @@ export const SayNoGame: React.FC<SayNoGameProps> = ({
                       type="button"
                       disabled={saving}
                       onClick={() => void handleGoToSummary()}
-                      className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0D9488] text-white text-sm font-semibold hover:bg-[#0b7e74] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-bm-secondary text-white text-sm font-semibold hover:bg-[#0b7e74] transition-colors cursor-pointer"
                     >
                       Δες τη σύνοψη των 3 σεναρίων
                       <ArrowRight className="w-4 h-4" />
@@ -615,7 +615,7 @@ export const SayNoGame: React.FC<SayNoGameProps> = ({
               return (
                 <div
                   key={sc.id}
-                  className="bg-[#FAF8F5] border border-stone-200 rounded-2xl p-5 flex flex-col justify-between space-y-4"
+                  className="bg-bm-canvas border border-stone-200 rounded-2xl p-5 flex flex-col justify-between space-y-4"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center gap-3">
@@ -640,7 +640,7 @@ export const SayNoGame: React.FC<SayNoGameProps> = ({
                       </div>
                       <div className="h-2 rounded-full bg-stone-200 overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-[#E05A47]"
+                          className="h-full rounded-full bg-bm-primary"
                           style={{ width: `${prog.friendshipScore * 10}%` }}
                         />
                       </div>
@@ -650,7 +650,7 @@ export const SayNoGame: React.FC<SayNoGameProps> = ({
                       </div>
                       <div className="h-2 rounded-full bg-stone-200 overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-[#0D9488]"
+                          className="h-full rounded-full bg-bm-secondary"
                           style={{ width: `${prog.selfValueScore * 10}%` }}
                         />
                       </div>
@@ -668,7 +668,7 @@ export const SayNoGame: React.FC<SayNoGameProps> = ({
                     onClick={() =>
                       void onSaveGameState({ step: 1, activeScenarioIndex: idx })
                     }
-                    className="text-xs font-semibold text-[#E05A47] hover:underline text-left cursor-pointer"
+                    className="text-xs font-semibold text-bm-primary hover:underline text-left cursor-pointer"
                   >
                     Ξαναδές ή δοκίμασε ξανά
                   </button>
@@ -688,7 +688,7 @@ export const SayNoGame: React.FC<SayNoGameProps> = ({
             <button
               type="button"
               onClick={() => void onSaveGameState({ step: 3 })}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover transition-colors cursor-pointer"
             >
               Πάμε στο κλείσιμο
               <ArrowRight className="w-4 h-4" />
@@ -719,8 +719,8 @@ export const SayNoGame: React.FC<SayNoGameProps> = ({
                   onClick={() => setClosingPhrase(sc.keepPhraseSuggestion)}
                   className={`w-full text-left p-4 rounded-2xl border-2 transition-colors cursor-pointer ${
                     selected
-                      ? 'border-[#0D9488] bg-[#F0FDFA]'
-                      : 'border-stone-200 bg-[#FAF8F5] hover:border-stone-300'
+                      ? 'border-bm-secondary bg-bm-secondary-soft'
+                      : 'border-stone-200 bg-bm-canvas hover:border-stone-300'
                   }`}
                 >
                   <p className="text-xs font-semibold text-stone-500 mb-1">
@@ -748,7 +748,7 @@ export const SayNoGame: React.FC<SayNoGameProps> = ({
               value={closingPhrase}
               onChange={(e) => setClosingPhrase(e.target.value.slice(0, 200))}
               placeholder="Π.χ. Θέλω πολύ να βρεθούμε, αλλά σήμερα δεν μπορώ. Τι λες για αύριο;"
-              className="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900 resize-none"
+              className="w-full px-4 py-3 rounded-xl bg-bm-canvas border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900 resize-none"
             />
             <p className="text-[11px] text-stone-500 text-right tabular-nums">
               {closingPhrase.length}/200
@@ -778,7 +778,7 @@ export const SayNoGame: React.FC<SayNoGameProps> = ({
               type="button"
               disabled={!closingPhrase.trim() || saving}
               onClick={() => void handleFinishClosing()}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] disabled:opacity-50 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover disabled:opacity-50 transition-colors cursor-pointer"
             >
               <Sparkles className="w-4 h-4" />
               Αποθήκευση & Μεγάλος Εορτασμός

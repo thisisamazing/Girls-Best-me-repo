@@ -129,7 +129,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
         <>
           {cards.length === 0 ? (
             <div className="bg-white border border-stone-200 rounded-2xl p-10 text-center max-w-xl mx-auto">
-              <div className="w-12 h-12 rounded-2xl bg-[#FAF8F5] border border-stone-200 flex items-center justify-center mx-auto mb-4 text-stone-600">
+              <div className="w-12 h-12 rounded-2xl bg-bm-canvas border border-stone-200 flex items-center justify-center mx-auto mb-4 text-stone-600">
                 <BookMarked className="w-6 h-6" />
               </div>
               <h2 className="text-lg font-semibold text-stone-900 mb-2">
@@ -141,7 +141,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
               <button
                 type="button"
                 onClick={onPlayGame}
-                className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover transition-colors cursor-pointer"
               >
                 Παίξε ένα παιχνίδι
               </button>
@@ -165,7 +165,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                       </span>
                     </div>
 
-                    <div className="bg-gradient-to-b from-[#EFF6FF] via-[#FAF8F5] to-[#FFE8E2]/60 border border-stone-200/80 rounded-2xl py-4 flex items-center justify-center mb-5">
+                    <div className="bg-gradient-to-b from-[#EFF6FF] via-bm-canvas to-bm-primary-soft/60 border border-stone-200/80 rounded-2xl py-4 flex items-center justify-center mb-5">
                       <AvatarCanvas
                         avatar={card.avatar}
                         expression="crown-funny-2"
@@ -185,7 +185,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                     )}
 
                     {card.commitmentText && (
-                      <div className="bg-[#FAF8F5] rounded-xl p-3.5 border border-stone-200/80 mb-3">
+                      <div className="bg-bm-canvas rounded-xl p-3.5 border border-stone-200/80 mb-3">
                         <p className="text-xs font-medium text-stone-500 mb-1">
                           Η υπόσχεσή σου στον εαυτό σου
                         </p>
@@ -209,7 +209,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
 
                   <div className="pt-3 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
                     <span>Κέρδισες εμπειρία</span>
-                    <span className="font-mono font-semibold text-[#0D9488] tabular-nums">
+                    <span className="font-mono font-semibold text-bm-secondary tabular-nums">
                       +{card.xpAwarded} XP
                     </span>
                   </div>
@@ -233,7 +233,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                 onClick={() => setQuotesFilter('all')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                   quotesFilter === 'all'
-                    ? 'bg-[#0D9488] text-white border-[#0D9488]'
+                    ? 'bg-bm-secondary text-white border-bm-secondary'
                     : 'bg-white text-stone-600 border-stone-200 hover:border-stone-400'
                 }`}
               >
@@ -244,7 +244,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                 onClick={() => setQuotesFilter('favorites')}
                 className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                   quotesFilter === 'favorites'
-                    ? 'bg-[#E05A47] text-white border-[#E05A47]'
+                    ? 'bg-bm-primary text-white border-bm-primary'
                     : 'bg-white text-stone-600 border-stone-200 hover:border-stone-400'
                 }`}
               >
@@ -256,7 +256,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
 
           {displayedQuotes.length === 0 ? (
             <div className="bg-white border border-stone-200 rounded-2xl p-10 text-center max-w-xl mx-auto">
-              <div className="w-12 h-12 rounded-2xl bg-[#FAF8F5] border border-stone-200 flex items-center justify-center mx-auto mb-4 text-stone-600">
+              <div className="w-12 h-12 rounded-2xl bg-bm-canvas border border-stone-200 flex items-center justify-center mx-auto mb-4 text-stone-600">
                 <Quote className="w-6 h-6" />
               </div>
               <h2 className="text-lg font-semibold text-stone-900 mb-2">
@@ -273,7 +273,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                 <button
                   type="button"
                   onClick={onPlayGame}
-                  className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover transition-colors cursor-pointer"
                 >
                   Παίξε ένα παιχνίδι
                 </button>
@@ -306,7 +306,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
 
           {lessons.length === 0 ? (
             <div className="bg-white border border-stone-200 rounded-2xl p-10 text-center max-w-xl mx-auto">
-              <div className="w-12 h-12 rounded-2xl bg-[#FAF8F5] border border-stone-200 flex items-center justify-center mx-auto mb-4 text-stone-600">
+              <div className="w-12 h-12 rounded-2xl bg-bm-canvas border border-stone-200 flex items-center justify-center mx-auto mb-4 text-stone-600">
                 <Lightbulb className="w-6 h-6" />
               </div>
               <h2 className="text-lg font-semibold text-stone-900 mb-2">
@@ -318,7 +318,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
               <button
                 type="button"
                 onClick={onPlayFailureLab}
-                className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover transition-colors cursor-pointer"
               >
                 Άνοιξε το Εργαστήριο αποτυχιών
               </button>
@@ -332,7 +332,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2 text-xs text-stone-500">
-                      <span className="inline-flex items-center gap-1.5 font-semibold text-[#0D9488]">
+                      <span className="inline-flex items-center gap-1.5 font-semibold text-bm-secondary">
                         <Lightbulb className="w-3.5 h-3.5" />
                         {lesson.mode === 'custom' ? 'Δικό μου περιστατικό' : 'Έτοιμο σενάριο'}
                       </span>
@@ -357,22 +357,22 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                     </h2>
 
                     <div className="space-y-2.5 text-sm">
-                      <div className="bg-[#FAF8F5] border border-stone-200/80 rounded-xl p-3">
+                      <div className="bg-bm-canvas border border-stone-200/80 rounded-xl p-3">
                         <p className="text-[11px] font-bold text-stone-500 mb-0.5">
                           Τι έγινε (μόνο γεγονότα)
                         </p>
                         <p className="text-stone-800 leading-relaxed">{lesson.facts}</p>
                       </div>
 
-                      <div className="bg-[#FAF8F5] border border-stone-200/80 rounded-xl p-3">
+                      <div className="bg-bm-canvas border border-stone-200/80 rounded-xl p-3">
                         <p className="text-[11px] font-bold text-stone-500 mb-0.5">
                           Τι ελέγχω εγώ και τι όχι
                         </p>
                         <p className="text-stone-800 leading-relaxed">{lesson.controlNote}</p>
                       </div>
 
-                      <div className="bg-[#F0FDFA] border border-[#99F6E4] rounded-xl p-3">
-                        <p className="text-[11px] font-bold text-[#0F766E] mb-0.5">
+                      <div className="bg-bm-secondary-soft border border-bm-secondary-border rounded-xl p-3">
+                        <p className="text-[11px] font-bold text-bm-secondary-dark mb-0.5">
                           Μικρό επόμενο βήμα
                         </p>
                         <p className="text-stone-900 font-medium leading-relaxed">

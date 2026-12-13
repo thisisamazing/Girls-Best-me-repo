@@ -1,25 +1,72 @@
 @import "tailwindcss";
 
+@theme inline {
+  --color-bm-canvas: var(--bm-canvas);
+  --color-bm-canvas-soft: var(--bm-canvas-soft);
+  --color-bm-primary: var(--bm-primary);
+  --color-bm-primary-hover: var(--bm-primary-hover);
+  --color-bm-primary-soft: var(--bm-primary-soft);
+  --color-bm-primary-border: var(--bm-primary-border);
+  --color-bm-secondary: var(--bm-secondary);
+  --color-bm-secondary-dark: var(--bm-secondary-dark);
+  --color-bm-secondary-soft: var(--bm-secondary-soft);
+  --color-bm-secondary-border: var(--bm-secondary-border);
+}
+
 @layer base {
   :root {
     --font-display: 'Rubik', system-ui, -apple-system, sans-serif;
     --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
+
+    /* Default bright theme: Coral Pop & Aqua */
+    --bm-canvas: #FFF9FB;
+    --bm-canvas-soft: #FFF2F6;
+    --bm-primary: #FF3D68;
+    --bm-primary-hover: #E62B55;
+    --bm-primary-soft: #FFE5EC;
+    --bm-primary-border: #FFB3C6;
+    --bm-secondary: #00B4D8;
+    --bm-secondary-dark: #007EA7;
+    --bm-secondary-soft: #E6FAFD;
+    --bm-secondary-border: #90E0EF;
+    --bm-hero-glow-a: #FFE5EC;
+    --bm-hero-glow-b: #E0F7FA;
+  }
+
+  html,
+  body {
+    overscroll-behavior-y: contain;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
     font-family: var(--font-body);
-    background-color: #FAF8F5;
-    color: #1C1917;
+    background-color: var(--bm-canvas);
+    color: #0F172A;
   }
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
   }
+
+  button,
+  [role="button"] {
+    touch-action: manipulation;
+  }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @keyframes bestme-dance {

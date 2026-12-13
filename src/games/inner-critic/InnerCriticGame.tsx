@@ -323,7 +323,7 @@ export const InnerCriticGame: React.FC<InnerCriticGameProps> = ({
                   active
                     ? 'bg-stone-900 text-white border-stone-900'
                     : canClick
-                    ? 'bg-[#FAF8F5] text-stone-700 border-stone-200 hover:border-stone-400 cursor-pointer'
+                    ? 'bg-bm-canvas text-stone-700 border-stone-200 hover:border-stone-400 cursor-pointer'
                     : 'bg-stone-50 text-stone-400 border-stone-200/70 cursor-not-allowed'
                 }`}
               >
@@ -360,9 +360,9 @@ export const InnerCriticGame: React.FC<InnerCriticGameProps> = ({
                   }}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                     isCurrent
-                      ? 'bg-[#E05A47] text-white border-[#E05A47]'
+                      ? 'bg-bm-primary text-white border-bm-primary'
                       : isDone
-                      ? 'bg-[#F0FDFA] text-[#0F766E] border-[#99F6E4]'
+                      ? 'bg-bm-secondary-soft text-bm-secondary-dark border-bm-secondary-border'
                       : 'bg-white text-stone-600 border-stone-200 hover:border-stone-400'
                   }`}
                 >
@@ -375,12 +375,12 @@ export const InnerCriticGame: React.FC<InnerCriticGameProps> = ({
 
           <div className="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-              <div className="md:col-span-5 bg-[#FAF8F5] border border-stone-200 rounded-2xl p-4">
+              <div className="md:col-span-5 bg-bm-canvas border border-stone-200 rounded-2xl p-4">
                 <CriticCartoon sizeLevel={criticSize} />
               </div>
 
               <div className="md:col-span-7 space-y-3">
-                <span className="text-xs font-bold text-[#E05A47]">
+                <span className="text-xs font-bold text-bm-primary">
                   Γύρος {roundDef.id} από 5 · Η εσωτερική φωνούλα λέει:
                 </span>
                 <div className="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-5">
@@ -395,7 +395,7 @@ export const InnerCriticGame: React.FC<InnerCriticGameProps> = ({
                       lastChoice.type === 'agree'
                         ? 'bg-amber-50 border-amber-200'
                         : lastChoice.sizeDelta < 0
-                        ? 'bg-[#F0FDFA] border-[#99F6E4]'
+                        ? 'bg-bm-secondary-soft border-bm-secondary-border'
                         : 'bg-stone-50 border-stone-200'
                     }`}
                   >
@@ -443,11 +443,11 @@ export const InnerCriticGame: React.FC<InnerCriticGameProps> = ({
                       className={`text-left p-4 rounded-2xl border-2 transition-all cursor-pointer ${
                         isSelected
                           ? opt.sizeDelta < 0
-                            ? 'border-[#0D9488] bg-[#F0FDFA]'
+                            ? 'border-bm-secondary bg-bm-secondary-soft'
                             : opt.type === 'agree'
                             ? 'border-amber-400 bg-amber-50'
                             : 'border-stone-500 bg-stone-50'
-                          : 'border-stone-200 bg-white hover:border-[#E05A47]'
+                          : 'border-stone-200 bg-white hover:border-bm-primary'
                       }`}
                     >
                       <p className="text-sm font-medium text-stone-900 leading-relaxed">
@@ -469,7 +469,7 @@ export const InnerCriticGame: React.FC<InnerCriticGameProps> = ({
                   type="button"
                   disabled={saving}
                   onClick={() => void handleNextRoundOrSummary()}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover transition-colors cursor-pointer"
                 >
                   {currentRound < 4
                     ? 'Επόμενη φράση'
@@ -504,8 +504,8 @@ export const InnerCriticGame: React.FC<InnerCriticGameProps> = ({
                   onClick={() => setMostFrequentId(r.phraseId)}
                   className={`w-full text-left p-4 rounded-2xl border-2 transition-colors cursor-pointer ${
                     selected
-                      ? 'border-[#0D9488] bg-[#F0FDFA]'
-                      : 'border-stone-200 bg-[#FAF8F5] hover:border-stone-300'
+                      ? 'border-bm-secondary bg-bm-secondary-soft'
+                      : 'border-stone-200 bg-bm-canvas hover:border-stone-300'
                   }`}
                 >
                   <p className="text-sm font-semibold text-stone-900">
@@ -530,7 +530,7 @@ export const InnerCriticGame: React.FC<InnerCriticGameProps> = ({
               value={friendReplyNote}
               onChange={(e) => setFriendReplyNote(e.target.value.slice(0, 200))}
               placeholder="Π.χ. Δεν χρειάζεται να το κάνεις τέλεια, σημασία έχει ότι προσπαθείς."
-              className="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900 resize-none"
+              className="w-full px-4 py-3 rounded-xl bg-bm-canvas border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900 resize-none"
             />
             <p className="text-[11px] text-stone-500 text-right tabular-nums">
               {friendReplyNote.length}/200
@@ -550,7 +550,7 @@ export const InnerCriticGame: React.FC<InnerCriticGameProps> = ({
               type="button"
               disabled={!mostFrequentId || saving}
               onClick={() => void handleFinishClosing()}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] disabled:opacity-50 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover disabled:opacity-50 transition-colors cursor-pointer"
             >
               <Sparkles className="w-4 h-4" />
               Αποθήκευση & Μεγάλος Εορτασμός
@@ -570,7 +570,7 @@ export const InnerCriticGame: React.FC<InnerCriticGameProps> = ({
             «{VERBATIM_NOT_YET_CARD}»
           </p>
           {gameState.friendReplyNote && (
-            <div className="bg-[#FAF8F5] border border-stone-200 rounded-2xl p-4 text-sm text-stone-800">
+            <div className="bg-bm-canvas border border-stone-200 rounded-2xl p-4 text-sm text-stone-800">
               <p className="text-xs font-bold text-stone-500 mb-1">
                 Η φιλική σου απάντηση:
               </p>

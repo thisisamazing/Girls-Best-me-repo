@@ -284,7 +284,7 @@ export const WhosOnMyTeamGame: React.FC<WhosOnMyTeamGameProps> = ({
                   active
                     ? 'bg-stone-900 text-white border-stone-900'
                     : canClick
-                    ? 'bg-[#FAF8F5] text-stone-700 border-stone-200 hover:border-stone-400 cursor-pointer'
+                    ? 'bg-bm-canvas text-stone-700 border-stone-200 hover:border-stone-400 cursor-pointer'
                     : 'bg-stone-50 text-stone-400 border-stone-200/70 cursor-not-allowed'
                 }`}
               >
@@ -308,14 +308,14 @@ export const WhosOnMyTeamGame: React.FC<WhosOnMyTeamGameProps> = ({
               </p>
             </div>
             <div className="flex items-center gap-3 shrink-0">
-              <span className="px-3.5 py-2 rounded-xl bg-[#FAF8F5] border border-stone-200 text-xs font-bold text-stone-800 tabular-nums">
+              <span className="px-3.5 py-2 rounded-xl bg-bm-canvas border border-stone-200 text-xs font-bold text-stone-800 tabular-nums">
                 {selectedIds.length}/5 επιλεγμένες
               </span>
               <button
                 type="button"
                 disabled={selectedIds.length !== 5 || saving}
                 onClick={() => void handleConfirmTeam()}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#E05A47] text-white text-xs sm:text-sm font-semibold hover:bg-[#c94b39] disabled:opacity-45 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-bm-primary text-white text-xs sm:text-sm font-semibold hover:bg-bm-primary-hover disabled:opacity-45 transition-colors cursor-pointer"
               >
                 Δες την ομάδα σου
                 <ArrowRight className="w-4 h-4" />
@@ -338,7 +338,7 @@ export const WhosOnMyTeamGame: React.FC<WhosOnMyTeamGameProps> = ({
                   onClick={() => toggleNpc(npc.id)}
                   className={`text-left rounded-2xl p-4 border-2 transition-all flex flex-col justify-between ${
                     isSelected
-                      ? 'border-[#0D9488] bg-[#F0FDFA] shadow-xs cursor-pointer'
+                      ? 'border-bm-secondary bg-bm-secondary-soft shadow-xs cursor-pointer'
                       : disabled
                       ? 'border-stone-200/70 bg-stone-50/70 opacity-60 cursor-not-allowed'
                       : 'border-stone-200 bg-white hover:border-stone-400 cursor-pointer'
@@ -346,7 +346,7 @@ export const WhosOnMyTeamGame: React.FC<WhosOnMyTeamGameProps> = ({
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2 mb-3">
-                      <div className="bg-gradient-to-b from-[#EFF6FF] to-[#FFE8E2]/50 border border-stone-200/70 rounded-xl p-1">
+                      <div className="bg-gradient-to-b from-[#EFF6FF] to-bm-primary-soft/50 border border-stone-200/70 rounded-xl p-1">
                         <AvatarCanvas
                           avatar={npc.avatar}
                           expression={isSelected ? 'happy' : 'neutral'}
@@ -357,7 +357,7 @@ export const WhosOnMyTeamGame: React.FC<WhosOnMyTeamGameProps> = ({
                       <span
                         className={`w-7 h-7 rounded-full flex items-center justify-center border text-xs font-bold shrink-0 ${
                           isSelected
-                            ? 'bg-[#0D9488] text-white border-[#0D9488]'
+                            ? 'bg-bm-secondary text-white border-bm-secondary'
                             : 'bg-white text-stone-400 border-stone-200'
                         }`}
                       >
@@ -439,7 +439,7 @@ export const WhosOnMyTeamGame: React.FC<WhosOnMyTeamGameProps> = ({
           <div className="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <Users className="w-5 h-5 text-[#0D9488]" />
+                <Users className="w-5 h-5 text-bm-secondary" />
                 <h2 className="text-xl font-bold text-stone-900">
                   Το πορτρέτο της ομάδας σου
                 </h2>
@@ -447,7 +447,7 @@ export const WhosOnMyTeamGame: React.FC<WhosOnMyTeamGameProps> = ({
               <button
                 type="button"
                 onClick={() => void onSaveGameState({ step: 1 })}
-                className="text-xs font-semibold text-[#E05A47] hover:underline cursor-pointer"
+                className="text-xs font-semibold text-bm-primary hover:underline cursor-pointer"
               >
                 Αλλαγή επιλογών
               </button>
@@ -458,7 +458,7 @@ export const WhosOnMyTeamGame: React.FC<WhosOnMyTeamGameProps> = ({
               {chosenTeam.map((npc) => (
                 <div
                   key={npc.id}
-                  className="bg-[#FAF8F5] border border-stone-200 rounded-2xl p-3 text-center flex flex-col items-center"
+                  className="bg-bm-canvas border border-stone-200 rounded-2xl p-3 text-center flex flex-col items-center"
                 >
                   <AvatarCanvas
                     avatar={npc.avatar}
@@ -477,7 +477,7 @@ export const WhosOnMyTeamGame: React.FC<WhosOnMyTeamGameProps> = ({
 
             {/* Bar Chart of Team Values vs Player's 5 Values */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-2">
-              <div className="lg:col-span-7 bg-[#FAF8F5] border border-stone-200 rounded-2xl p-5 space-y-3">
+              <div className="lg:col-span-7 bg-bm-canvas border border-stone-200 rounded-2xl p-5 space-y-3">
                 <h3 className="text-sm font-bold text-stone-900">
                   Ποιες αξίες ξεχωρίζουν στην ομάδα σου;
                 </h3>
@@ -490,7 +490,7 @@ export const WhosOnMyTeamGame: React.FC<WhosOnMyTeamGameProps> = ({
                           <span className="font-semibold text-stone-800">
                             {item.name}
                             {isMine && (
-                              <span className="ml-2 text-[11px] font-bold text-[#0D9488]">
+                              <span className="ml-2 text-[11px] font-bold text-bm-secondary">
                                 (Δική σου αξία)
                               </span>
                             )}
@@ -502,7 +502,7 @@ export const WhosOnMyTeamGame: React.FC<WhosOnMyTeamGameProps> = ({
                         <div className="h-2.5 rounded-full bg-stone-200 overflow-hidden">
                           <div
                             className={`h-full rounded-full transition-all ${
-                              isMine ? 'bg-[#0D9488]' : 'bg-[#E05A47]'
+                              isMine ? 'bg-bm-secondary' : 'bg-bm-primary'
                             }`}
                             style={{ width: `${(item.count / 5) * 100}%` }}
                           />
@@ -513,7 +513,7 @@ export const WhosOnMyTeamGame: React.FC<WhosOnMyTeamGameProps> = ({
                 </div>
               </div>
 
-              <div className="lg:col-span-5 bg-[#FAF8F5] border border-stone-200 rounded-2xl p-5 space-y-4">
+              <div className="lg:col-span-5 bg-bm-canvas border border-stone-200 rounded-2xl p-5 space-y-4">
                 <h3 className="text-sm font-bold text-stone-900">
                   Σύγκριση με τις 5 δικές σου αξίες
                 </h3>
@@ -524,7 +524,7 @@ export const WhosOnMyTeamGame: React.FC<WhosOnMyTeamGameProps> = ({
                 ) : (
                   <div className="space-y-3">
                     <div>
-                      <p className="text-xs font-semibold text-[#0F766E] mb-1.5">
+                      <p className="text-xs font-semibold text-bm-secondary-dark mb-1.5">
                         Εκπροσωπούνται στην ομάδα ({representedValues.length}/5)
                       </p>
                       {representedValues.length === 0 ? (
@@ -534,7 +534,7 @@ export const WhosOnMyTeamGame: React.FC<WhosOnMyTeamGameProps> = ({
                           {representedValues.map((vid) => (
                             <span
                               key={vid}
-                              className="px-2.5 py-1 rounded-lg bg-[#F0FDFA] border border-[#99F6E4] text-xs font-semibold text-[#0F766E]"
+                              className="px-2.5 py-1 rounded-lg bg-bm-secondary-soft border border-bm-secondary-border text-xs font-semibold text-bm-secondary-dark"
                             >
                               {VALUE_NAME_MAP.get(vid) || vid}
                             </span>
@@ -603,7 +603,7 @@ export const WhosOnMyTeamGame: React.FC<WhosOnMyTeamGameProps> = ({
                         }))
                       }
                       placeholder={item.placeholder}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900 resize-none"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-bm-canvas border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900 resize-none"
                     />
                   </div>
                 ))}
@@ -622,7 +622,7 @@ export const WhosOnMyTeamGame: React.FC<WhosOnMyTeamGameProps> = ({
                 type="button"
                 disabled={needsFallbackValues || saving}
                 onClick={() => void handleSaveReflectionsAndContinue()}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] disabled:opacity-45 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover disabled:opacity-45 transition-colors cursor-pointer"
               >
                 <Sparkles className="w-4 h-4" />
                 Συνέχεια στο κλείσιμο
@@ -660,8 +660,8 @@ export const WhosOnMyTeamGame: React.FC<WhosOnMyTeamGameProps> = ({
                   onClick={() => setClosingText(idea)}
                   className={`text-left p-4 rounded-2xl border-2 transition-colors cursor-pointer ${
                     selected
-                      ? 'border-[#0D9488] bg-[#F0FDFA]'
-                      : 'border-stone-200 bg-[#FAF8F5] hover:border-stone-300'
+                      ? 'border-bm-secondary bg-bm-secondary-soft'
+                      : 'border-stone-200 bg-bm-canvas hover:border-stone-300'
                   }`}
                 >
                   <p className="text-sm font-medium text-stone-900 leading-relaxed">
@@ -686,7 +686,7 @@ export const WhosOnMyTeamGame: React.FC<WhosOnMyTeamGameProps> = ({
               value={closingText}
               onChange={(e) => setClosingText(e.target.value.slice(0, 200))}
               placeholder="Π.χ. Θέλω να είμαι η φίλη που ενθαρρύνει και στέκεται σταθερή..."
-              className="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900 resize-none"
+              className="w-full px-4 py-3 rounded-xl bg-bm-canvas border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900 resize-none"
             />
             <p className="text-[11px] text-stone-500 text-right tabular-nums">
               {closingText.length}/200
@@ -716,7 +716,7 @@ export const WhosOnMyTeamGame: React.FC<WhosOnMyTeamGameProps> = ({
               type="button"
               disabled={!closingText.trim() || saving}
               onClick={() => void handleFinishClosing()}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] disabled:opacity-50 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover disabled:opacity-50 transition-colors cursor-pointer"
             >
               <Sparkles className="w-4 h-4" />
               Αποθήκευση & Μεγάλος Εορτασμός

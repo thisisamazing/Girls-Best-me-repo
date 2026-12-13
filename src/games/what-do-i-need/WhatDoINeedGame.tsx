@@ -346,14 +346,14 @@ export const WhatDoINeedGame: React.FC<WhatDoINeedGameProps> = ({
       {/* Reference Legend of the 6 Needs */}
       <details className="bg-white border border-stone-200 rounded-2xl p-4 shadow-xs">
         <summary className="text-xs font-bold text-stone-800 cursor-pointer flex items-center gap-2">
-          <Compass className="w-4 h-4 text-[#0D9488]" />
+          <Compass className="w-4 h-4 text-bm-secondary" />
           Δες τι σημαίνει καθεμία από τις 6 ανάγκες
         </summary>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 mt-3">
           {HUMAN_NEEDS.map((n) => (
             <div
               key={n.id}
-              className="rounded-xl border border-stone-200 bg-[#FAF8F5] p-3 text-xs"
+              className="rounded-xl border border-stone-200 bg-bm-canvas p-3 text-xs"
             >
               <span className="font-bold text-stone-900">{n.title}: </span>
               <span className="text-stone-600">{n.explanation}</span>
@@ -366,7 +366,7 @@ export const WhatDoINeedGame: React.FC<WhatDoINeedGameProps> = ({
       {gameState.step === 1 && (
         <div className="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-xs max-w-3xl mx-auto space-y-6">
           <div className="flex items-center justify-between text-xs text-stone-500">
-            <span className="font-bold text-[#0D9488] tabular-nums">
+            <span className="font-bold text-bm-secondary tabular-nums">
               Κατάσταση {gameState.currentQuestionIndex + 1} από {NEED_SITUATIONS.length}
             </span>
             <span className="tabular-nums">{answeredCount}/12 απαντήσεις</span>
@@ -374,7 +374,7 @@ export const WhatDoINeedGame: React.FC<WhatDoINeedGameProps> = ({
 
           <div className="w-full h-2 bg-stone-100 rounded-full overflow-hidden">
             <div
-              className="h-full bg-[#0D9488] transition-all duration-300"
+              className="h-full bg-bm-secondary transition-all duration-300"
               style={{
                 width: `${((gameState.currentQuestionIndex + 1) / NEED_SITUATIONS.length) * 100}%`,
               }}
@@ -397,8 +397,8 @@ export const WhatDoINeedGame: React.FC<WhatDoINeedGameProps> = ({
                   onClick={() => void handleSelectSituationOption(opt.need)}
                   className={`text-left p-4 rounded-2xl border text-sm font-medium transition-colors cursor-pointer flex items-center justify-between gap-3 ${
                     selected
-                      ? 'bg-[#F0FDFA] border-[#0D9488] text-stone-900 font-semibold'
-                      : 'bg-[#FAF8F5] border-stone-200 text-stone-800 hover:border-stone-400'
+                      ? 'bg-bm-secondary-soft border-bm-secondary text-stone-900 font-semibold'
+                      : 'bg-bm-canvas border-stone-200 text-stone-800 hover:border-stone-400'
                   }`}
                 >
                   <span>{opt.text}</span>
@@ -436,7 +436,7 @@ export const WhatDoINeedGame: React.FC<WhatDoINeedGameProps> = ({
         <div className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-xs">
             <div className="lg:col-span-6 space-y-4">
-              <p className="text-xs font-bold uppercase tracking-wide text-[#0D9488]">
+              <p className="text-xs font-bold uppercase tracking-wide text-bm-secondary">
                 Η εικόνα σου τώρα
               </p>
               <h2 className="text-xl sm:text-2xl font-bold text-stone-900">
@@ -448,7 +448,7 @@ export const WhatDoINeedGame: React.FC<WhatDoINeedGameProps> = ({
                   return (
                     <div
                       key={nId}
-                      className="rounded-2xl border border-stone-200 bg-[#FAF8F5] p-4"
+                      className="rounded-2xl border border-stone-200 bg-bm-canvas p-4"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-base font-bold text-stone-900">
@@ -501,8 +501,8 @@ export const WhatDoINeedGame: React.FC<WhatDoINeedGameProps> = ({
                     }
                     className={`text-left p-3 rounded-xl border text-xs font-medium cursor-pointer ${
                       reflections.q1Choice === opt
-                        ? 'bg-[#F0FDFA] border-[#0D9488] text-stone-900 font-semibold'
-                        : 'bg-[#FAF8F5] border-stone-200 text-stone-700 hover:border-stone-400'
+                        ? 'bg-bm-secondary-soft border-bm-secondary text-stone-900 font-semibold'
+                        : 'bg-bm-canvas border-stone-200 text-stone-700 hover:border-stone-400'
                     }`}
                   >
                     {opt}
@@ -520,7 +520,7 @@ export const WhatDoINeedGame: React.FC<WhatDoINeedGameProps> = ({
                 }
                 maxLength={200}
                 placeholder="Προαιρετική σημείωση..."
-                className="w-full rounded-xl border border-stone-300 bg-[#FAF8F5] px-3.5 py-2 text-xs text-stone-900 focus:outline-none focus:border-[#0D9488]"
+                className="w-full rounded-xl border border-stone-300 bg-bm-canvas px-3.5 py-2 text-xs text-stone-900 focus:outline-none focus:border-bm-secondary"
               />
             </div>
 
@@ -540,7 +540,7 @@ export const WhatDoINeedGame: React.FC<WhatDoINeedGameProps> = ({
                     className={`text-left p-3 rounded-xl border text-xs font-medium cursor-pointer ${
                       reflections.q2Choice === opt
                         ? 'bg-[#FFFBEB] border-[#D97706] text-stone-900 font-semibold'
-                        : 'bg-[#FAF8F5] border-stone-200 text-stone-700 hover:border-stone-400'
+                        : 'bg-bm-canvas border-stone-200 text-stone-700 hover:border-stone-400'
                     }`}
                   >
                     {opt}
@@ -558,7 +558,7 @@ export const WhatDoINeedGame: React.FC<WhatDoINeedGameProps> = ({
                 }
                 maxLength={200}
                 placeholder="Προαιρετική σημείωση..."
-                className="w-full rounded-xl border border-stone-300 bg-[#FAF8F5] px-3.5 py-2 text-xs text-stone-900 focus:outline-none focus:border-[#0D9488]"
+                className="w-full rounded-xl border border-stone-300 bg-bm-canvas px-3.5 py-2 text-xs text-stone-900 focus:outline-none focus:border-bm-secondary"
               />
             </div>
 
@@ -577,8 +577,8 @@ export const WhatDoINeedGame: React.FC<WhatDoINeedGameProps> = ({
                     }
                     className={`text-left p-3 rounded-xl border text-xs font-medium cursor-pointer ${
                       reflections.q3Choice === opt
-                        ? 'bg-[#F0FDFA] border-[#0D9488] text-stone-900 font-semibold'
-                        : 'bg-[#FAF8F5] border-stone-200 text-stone-700 hover:border-stone-400'
+                        ? 'bg-bm-secondary-soft border-bm-secondary text-stone-900 font-semibold'
+                        : 'bg-bm-canvas border-stone-200 text-stone-700 hover:border-stone-400'
                     }`}
                   >
                     {opt}
@@ -596,7 +596,7 @@ export const WhatDoINeedGame: React.FC<WhatDoINeedGameProps> = ({
                 }
                 maxLength={200}
                 placeholder="Προαιρετική ιδέα..."
-                className="w-full rounded-xl border border-stone-300 bg-[#FAF8F5] px-3.5 py-2 text-xs text-stone-900 focus:outline-none focus:border-[#0D9488]"
+                className="w-full rounded-xl border border-stone-300 bg-bm-canvas px-3.5 py-2 text-xs text-stone-900 focus:outline-none focus:border-bm-secondary"
               />
             </div>
 
@@ -614,7 +614,7 @@ export const WhatDoINeedGame: React.FC<WhatDoINeedGameProps> = ({
                 type="button"
                 disabled={saving}
                 onClick={() => void handleSaveReflectionAndFinish()}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover disabled:opacity-50 cursor-pointer"
               >
                 <Sparkles className="w-4 h-4" />
                 Αποθήκευση & Κάρτα στη Βιβλιοθήκη
@@ -629,7 +629,7 @@ export const WhatDoINeedGame: React.FC<WhatDoINeedGameProps> = ({
         <div className="space-y-6 max-w-3xl mx-auto">
           <div className="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-xs space-y-5">
             <div className="flex items-start gap-3">
-              <CheckCircle2 className="w-6 h-6 text-[#0D9488] shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-6 h-6 text-bm-secondary shrink-0 mt-0.5" />
               <div>
                 <h2 className="text-xl font-bold text-stone-900">
                   Η εικόνα σου αποθηκεύτηκε!
@@ -650,7 +650,7 @@ export const WhatDoINeedGame: React.FC<WhatDoINeedGameProps> = ({
               <button
                 type="button"
                 onClick={() => void handleReplayQuiz()}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" />
                 Παίξε ξανά αργότερα
@@ -674,7 +674,7 @@ export const WhatDoINeedGame: React.FC<WhatDoINeedGameProps> = ({
                 {gameState.recentResults.map((res, idx) => (
                   <div
                     key={`${res.date}-${idx}`}
-                    className="rounded-2xl border border-stone-200 bg-[#FAF8F5] p-3.5 text-xs space-y-1"
+                    className="rounded-2xl border border-stone-200 bg-bm-canvas p-3.5 text-xs space-y-1"
                   >
                     <div className="text-stone-500 font-semibold tabular-nums">
                       {formatShortGreekDate(res.date)}

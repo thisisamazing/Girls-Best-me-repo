@@ -364,7 +364,7 @@ export const SuccessCycleGame: React.FC<SuccessCycleGameProps> = ({
                   active
                     ? 'bg-stone-900 text-white border-stone-900'
                     : canClick
-                    ? 'bg-[#FAF8F5] text-stone-700 border-stone-200 hover:border-stone-400 cursor-pointer'
+                    ? 'bg-bm-canvas text-stone-700 border-stone-200 hover:border-stone-400 cursor-pointer'
                     : 'bg-stone-50 text-stone-400 border-stone-200/70 cursor-not-allowed'
                 }`}
               >
@@ -393,9 +393,9 @@ export const SuccessCycleGame: React.FC<SuccessCycleGameProps> = ({
                   }}
                   className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                     isCurrent
-                      ? 'bg-[#E05A47] text-white border-[#E05A47]'
+                      ? 'bg-bm-primary text-white border-bm-primary'
                       : prog.completed
-                      ? 'bg-[#F0FDFA] text-[#0F766E] border-[#99F6E4]'
+                      ? 'bg-bm-secondary-soft text-bm-secondary-dark border-bm-secondary-border'
                       : 'bg-white text-stone-600 border-stone-200 hover:border-stone-400'
                   }`}
                 >
@@ -411,7 +411,7 @@ export const SuccessCycleGame: React.FC<SuccessCycleGameProps> = ({
           <div className="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
             {/* NPC Story Card */}
             <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5">
-              <div className="bg-gradient-to-b from-[#EFF6FF] to-[#FFE8E2]/60 border border-stone-200/80 rounded-2xl px-2.5 pt-1.5 pb-1 shrink-0">
+              <div className="bg-gradient-to-b from-[#EFF6FF] to-bm-primary-soft/60 border border-stone-200/80 rounded-2xl px-2.5 pt-1.5 pb-1 shrink-0">
                 <AvatarCanvas
                   avatar={storyDef.avatar}
                   expression="neutral"
@@ -422,7 +422,7 @@ export const SuccessCycleGame: React.FC<SuccessCycleGameProps> = ({
 
               <div className="flex-1 space-y-3">
                 <div>
-                  <span className="text-xs font-semibold text-[#E05A47]">
+                  <span className="text-xs font-semibold text-bm-primary">
                     Ιστορία {storyDef.id}/3 · {storyDef.npcName} (NPC)
                   </span>
                   <h2 className="text-lg sm:text-xl font-bold text-stone-900 mt-0.5">
@@ -430,11 +430,11 @@ export const SuccessCycleGame: React.FC<SuccessCycleGameProps> = ({
                   </h2>
                 </div>
 
-                <p className="text-xs font-semibold text-[#0D9488]">
+                <p className="text-xs font-semibold text-bm-secondary">
                   Πάτησε πάνω στις φράσεις του κειμένου για να βρεις την Πεποίθηση (τι σκέφτηκε) και τη Δράση (τι έκανε):
                 </p>
 
-                <div className="bg-[#FAF8F5] border border-stone-200 rounded-2xl p-4 sm:p-5 text-sm sm:text-base leading-loose text-stone-800">
+                <div className="bg-bm-canvas border border-stone-200 rounded-2xl p-4 sm:p-5 text-sm sm:text-base leading-loose text-stone-800">
                   {storyDef.segments.map((seg) => {
                     const highlightedBelief =
                       seg.role === 'belief' && storyProgress.beliefFound;
@@ -450,9 +450,9 @@ export const SuccessCycleGame: React.FC<SuccessCycleGameProps> = ({
                         onClick={() => void handleTapSegment(seg)}
                         className={`inline text-left rounded-lg px-1.5 py-0.5 mx-0.5 transition-all cursor-pointer ${
                           highlightedBelief
-                            ? 'bg-[#FFE8E2] text-stone-900 font-semibold ring-1 ring-[#E05A47]'
+                            ? 'bg-bm-primary-soft text-stone-900 font-semibold ring-1 ring-bm-primary'
                             : highlightedAction
-                            ? 'bg-[#CCFBF1] text-stone-900 font-semibold ring-1 ring-[#0D9488]'
+                            ? 'bg-bm-secondary-soft text-stone-900 font-semibold ring-1 ring-bm-secondary'
                             : highlightedResult
                             ? 'bg-amber-100 text-stone-900 font-medium'
                             : 'hover:bg-stone-200/70'
@@ -482,11 +482,11 @@ export const SuccessCycleGame: React.FC<SuccessCycleGameProps> = ({
                 <div
                   className={`rounded-2xl p-4 border-2 transition-all ${
                     storyProgress.beliefFound
-                      ? 'bg-[#FFF5F3] border-[#E05A47]/60'
+                      ? 'bg-bm-primary-soft border-bm-primary/60'
                       : 'bg-stone-50 border-dashed border-stone-300'
                   }`}
                 >
-                  <p className="text-xs font-bold text-[#E05A47] mb-1">
+                  <p className="text-xs font-bold text-bm-primary mb-1">
                     1. Πεποίθηση
                   </p>
                   <p className="text-sm text-stone-800 leading-relaxed">
@@ -499,11 +499,11 @@ export const SuccessCycleGame: React.FC<SuccessCycleGameProps> = ({
                 <div
                   className={`rounded-2xl p-4 border-2 transition-all ${
                     storyProgress.actionFound
-                      ? 'bg-[#F0FDFA] border-[#0D9488]/60'
+                      ? 'bg-bm-secondary-soft border-bm-secondary/60'
                       : 'bg-stone-50 border-dashed border-stone-300'
                   }`}
                 >
-                  <p className="text-xs font-bold text-[#0D9488] mb-1">
+                  <p className="text-xs font-bold text-bm-secondary mb-1">
                     2. Δράση
                   </p>
                   <p className="text-sm text-stone-800 leading-relaxed">
@@ -565,7 +565,7 @@ export const SuccessCycleGame: React.FC<SuccessCycleGameProps> = ({
                         className={`text-left p-4 rounded-2xl border-2 transition-all cursor-pointer ${
                           selected
                             ? opt.isHelpful
-                              ? 'border-[#0D9488] bg-[#F0FDFA]'
+                              ? 'border-bm-secondary bg-bm-secondary-soft'
                               : 'border-amber-400 bg-amber-50/70'
                             : 'border-stone-200 bg-white hover:border-stone-400'
                         }`}
@@ -583,7 +583,7 @@ export const SuccessCycleGame: React.FC<SuccessCycleGameProps> = ({
                     <div
                       className={`rounded-2xl p-5 border space-y-3 ${
                         selectedBeliefOption.isHelpful
-                          ? 'bg-[#F0FDFA] border-[#99F6E4]'
+                          ? 'bg-bm-secondary-soft border-bm-secondary-border'
                           : 'bg-amber-50 border-amber-200'
                       }`}
                     >
@@ -592,7 +592,7 @@ export const SuccessCycleGame: React.FC<SuccessCycleGameProps> = ({
                       </p>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
                         <div className="bg-white/80 border border-stone-200/80 rounded-xl p-3.5">
-                          <p className="text-xs font-bold text-[#0D9488] mb-1">
+                          <p className="text-xs font-bold text-bm-secondary mb-1">
                             Νέα δράση
                           </p>
                           <p className="text-stone-800 leading-relaxed">
@@ -600,7 +600,7 @@ export const SuccessCycleGame: React.FC<SuccessCycleGameProps> = ({
                           </p>
                         </div>
                         <div className="bg-white/80 border border-stone-200/80 rounded-xl p-3.5">
-                          <p className="text-xs font-bold text-[#E05A47] mb-1">
+                          <p className="text-xs font-bold text-bm-primary mb-1">
                             Νέο αποτέλεσμα
                           </p>
                           <p className="text-stone-800 leading-relaxed">
@@ -622,7 +622,7 @@ export const SuccessCycleGame: React.FC<SuccessCycleGameProps> = ({
                         type="button"
                         disabled={saving}
                         onClick={() => void handleCompleteStory()}
-                        className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover transition-colors cursor-pointer"
                       >
                         <Sparkles className="w-4 h-4" />
                         {storyProgress.completed
@@ -640,7 +640,7 @@ export const SuccessCycleGame: React.FC<SuccessCycleGameProps> = ({
                           type="button"
                           disabled={saving}
                           onClick={() => void handleGoToStep2()}
-                          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0D9488] text-white text-sm font-semibold hover:bg-[#0b7e74] transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-bm-secondary text-white text-sm font-semibold hover:bg-[#0b7e74] transition-colors cursor-pointer"
                         >
                           Συνέχεια στον δικό σου κύκλο
                           <ArrowRight className="w-4 h-4" />
@@ -666,7 +666,7 @@ export const SuccessCycleGame: React.FC<SuccessCycleGameProps> = ({
 
           <div className="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-xs space-y-5">
             <div>
-              <span className="text-xs font-bold text-[#0D9488]">
+              <span className="text-xs font-bold text-bm-secondary">
                 Προαιρετικό βήμα · 100% Ιδιωτικό
               </span>
               <h2 className="text-xl font-bold text-stone-900 mt-1">
@@ -692,7 +692,7 @@ export const SuccessCycleGame: React.FC<SuccessCycleGameProps> = ({
                   value={ownSituation}
                   onChange={(e) => setOwnSituation(e.target.value.slice(0, 150))}
                   placeholder="Π.χ. Δίστασα να δοκιμάσω κάτι καινούριο..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900 resize-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-bm-canvas border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900 resize-none"
                 />
               </div>
 
@@ -710,7 +710,7 @@ export const SuccessCycleGame: React.FC<SuccessCycleGameProps> = ({
                   value={ownBelief}
                   onChange={(e) => setOwnBelief(e.target.value.slice(0, 150))}
                   placeholder="Π.χ. Σκέφτηκα ότι θα γίνω ρεζίλι..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900 resize-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-bm-canvas border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900 resize-none"
                 />
               </div>
 
@@ -728,7 +728,7 @@ export const SuccessCycleGame: React.FC<SuccessCycleGameProps> = ({
                   value={ownAction}
                   onChange={(e) => setOwnAction(e.target.value.slice(0, 150))}
                   placeholder="Π.χ. Έκανα πίσω και δεν γράφτηκα..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900 resize-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-bm-canvas border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900 resize-none"
                 />
               </div>
 
@@ -746,7 +746,7 @@ export const SuccessCycleGame: React.FC<SuccessCycleGameProps> = ({
                   value={ownResult}
                   onChange={(e) => setOwnResult(e.target.value.slice(0, 150))}
                   placeholder="Π.χ. Δεν είδα αν τελικά θα μου άρεσε..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900 resize-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-bm-canvas border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900 resize-none"
                 />
               </div>
             </div>
@@ -760,7 +760,7 @@ export const SuccessCycleGame: React.FC<SuccessCycleGameProps> = ({
                     type="button"
                     disabled={saving}
                     onClick={() => void handleSaveOwnCycle()}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0D9488] text-white text-xs font-semibold hover:bg-[#0b7e74] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-bm-secondary text-white text-xs font-semibold hover:bg-[#0b7e74] transition-colors cursor-pointer"
                   >
                     <Check className="w-3.5 h-3.5" />
                     {gameState.ownCycleSaved
@@ -783,7 +783,7 @@ export const SuccessCycleGame: React.FC<SuccessCycleGameProps> = ({
                 type="button"
                 disabled={saving}
                 onClick={() => void handleBigMilestone()}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover transition-colors cursor-pointer"
               >
                 <Sparkles className="w-4 h-4" />
                 Ολοκλήρωση & Μεγάλος Εορτασμός
@@ -803,7 +803,7 @@ export const SuccessCycleGame: React.FC<SuccessCycleGameProps> = ({
             «{VERBATIM_CYCLE_TRUTH}»
           </p>
           {gameState.ownCycleSaved && gameState.ownBelief && (
-            <div className="bg-[#FAF8F5] border border-stone-200 rounded-2xl p-4 text-left text-xs space-y-1">
+            <div className="bg-bm-canvas border border-stone-200 rounded-2xl p-4 text-left text-xs space-y-1">
               <p className="font-bold text-stone-500">Ο δικός σου ιδιωτικός κύκλος</p>
               <p className="text-stone-800">
                 <strong>Κατάσταση:</strong> {gameState.ownSituation}

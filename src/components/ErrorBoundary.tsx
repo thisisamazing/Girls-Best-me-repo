@@ -36,7 +36,7 @@ export class ErrorBoundary extends React.Component<
       }
 
       return (
-        <div className="min-h-screen flex items-center justify-center bg-[#FAF8F5] px-4 py-12">
+        <div className="min-h-screen flex items-center justify-center bg-bm-canvas px-4 py-12">
           <div className="max-w-md w-full bg-white border border-stone-200 rounded-2xl p-8 text-center shadow-sm">
             <div className="w-12 h-12 mx-auto mb-4 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-700">
               <ShieldAlert className="w-6 h-6" />
@@ -50,7 +50,7 @@ export class ErrorBoundary extends React.Component<
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#E05A47] text-white text-sm font-medium hover:bg-[#c94b39] transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-bm-primary text-white text-sm font-medium hover:bg-bm-primary-hover transition-colors cursor-pointer"
             >
               <RefreshCw className="w-4 h-4" />
               Ανανέωση σελίδας

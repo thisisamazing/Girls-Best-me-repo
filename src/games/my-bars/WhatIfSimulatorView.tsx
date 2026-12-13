@@ -334,7 +334,7 @@ export const WhatIfSimulatorView: React.FC<WhatIfSimulatorViewProps> = ({
       <BarsReflectionBanner />
 
       {toast && (
-        <div className="rounded-xl bg-[#F0FDFA] border border-[#99F6E4] px-4 py-2.5 text-xs font-semibold text-[#0F766E] flex items-center gap-2">
+        <div className="rounded-xl bg-bm-secondary-soft border border-bm-secondary-border px-4 py-2.5 text-xs font-semibold text-bm-secondary-dark flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{toast}</span>
         </div>
@@ -361,14 +361,14 @@ export const WhatIfSimulatorView: React.FC<WhatIfSimulatorViewProps> = ({
               onChange={(e) => setSearchText(e.target.value)}
               maxLength={80}
               placeholder="π.χ. συγγνώμη, διάβασμα, βόλτα, μήνυμα, ύπνος..."
-              className="w-full rounded-xl border border-stone-300 pl-10 pr-4 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-[#0D9488]"
+              className="w-full rounded-xl border border-stone-300 pl-10 pr-4 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-bm-secondary"
             />
           </div>
         </div>
 
         {/* Search Results (up to 3) OR Exact No-Match Message */}
         {hasTypedSearch && (
-          <div className="rounded-2xl bg-[#FAF8F5] border border-stone-200 p-4 space-y-2.5">
+          <div className="rounded-2xl bg-bm-canvas border border-stone-200 p-4 space-y-2.5">
             {searchMatches.length === 0 ? (
               <div className="space-y-1">
                 <p className="text-sm font-bold text-stone-800">
@@ -380,7 +380,7 @@ export const WhatIfSimulatorView: React.FC<WhatIfSimulatorViewProps> = ({
               </div>
             ) : (
               <>
-                <p className="text-xs font-bold uppercase tracking-wide text-[#0D9488]">
+                <p className="text-xs font-bold uppercase tracking-wide text-bm-secondary">
                   Κοντινότερες επιλογές (έως 3)
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
@@ -391,8 +391,8 @@ export const WhatIfSimulatorView: React.FC<WhatIfSimulatorViewProps> = ({
                       onClick={() => setSelectedMatch(m)}
                       className={`text-left rounded-xl border p-3 text-xs transition-colors cursor-pointer ${
                         selectedMatch?.item.id === m.item.id
-                          ? 'border-[#0D9488] bg-[#F0FDFA] text-stone-900'
-                          : 'border-stone-200 bg-white hover:border-[#0D9488]'
+                          ? 'border-bm-secondary bg-bm-secondary-soft text-stone-900'
+                          : 'border-stone-200 bg-white hover:border-bm-secondary'
                       }`}
                     >
                       <span className="text-[10px] font-bold uppercase tracking-wide text-stone-500 block mb-0.5">
@@ -452,7 +452,7 @@ export const WhatIfSimulatorView: React.FC<WhatIfSimulatorViewProps> = ({
                     }
                     className={`text-left rounded-xl border px-3 py-2.5 text-xs flex items-center justify-between gap-2 cursor-pointer ${
                       selectedMatch?.item.id === r.id
-                        ? 'border-[#0D9488] bg-[#F0FDFA] text-stone-900 font-semibold'
+                        ? 'border-bm-secondary bg-bm-secondary-soft text-stone-900 font-semibold'
                         : 'border-stone-200 hover:border-stone-300 text-stone-700'
                     }`}
                   >
@@ -484,10 +484,10 @@ export const WhatIfSimulatorView: React.FC<WhatIfSimulatorViewProps> = ({
 
       {/* Ghost-Bar Preview ("Εκτίμηση") */}
       {selectedMatch && (
-        <section className="bg-white border-2 border-[#0D9488]/50 rounded-3xl p-5 sm:p-6 space-y-5">
+        <section className="bg-white border-2 border-bm-secondary/50 rounded-3xl p-5 sm:p-6 space-y-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <span className="inline-block text-[11px] font-bold uppercase tracking-wide text-[#0D9488] mb-1">
+              <span className="inline-block text-[11px] font-bold uppercase tracking-wide text-bm-secondary mb-1">
                 Προεπισκόπηση — Εκτίμηση (οι πραγματικές μπάρες δεν άλλαξαν ακόμα)
               </span>
               <h2 className="text-xl font-bold text-stone-900">
@@ -501,7 +501,7 @@ export const WhatIfSimulatorView: React.FC<WhatIfSimulatorViewProps> = ({
 
           {selectedMatch.kind === 'relationship' ? (
             people.length === 0 ? (
-              <div className="rounded-2xl bg-[#FAF8F5] border border-stone-200 p-4 flex flex-wrap items-center justify-between gap-3">
+              <div className="rounded-2xl bg-bm-canvas border border-stone-200 p-4 flex flex-wrap items-center justify-between gap-3">
                 <p className="text-xs text-stone-600">
                   Για ενέργεια σχέσης χρειάζεται να διαλέξεις ένα NPC πρόσωπο. Πρόσθεσε πρώτα ένα στον λογαριασμό σχέσεων!
                 </p>
@@ -529,7 +529,7 @@ export const WhatIfSimulatorView: React.FC<WhatIfSimulatorViewProps> = ({
                           onClick={() => setSelectedPersonId(p.id)}
                           className={`px-3.5 py-2 rounded-xl border text-xs font-semibold cursor-pointer ${
                             activePerson.id === p.id
-                              ? 'border-[#0D9488] bg-[#F0FDFA] text-[#0F766E]'
+                              ? 'border-bm-secondary bg-bm-secondary-soft text-bm-secondary-dark'
                               : 'border-stone-200 text-stone-700 hover:border-stone-300'
                           }`}
                         >
@@ -539,7 +539,7 @@ export const WhatIfSimulatorView: React.FC<WhatIfSimulatorViewProps> = ({
                     </div>
                   </div>
 
-                  <div className="rounded-2xl bg-[#FAF8F5] border border-stone-200 p-4">
+                  <div className="rounded-2xl bg-bm-canvas border border-stone-200 p-4">
                     <MeterBar
                       label={`Εκτίμηση για ${activePerson.name}`}
                       value={activePerson.score}
@@ -588,7 +588,7 @@ export const WhatIfSimulatorView: React.FC<WhatIfSimulatorViewProps> = ({
                 saving || (selectedMatch.kind === 'relationship' && !activePerson)
               }
               onClick={() => void handleConfirmDone()}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover disabled:opacity-50 cursor-pointer"
             >
               <Check className="w-4 h-4" />
               Το έκανα (+5 XP)
@@ -620,7 +620,7 @@ export const WhatIfSimulatorView: React.FC<WhatIfSimulatorViewProps> = ({
       {/* Private «Θα το κάνω» List */}
       <section className="bg-white border border-stone-200 rounded-3xl p-5 sm:p-6 space-y-4">
         <div className="flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-[#0D9488]" />
+          <Sparkles className="w-4 h-4 text-bm-secondary" />
           <h2 className="text-lg font-bold text-stone-900">
             Η ιδιωτική μου λίστα «Θα το κάνω» ({plans.length})
           </h2>
@@ -635,7 +635,7 @@ export const WhatIfSimulatorView: React.FC<WhatIfSimulatorViewProps> = ({
             {plans.map((plan) => (
               <div
                 key={plan.id}
-                className="rounded-2xl border border-stone-200 bg-[#FAF8F5] px-4 py-3 flex flex-wrap items-center justify-between gap-3"
+                className="rounded-2xl border border-stone-200 bg-bm-canvas px-4 py-3 flex flex-wrap items-center justify-between gap-3"
               >
                 <div className="min-w-0 flex-1 space-y-0.5">
                   <div className="flex items-center gap-2">
@@ -645,7 +645,7 @@ export const WhatIfSimulatorView: React.FC<WhatIfSimulatorViewProps> = ({
                       aria-label={plan.done ? 'Αναίρεση ολοκλήρωσης' : 'Σημείωσε ως έτοιμο'}
                       className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 cursor-pointer ${
                         plan.done
-                          ? 'bg-[#0D9488] border-[#0D9488] text-white'
+                          ? 'bg-bm-secondary border-bm-secondary text-white'
                           : 'bg-white border-stone-300'
                       }`}
                     >

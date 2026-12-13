@@ -64,12 +64,14 @@ export const CelebrationModal: React.FC<CelebrationModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/65 p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-[2px] sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="celebration-title"
     >
-      <div className="relative w-full max-w-md max-h-[92vh] overflow-y-auto bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 text-center shadow-xl">
+      <div className="relative w-full sm:max-w-md max-h-[92dvh] overflow-y-auto bg-white border border-slate-200 rounded-t-3xl sm:rounded-3xl p-5 sm:p-8 pb-[calc(1.25rem+env(safe-area-inset-bottom))] text-center shadow-2xl">
+        <div className="w-10 h-1.5 rounded-full bg-slate-200 mx-auto mb-3 sm:hidden" />
+
         {/* Confetti for small & big */}
         {(celebration.level === 'small' || celebration.level === 'big') && (
           <div className="pointer-events-none absolute inset-x-0 top-0 h-64 overflow-hidden">
@@ -92,7 +94,7 @@ export const CelebrationModal: React.FC<CelebrationModalProps> = ({
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
             <span className="animate-bestme-firework absolute top-10 left-8 w-16 h-16 rounded-full border-4 border-dashed border-amber-400/80" />
             <span
-              className="animate-bestme-firework absolute top-14 right-8 w-20 h-20 rounded-full border-4 border-dashed border-[#FF493C]/70"
+              className="animate-bestme-firework absolute top-14 right-8 w-20 h-20 rounded-full border-4 border-dashed border-bm-primary/70"
               style={{ animationDelay: '0.5s' }}
             />
           </div>
@@ -102,13 +104,13 @@ export const CelebrationModal: React.FC<CelebrationModalProps> = ({
           type="button"
           onClick={onClose}
           aria-label="Κλείσιμο"
-          className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full flex items-center justify-center text-stone-500 hover:bg-stone-100 hover:text-stone-900 transition-colors cursor-pointer"
+          className="absolute top-4 right-4 z-10 w-11 h-11 rounded-full flex items-center justify-center text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
 
         <div className="relative z-10 flex flex-col items-center">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#00816A] mb-2">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-bm-secondary-dark mb-2">
             {celebration.level === 'big' ? (
               <Crown className="w-4 h-4 text-amber-500" />
             ) : (
@@ -119,7 +121,13 @@ export const CelebrationModal: React.FC<CelebrationModalProps> = ({
             <span className="font-mono tabular-nums">+{celebration.xpEarned} XP</span>
           </div>
 
-          <div className="my-1 bg-gradient-to-b from-[#EFF6FF] to-[#FFE8E2]/60 rounded-2xl px-4 py-1 border border-stone-200/70">
+          <div
+            className="my-1 rounded-2xl px-4 py-1 border border-slate-200/70"
+            style={{
+              background:
+                'linear-gradient(180deg, var(--bm-hero-glow-b) 0%, var(--bm-hero-glow-a) 100%)',
+            }}
+          >
             <AvatarCanvas
               avatar={avatar}
               expression={expression}
@@ -148,16 +156,16 @@ export const CelebrationModal: React.FC<CelebrationModalProps> = ({
             </div>
           )}
 
-          <h2 id="celebration-title" className="text-xl sm:text-2xl font-bold text-stone-900 mt-4 mb-1.5">
+          <h2 id="celebration-title" className="text-xl sm:text-2xl font-bold text-slate-900 mt-4 mb-1.5">
             {celebration.title}
           </h2>
-          <p className="text-sm text-stone-600 leading-relaxed mb-5">
+          <p className="text-sm text-slate-600 leading-relaxed mb-5">
             {celebration.message}
           </p>
 
           {celebration.saveToLibrary && (
-            <div className="w-full bg-[#FAF8F5] border border-stone-200 rounded-xl px-4 py-3 mb-5 flex items-center justify-center gap-2 text-xs font-medium text-stone-700">
-              <BookMarked className="w-4 h-4 text-[#FF493C] shrink-0" />
+            <div className="w-full bg-bm-canvas border border-slate-200 rounded-2xl px-4 py-3 mb-5 flex items-center justify-center gap-2 text-xs font-medium text-slate-700">
+              <BookMarked className="w-4 h-4 text-bm-primary shrink-0" />
               <span>Αποθηκεύτηκε νέα κάρτα στη Βιβλιοθήκη σου!</span>
             </div>
           )}
@@ -165,7 +173,7 @@ export const CelebrationModal: React.FC<CelebrationModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="w-full py-3 px-6 rounded-xl bg-[#FF493C] text-white text-sm font-semibold hover:bg-[#E03528] transition-colors cursor-pointer"
+            className="w-full min-h-[46px] py-3 px-6 rounded-2xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover active:scale-[0.99] transition-all cursor-pointer"
           >
             Συνέχεια
           </button>

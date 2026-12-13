@@ -9,7 +9,7 @@ export const BarsReflectionBanner: React.FC<{ className?: string }> = ({
   <div
     className={`flex items-center gap-2.5 rounded-2xl bg-[#F1EFEA]/85 border border-stone-200 px-4 py-2.5 text-xs sm:text-sm text-stone-700 ${className}`}
   >
-    <Compass className="w-4 h-4 text-[#0D9488] shrink-0" />
+    <Compass className="w-4 h-4 text-bm-secondary shrink-0" />
     <span>{BARS_SHARED_REFLECTION_LINE}</span>
   </div>
 );
@@ -52,7 +52,7 @@ export const MeterBar: React.FC<MeterBarProps> = ({
           {hasPreview && (
             <>
               <span className="text-stone-400">→</span>
-              <span className="text-[#0D9488]">{safePreview}</span>
+              <span className="text-bm-secondary">{safePreview}</span>
               <span className="text-[11px] font-sans font-medium text-stone-500">
                 (Εκτίμηση {delta >= 0 ? `+${delta}` : delta})
               </span>
@@ -146,7 +146,7 @@ export const EightWeekTrendChart: React.FC<EightWeekTrendChartProps> = ({
   const polylinePoints = coords.map((c) => `${c.x},${c.y}`).join(' ');
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-[#FAF8F5] p-3.5">
+    <div className="rounded-2xl border border-stone-200 bg-bm-canvas p-3.5">
       <div className="flex items-center justify-between text-xs text-stone-600 mb-2">
         <span className="font-semibold text-stone-800">Πορεία 8 εβδομάδων</span>
         <span className="font-mono tabular-nums text-stone-500">

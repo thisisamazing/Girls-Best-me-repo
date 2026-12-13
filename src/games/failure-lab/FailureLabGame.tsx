@@ -212,7 +212,7 @@ export const FailureLabGame: React.FC<FailureLabGameProps> = ({
         </div>
 
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-[#F0FDFA] border border-[#99F6E4] text-[#0F766E] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-2xl bg-bm-secondary-soft border border-bm-secondary-border text-bm-secondary-dark flex items-center justify-center shrink-0">
             <FlaskConical className="w-5 h-5" />
           </div>
           <div>
@@ -228,9 +228,9 @@ export const FailureLabGame: React.FC<FailureLabGameProps> = ({
 
       {/* SAVED CONFIRMATION CARD */}
       {justSavedLesson && (
-        <div className="bg-[#F0FDFA] border border-[#99F6E4] rounded-3xl p-6 space-y-4">
+        <div className="bg-bm-secondary-soft border border-bm-secondary-border rounded-3xl p-6 space-y-4">
           <div className="flex items-start gap-3">
-            <BookmarkCheck className="w-6 h-6 text-[#0F766E] shrink-0 mt-0.5" />
+            <BookmarkCheck className="w-6 h-6 text-bm-secondary-dark shrink-0 mt-0.5" />
             <div>
               <h2 className="text-lg font-bold text-stone-900">
                 Το μάθημα αποθηκεύτηκε στα «Τα μαθήματά μου»!
@@ -251,7 +251,7 @@ export const FailureLabGame: React.FC<FailureLabGameProps> = ({
             <p className="text-stone-700">
               <strong>Έλεγχος:</strong> {justSavedLesson.controlNote}
             </p>
-            <p className="text-[#0F766E] font-medium">
+            <p className="text-bm-secondary-dark font-medium">
               <strong>Επόμενο βήμα:</strong> {justSavedLesson.nextStep}
             </p>
           </div>
@@ -260,7 +260,7 @@ export const FailureLabGame: React.FC<FailureLabGameProps> = ({
             <button
               type="button"
               onClick={handleResetForm}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#E05A47] text-white text-xs font-semibold hover:bg-[#c94b39] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-bm-primary text-white text-xs font-semibold hover:bg-bm-primary-hover transition-colors cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               Κάνε άλλη ανάλυση
@@ -271,7 +271,7 @@ export const FailureLabGame: React.FC<FailureLabGameProps> = ({
               onClick={onOpenSupport}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-stone-300 text-xs font-semibold text-stone-800 hover:bg-stone-50 transition-colors cursor-pointer"
             >
-              <HeartHandshake className="w-4 h-4 text-[#0D9488]" />
+              <HeartHandshake className="w-4 h-4 text-bm-secondary" />
               Θέλω να μιλήσω με κάποιον
             </button>
           </div>
@@ -292,8 +292,8 @@ export const FailureLabGame: React.FC<FailureLabGameProps> = ({
                 onClick={() => setMode('custom')}
                 className={`p-4 rounded-2xl border-2 text-left transition-colors cursor-pointer ${
                   mode === 'custom'
-                    ? 'border-[#E05A47] bg-[#FFF5F3]'
-                    : 'border-stone-200 bg-[#FAF8F5] hover:border-stone-300'
+                    ? 'border-bm-primary bg-bm-primary-soft'
+                    : 'border-stone-200 bg-bm-canvas hover:border-stone-300'
                 }`}
               >
                 <p className="text-sm font-bold text-stone-900">
@@ -309,8 +309,8 @@ export const FailureLabGame: React.FC<FailureLabGameProps> = ({
                 onClick={() => setMode('scenario')}
                 className={`p-4 rounded-2xl border-2 text-left transition-colors cursor-pointer ${
                   mode === 'scenario'
-                    ? 'border-[#0D9488] bg-[#F0FDFA]'
-                    : 'border-stone-200 bg-[#FAF8F5] hover:border-stone-300'
+                    ? 'border-bm-secondary bg-bm-secondary-soft'
+                    : 'border-stone-200 bg-bm-canvas hover:border-stone-300'
                 }`}
               >
                 <p className="text-sm font-bold text-stone-900">
@@ -339,7 +339,7 @@ export const FailureLabGame: React.FC<FailureLabGameProps> = ({
                 value={customSituation}
                 onChange={(e) => setCustomSituation(e.target.value.slice(0, 200))}
                 placeholder="Π.χ. Δίστασα να απαντήσω στην τάξη / Δεν πήγε καλά η πρόβα..."
-                className="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900 resize-none"
+                className="w-full px-4 py-3 rounded-xl bg-bm-canvas border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900 resize-none"
               />
             </div>
           ) : (
@@ -362,8 +362,8 @@ export const FailureLabGame: React.FC<FailureLabGameProps> = ({
                       }}
                       className={`text-left p-4 rounded-2xl border-2 transition-colors cursor-pointer ${
                         active
-                          ? 'border-[#0D9488] bg-[#F0FDFA]'
-                          : 'border-stone-200 bg-[#FAF8F5] hover:border-stone-300'
+                          ? 'border-bm-secondary bg-bm-secondary-soft'
+                          : 'border-stone-200 bg-bm-canvas hover:border-stone-300'
                       }`}
                     >
                       <p className="text-sm font-bold text-stone-900 mb-1">
@@ -386,7 +386,7 @@ export const FailureLabGame: React.FC<FailureLabGameProps> = ({
             </p>
 
             {/* Q1 */}
-            <div className="space-y-2.5 bg-[#FAF8F5] border border-stone-200 rounded-2xl p-4 sm:p-5">
+            <div className="space-y-2.5 bg-bm-canvas border border-stone-200 rounded-2xl p-4 sm:p-5">
               <div className="flex items-center justify-between gap-2">
                 <label
                   htmlFor="lab-q1"
@@ -431,7 +431,7 @@ export const FailureLabGame: React.FC<FailureLabGameProps> = ({
             </div>
 
             {/* Q2 */}
-            <div className="space-y-2.5 bg-[#FAF8F5] border border-stone-200 rounded-2xl p-4 sm:p-5">
+            <div className="space-y-2.5 bg-bm-canvas border border-stone-200 rounded-2xl p-4 sm:p-5">
               <div className="flex items-center justify-between gap-2">
                 <label
                   htmlFor="lab-q2"
@@ -476,7 +476,7 @@ export const FailureLabGame: React.FC<FailureLabGameProps> = ({
             </div>
 
             {/* Q3 */}
-            <div className="space-y-2.5 bg-[#FAF8F5] border border-stone-200 rounded-2xl p-4 sm:p-5">
+            <div className="space-y-2.5 bg-bm-canvas border border-stone-200 rounded-2xl p-4 sm:p-5">
               <div className="flex items-center justify-between gap-2">
                 <label
                   htmlFor="lab-q3"
@@ -523,7 +523,7 @@ export const FailureLabGame: React.FC<FailureLabGameProps> = ({
 
           <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-stone-100">
             <div className="flex items-center gap-2 text-xs text-stone-500">
-              <Lightbulb className="w-4 h-4 text-[#0D9488] shrink-0" />
+              <Lightbulb className="w-4 h-4 text-bm-secondary shrink-0" />
               <span>
                 {remainingDailyXp > 0
                   ? `Μπορείς να πάρεις +${XP_CONFIG.GAMES.failure_lab.debriefStepXp} XP για έως ${remainingDailyXp} ακόμη αναλύσεις σήμερα.`
@@ -545,7 +545,7 @@ export const FailureLabGame: React.FC<FailureLabGameProps> = ({
                 type="button"
                 disabled={!canSave}
                 onClick={() => void handleSaveLesson()}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] disabled:opacity-50 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover disabled:opacity-50 transition-colors cursor-pointer"
               >
                 <Sparkles className="w-4 h-4" />
                 Αποθήκευση μαθήματος
@@ -556,16 +556,16 @@ export const FailureLabGame: React.FC<FailureLabGameProps> = ({
       )}
 
       {/* Permanent Support Card Trigger at the end of Game C */}
-      <div className="bg-[#FAF8F5] border border-stone-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-bm-canvas border border-stone-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs text-stone-600">
           Αν νιώθεις ότι κάτι σε βαραίνει και δεν θες να το κρατήσεις μόνο σου:
         </p>
         <button
           type="button"
           onClick={onOpenSupport}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-stone-300 text-xs font-semibold text-stone-800 hover:border-[#0D9488] hover:text-[#0F766E] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-stone-300 text-xs font-semibold text-stone-800 hover:border-bm-secondary hover:text-bm-secondary-dark transition-colors cursor-pointer"
         >
-          <HeartHandshake className="w-4 h-4 text-[#0D9488]" />
+          <HeartHandshake className="w-4 h-4 text-bm-secondary" />
           Θέλω να μιλήσω με κάποιον
         </button>
       </div>

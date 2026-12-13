@@ -477,7 +477,7 @@ export const RelationshipAccountsView: React.FC<RelationshipAccountsViewProps> =
           <h1 className="text-2xl sm:text-3xl font-bold text-stone-900">
             Ο λογαριασμός των σχέσεων
           </h1>
-          <p className="text-sm font-medium text-[#0D9488] mt-1">
+          <p className="text-sm font-medium text-bm-secondary mt-1">
             {RELATIONSHIP_CONTRIBUTION_LINE}
           </p>
         </div>
@@ -498,7 +498,7 @@ export const RelationshipAccountsView: React.FC<RelationshipAccountsViewProps> =
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 bg-white border border-stone-200 rounded-3xl p-5 sm:p-6">
         <div className="lg:col-span-7 flex flex-col justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wide text-[#0D9488] mb-1">
+            <p className="text-xs font-bold uppercase tracking-wide text-bm-secondary mb-1">
               Συνολική πρόοδος
             </p>
             <h2 className="text-lg font-bold text-stone-900">
@@ -563,8 +563,8 @@ export const RelationshipAccountsView: React.FC<RelationshipAccountsViewProps> =
           </div>
 
           {importableFriends.length > 0 && (
-            <div className="rounded-2xl bg-[#F0FDFA] border border-[#99F6E4] p-4 space-y-2.5">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#0F766E]">
+            <div className="rounded-2xl bg-bm-secondary-soft border border-bm-secondary-border p-4 space-y-2.5">
+              <div className="flex items-center gap-2 text-xs font-bold text-bm-secondary-dark">
                 <Users className="w-4 h-4" />
                 <span>Φέρε φίλες από τα παιχνίδια «Φίλοι»</span>
               </div>
@@ -575,9 +575,9 @@ export const RelationshipAccountsView: React.FC<RelationshipAccountsViewProps> =
                     type="button"
                     disabled={savingPerson}
                     onClick={() => void handleImportFriend(friend)}
-                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-[#99F6E4] text-xs font-semibold text-stone-800 hover:bg-[#CCFBF1]/40 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-bm-secondary-border text-xs font-semibold text-stone-800 hover:bg-bm-secondary-soft/40 transition-colors cursor-pointer"
                   >
-                    <Plus className="w-3.5 h-3.5 text-[#0D9488]" />
+                    <Plus className="w-3.5 h-3.5 text-bm-secondary" />
                     {friend.name}
                   </button>
                 ))}
@@ -586,7 +586,7 @@ export const RelationshipAccountsView: React.FC<RelationshipAccountsViewProps> =
           )}
 
           <form onSubmit={handleAddCustomPerson} className="grid grid-cols-1 md:grid-cols-12 gap-5">
-            <div className="md:col-span-4 flex flex-col items-center justify-center rounded-2xl bg-[#FAF8F5] border border-stone-200 p-4">
+            <div className="md:col-span-4 flex flex-col items-center justify-center rounded-2xl bg-bm-canvas border border-stone-200 p-4">
               <AvatarCanvas avatar={newAvatar} expression="happy" size={120} />
               <div className="flex flex-wrap justify-center gap-1.5 mt-3">
                 {PRESET_PERSON_AVATARS.map((preset, idx) => (
@@ -594,7 +594,7 @@ export const RelationshipAccountsView: React.FC<RelationshipAccountsViewProps> =
                     key={idx}
                     type="button"
                     onClick={() => setNewAvatar(preset)}
-                    className="px-2.5 py-1 rounded-lg border border-stone-300 bg-white text-[11px] font-medium text-stone-700 hover:border-[#0D9488] cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg border border-stone-300 bg-white text-[11px] font-medium text-stone-700 hover:border-bm-secondary cursor-pointer"
                   >
                     Στυλ {idx + 1}
                   </button>
@@ -615,7 +615,7 @@ export const RelationshipAccountsView: React.FC<RelationshipAccountsViewProps> =
                     maxLength={50}
                     required
                     placeholder="π.χ. Μαμά, Ελένη..."
-                    className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm text-stone-900 focus:outline-none focus:border-[#0D9488]"
+                    className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm text-stone-900 focus:outline-none focus:border-bm-secondary"
                   />
                 </div>
                 <div>
@@ -625,7 +625,7 @@ export const RelationshipAccountsView: React.FC<RelationshipAccountsViewProps> =
                   <select
                     value={newRole}
                     onChange={(e) => setNewRole(e.target.value as BarPersonRole)}
-                    className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm text-stone-900 bg-white focus:outline-none focus:border-[#0D9488]"
+                    className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm text-stone-900 bg-white focus:outline-none focus:border-bm-secondary"
                   >
                     {BAR_PERSON_ROLES.map((r) => (
                       <option key={r} value={r}>
@@ -707,7 +707,7 @@ export const RelationshipAccountsView: React.FC<RelationshipAccountsViewProps> =
                       }
                       className={`w-5 h-5 rounded-full border cursor-pointer ${
                         newAvatar.skinTone === tone.id
-                          ? 'ring-2 ring-[#0D9488]'
+                          ? 'ring-2 ring-bm-secondary'
                           : 'border-stone-300'
                       }`}
                       style={{ backgroundColor: tone.hex }}
@@ -726,7 +726,7 @@ export const RelationshipAccountsView: React.FC<RelationshipAccountsViewProps> =
                       }
                       className={`w-5 h-5 rounded-full border cursor-pointer ${
                         newAvatar.hairColor === col.id
-                          ? 'ring-2 ring-[#0D9488]'
+                          ? 'ring-2 ring-bm-secondary'
                           : 'border-stone-300'
                       }`}
                       style={{ backgroundColor: col.hex }}
@@ -745,7 +745,7 @@ export const RelationshipAccountsView: React.FC<RelationshipAccountsViewProps> =
                       }
                       className={`w-5 h-5 rounded-full border cursor-pointer ${
                         newAvatar.outfitColor === col.id
-                          ? 'ring-2 ring-[#0D9488]'
+                          ? 'ring-2 ring-bm-secondary'
                           : 'border-stone-300'
                       }`}
                       style={{ backgroundColor: col.hex }}
@@ -757,7 +757,7 @@ export const RelationshipAccountsView: React.FC<RelationshipAccountsViewProps> =
               <button
                 type="submit"
                 disabled={savingPerson || !newName.trim()}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover disabled:opacity-50 cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 Αποθήκευση NPC (+40 XP την 1η φορά)
@@ -783,13 +783,13 @@ export const RelationshipAccountsView: React.FC<RelationshipAccountsViewProps> =
                     key={person.id}
                     className={`rounded-2xl border p-4 transition-colors cursor-pointer ${
                       isSelected
-                        ? 'bg-white border-[#0D9488] ring-1 ring-[#0D9488]/30'
+                        ? 'bg-white border-bm-secondary ring-1 ring-bm-secondary/30'
                         : 'bg-white border-stone-200 hover:border-stone-300'
                     }`}
                     onClick={() => setSelectedPersonId(person.id)}
                   >
                     <div className="flex items-center gap-3.5">
-                      <div className="bg-[#FAF8F5] border border-stone-200 rounded-xl px-1.5 pt-1 shrink-0">
+                      <div className="bg-bm-canvas border border-stone-200 rounded-xl px-1.5 pt-1 shrink-0">
                         <AvatarCanvas avatar={person.avatar} size={56} />
                       </div>
                       <div className="flex-1 min-w-0 space-y-2">
@@ -832,7 +832,7 @@ export const RelationshipAccountsView: React.FC<RelationshipAccountsViewProps> =
           <section className="lg:col-span-7 bg-white border border-stone-200 rounded-3xl p-5 sm:p-6 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 pb-4">
               <div>
-                <p className="text-xs font-semibold text-[#0D9488]">
+                <p className="text-xs font-semibold text-bm-secondary">
                   Επιλεγμένο πρόσωπο
                 </p>
                 <h2 className="text-xl font-bold text-stone-900">
@@ -884,7 +884,7 @@ export const RelationshipAccountsView: React.FC<RelationshipAccountsViewProps> =
             </div>
 
             {feedbackToast && (
-              <div className="rounded-xl bg-[#F0FDFA] border border-[#99F6E4] px-4 py-2.5 text-xs font-semibold text-[#0F766E] flex items-center gap-2">
+              <div className="rounded-xl bg-bm-secondary-soft border border-bm-secondary-border px-4 py-2.5 text-xs font-semibold text-bm-secondary-dark flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
                 <span>{feedbackToast}</span>
               </div>
@@ -900,7 +900,7 @@ export const RelationshipAccountsView: React.FC<RelationshipAccountsViewProps> =
                   <button
                     type="button"
                     onClick={() => setCustomMode((prev) => !prev)}
-                    className="text-xs font-semibold text-[#E05A47] hover:underline cursor-pointer"
+                    className="text-xs font-semibold text-bm-primary hover:underline cursor-pointer"
                   >
                     {customMode ? 'Πίσω στη λίστα' : '+ Άλλη ενέργεια'}
                   </button>
@@ -910,7 +910,7 @@ export const RelationshipAccountsView: React.FC<RelationshipAccountsViewProps> =
                   <div className="space-y-4">
                     {/* Covey's 6 Main Deposits */}
                     <div>
-                      <p className="text-[11px] font-bold uppercase tracking-wide text-[#0D9488] mb-2">
+                      <p className="text-[11px] font-bold uppercase tracking-wide text-bm-secondary mb-2">
                         Οι 6 βασικές καταθέσεις εμπιστοσύνης
                       </p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -921,13 +921,13 @@ export const RelationshipAccountsView: React.FC<RelationshipAccountsViewProps> =
                             onClick={() => setSelectedActionId(act.id)}
                             className={`text-left rounded-xl border p-2.5 text-xs transition-colors cursor-pointer ${
                               selectedActionId === act.id
-                                ? 'border-[#0D9488] bg-[#F0FDFA] text-stone-900'
+                                ? 'border-bm-secondary bg-bm-secondary-soft text-stone-900'
                                 : 'border-stone-200 bg-white text-stone-700 hover:border-stone-300'
                             }`}
                           >
                             <div className="flex items-center justify-between gap-2 font-semibold">
                               <span>{act.title}</span>
-                              <span className="font-mono text-[#0D9488] shrink-0">
+                              <span className="font-mono text-bm-secondary shrink-0">
                                 +{act.points}
                               </span>
                             </div>
@@ -949,13 +949,13 @@ export const RelationshipAccountsView: React.FC<RelationshipAccountsViewProps> =
                             onClick={() => setSelectedActionId(act.id)}
                             className={`text-left rounded-xl border p-2.5 text-xs transition-colors cursor-pointer ${
                               selectedActionId === act.id
-                                ? 'border-[#0D9488] bg-[#F0FDFA] text-stone-900'
+                                ? 'border-bm-secondary bg-bm-secondary-soft text-stone-900'
                                 : 'border-stone-200 bg-white text-stone-700 hover:border-stone-300'
                             }`}
                           >
                             <div className="flex items-center justify-between gap-2 font-semibold">
                               <span>{act.title}</span>
-                              <span className="font-mono text-[#0D9488] shrink-0">
+                              <span className="font-mono text-bm-secondary shrink-0">
                                 +{act.points}
                               </span>
                             </div>
@@ -993,7 +993,7 @@ export const RelationshipAccountsView: React.FC<RelationshipAccountsViewProps> =
                     </div>
 
                     {selectedActionDef && (
-                      <div className="rounded-xl bg-[#FAF8F5] border border-stone-200 px-3.5 py-2.5 text-xs text-stone-700">
+                      <div className="rounded-xl bg-bm-canvas border border-stone-200 px-3.5 py-2.5 text-xs text-stone-700">
                         <strong>Γιατί μετράει:</strong> {selectedActionDef.why}
                       </div>
                     )}
@@ -1008,12 +1008,12 @@ export const RelationshipAccountsView: React.FC<RelationshipAccountsViewProps> =
                         onChange={(e) => setActionNote(e.target.value)}
                         maxLength={200}
                         placeholder="Τι έγινε με λίγα λόγια (μένει μόνο δικό σου)..."
-                        className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm text-stone-900 focus:outline-none focus:border-[#0D9488]"
+                        className="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm text-stone-900 focus:outline-none focus:border-bm-secondary"
                       />
                     </div>
                   </div>
                 ) : (
-                  <div className="space-y-3 rounded-2xl bg-[#FAF8F5] border border-stone-200 p-4">
+                  <div className="space-y-3 rounded-2xl bg-bm-canvas border border-stone-200 p-4">
                     <p className="text-xs text-stone-600">
                       Γράψε μια δική σου πράξη ή σκέψη. Δεν αλλάζει τον αριθμό της μπάρας (+0) και μένει απολύτως ιδιωτική.
                     </p>
@@ -1024,7 +1024,7 @@ export const RelationshipAccountsView: React.FC<RelationshipAccountsViewProps> =
                       required
                       rows={3}
                       placeholder="Τι έκανες σήμερα για αυτή τη σχέση;"
-                      className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm text-stone-900 focus:outline-none focus:border-[#0D9488]"
+                      className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm text-stone-900 focus:outline-none focus:border-bm-secondary"
                     />
                   </div>
                 )}
@@ -1032,7 +1032,7 @@ export const RelationshipAccountsView: React.FC<RelationshipAccountsViewProps> =
                 <button
                   type="submit"
                   disabled={savingAction || (customMode && !customNote.trim())}
-                  className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] disabled:opacity-50 transition-colors cursor-pointer"
+                  className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover disabled:opacity-50 transition-colors cursor-pointer"
                 >
                   Καταγραφή πράξης (+5 XP)
                 </button>
@@ -1060,7 +1060,7 @@ export const RelationshipAccountsView: React.FC<RelationshipAccountsViewProps> =
                           onClick={() => setQuizActionId(act.id)}
                           className={`w-full text-left rounded-xl border p-3 text-xs flex items-center justify-between gap-2 cursor-pointer ${
                             quizActionId === act.id
-                              ? 'border-[#0D9488] bg-[#F0FDFA] text-stone-900 font-semibold'
+                              ? 'border-bm-secondary bg-bm-secondary-soft text-stone-900 font-semibold'
                               : 'border-stone-200 hover:border-stone-300 text-stone-700'
                           }`}
                         >
@@ -1094,7 +1094,7 @@ export const RelationshipAccountsView: React.FC<RelationshipAccountsViewProps> =
                           onClick={() => setQuizPresenceId(opt.id)}
                           className={`rounded-xl border p-3.5 text-sm font-semibold text-center cursor-pointer ${
                             quizPresenceId === opt.id
-                              ? 'border-[#0D9488] bg-[#F0FDFA] text-[#0F766E]'
+                              ? 'border-bm-secondary bg-bm-secondary-soft text-bm-secondary-dark'
                               : 'border-stone-200 text-stone-700 hover:border-stone-300'
                           }`}
                         >
@@ -1137,7 +1137,7 @@ export const RelationshipAccountsView: React.FC<RelationshipAccountsViewProps> =
                           onClick={() => setQuizFeeling(f)}
                           className={`rounded-xl border p-3.5 text-sm font-semibold text-center cursor-pointer ${
                             quizFeeling === f
-                              ? 'border-[#E05A47] bg-[#FFF5F3] text-stone-900'
+                              ? 'border-bm-primary bg-bm-primary-soft text-stone-900'
                               : 'border-stone-200 text-stone-700 hover:border-stone-300'
                           }`}
                         >
@@ -1157,7 +1157,7 @@ export const RelationshipAccountsView: React.FC<RelationshipAccountsViewProps> =
                         type="button"
                         disabled={savingAction}
                         onClick={() => void handleSubmitMiniQuiz()}
-                        className="px-5 py-2.5 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] disabled:opacity-50 cursor-pointer"
+                        className="px-5 py-2.5 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover disabled:opacity-50 cursor-pointer"
                       >
                         Ολοκλήρωση κουίζ (+5 XP)
                       </button>
@@ -1179,7 +1179,7 @@ export const RelationshipAccountsView: React.FC<RelationshipAccountsViewProps> =
                     {personLogs.map((log) => (
                       <div
                         key={log.id}
-                        className="rounded-xl border border-stone-200 bg-[#FAF8F5] px-3.5 py-2.5 text-xs space-y-1"
+                        className="rounded-xl border border-stone-200 bg-bm-canvas px-3.5 py-2.5 text-xs space-y-1"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-semibold text-stone-900">

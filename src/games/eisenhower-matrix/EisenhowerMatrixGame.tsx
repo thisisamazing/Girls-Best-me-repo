@@ -271,7 +271,7 @@ export const EisenhowerMatrixGame: React.FC<EisenhowerMatrixGameProps> = ({
                   active
                     ? 'bg-stone-900 text-white border-stone-900'
                     : canClick
-                    ? 'bg-[#FAF8F5] text-stone-700 border-stone-200 hover:border-stone-400 cursor-pointer'
+                    ? 'bg-bm-canvas text-stone-700 border-stone-200 hover:border-stone-400 cursor-pointer'
                     : 'bg-stone-50 text-stone-400 border-stone-200/70 cursor-not-allowed'
                 }`}
               >
@@ -320,13 +320,13 @@ export const EisenhowerMatrixGame: React.FC<EisenhowerMatrixGameProps> = ({
                   max={5}
                   value={speedLevel}
                   onChange={(e) => setSpeedLevel(Number(e.target.value))}
-                  className="w-24 accent-[#E05A47] cursor-pointer"
+                  className="w-24 accent-bm-primary cursor-pointer"
                 />
               </div>
             </div>
 
             {/* Falling Stage */}
-            <div className="relative h-[300px] bg-gradient-to-b from-[#FAF8F5] to-stone-100/80 border border-stone-200 rounded-2xl overflow-hidden px-4">
+            <div className="relative h-[300px] bg-gradient-to-b from-bm-canvas to-stone-100/80 border border-stone-200 rounded-2xl overflow-hidden px-4">
               {nextCard && !pendingPlacement ? (
                 <div
                   style={{ top: `${fallY}%` }}
@@ -339,12 +339,12 @@ export const EisenhowerMatrixGame: React.FC<EisenhowerMatrixGameProps> = ({
                     setDraggingCardId(null);
                     setHoverBox(null);
                   }}
-                  className="absolute inset-x-4 -translate-y-1/2 bg-white border-2 border-[#E05A47] rounded-2xl p-4 shadow-md cursor-grab active:cursor-grabbing select-none transition-[top] duration-75"
+                  className="absolute inset-x-4 -translate-y-1/2 bg-white border-2 border-bm-primary rounded-2xl p-4 shadow-md cursor-grab active:cursor-grabbing select-none transition-[top] duration-75"
                 >
-                  <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-[#E05A47] mb-1">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-bm-primary mb-1">
                     <span>Κάρτα {placements.length + 1} από 20</span>
                     {nextCard.ambiguous && (
-                      <span className="text-[#0D9488]">Πολύπλευρο</span>
+                      <span className="text-bm-secondary">Πολύπλευρο</span>
                     )}
                   </div>
                   <p className="text-base font-bold text-stone-900 leading-snug">
@@ -361,7 +361,7 @@ export const EisenhowerMatrixGame: React.FC<EisenhowerMatrixGameProps> = ({
                 <div className="h-full flex flex-col justify-center py-2 overflow-y-auto space-y-3">
                   <div className="bg-white border border-stone-200 rounded-2xl p-4 space-y-3 shadow-xs">
                     <div>
-                      <p className="text-xs font-bold text-[#0D9488]">
+                      <p className="text-xs font-bold text-bm-secondary">
                         Γιατί εδώ;
                       </p>
                       <p className="text-sm font-bold text-stone-900 mt-0.5">
@@ -389,7 +389,7 @@ export const EisenhowerMatrixGame: React.FC<EisenhowerMatrixGameProps> = ({
                             className={`w-full text-left px-3 py-2 rounded-xl border text-xs font-medium transition-colors cursor-pointer ${
                               selected
                                 ? 'border-stone-900 bg-stone-900 text-white'
-                                : 'border-stone-200 bg-[#FAF8F5] text-stone-800 hover:border-stone-400'
+                                : 'border-stone-200 bg-bm-canvas text-stone-800 hover:border-stone-400'
                             }`}
                           >
                             {reason}
@@ -411,7 +411,7 @@ export const EisenhowerMatrixGame: React.FC<EisenhowerMatrixGameProps> = ({
                           )
                         }
                         placeholder="Από τι εξαρτάται; (προαιρετικό, έως 150 χαρ.)"
-                        className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-stone-200 text-xs text-stone-900 focus:outline-none focus:border-stone-900"
+                        className="w-full px-3 py-2 rounded-xl bg-bm-canvas border border-stone-200 text-xs text-stone-900 focus:outline-none focus:border-stone-900"
                       />
                     )}
 
@@ -427,7 +427,7 @@ export const EisenhowerMatrixGame: React.FC<EisenhowerMatrixGameProps> = ({
                         type="button"
                         disabled={!pendingPlacement.reason || saving}
                         onClick={() => void handleConfirmPlacement()}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#E05A47] text-white text-xs font-semibold hover:bg-[#c94b39] disabled:opacity-40 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-bm-primary text-white text-xs font-semibold hover:bg-bm-primary-hover disabled:opacity-40 cursor-pointer"
                       >
                         Επόμενη κάρτα
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -443,7 +443,7 @@ export const EisenhowerMatrixGame: React.FC<EisenhowerMatrixGameProps> = ({
                   <button
                     type="button"
                     onClick={() => void onSaveGameState({ step: 2 })}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0D9488] text-white text-sm font-semibold cursor-pointer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-bm-secondary text-white text-sm font-semibold cursor-pointer"
                   >
                     Δες τη σύνοψη
                     <ArrowRight className="w-4 h-4" />
@@ -478,7 +478,7 @@ export const EisenhowerMatrixGame: React.FC<EisenhowerMatrixGameProps> = ({
                   onClick={() => handleSelectBoxForCard(box.id)}
                   className={`text-left p-5 rounded-3xl border-2 transition-all min-h-[146px] flex flex-col justify-between cursor-pointer disabled:cursor-default ${
                     isHover
-                      ? 'border-[#0D9488] bg-[#F0FDFA] scale-[1.01]'
+                      ? 'border-bm-secondary bg-bm-secondary-soft scale-[1.01]'
                       : `${box.cardClass} hover:border-stone-400`
                   }`}
                 >
@@ -527,13 +527,13 @@ export const EisenhowerMatrixGame: React.FC<EisenhowerMatrixGameProps> = ({
                 return (
                   <div
                     key={box.id}
-                    className="bg-[#FAF8F5] border border-stone-200 rounded-2xl p-4 space-y-2.5"
+                    className="bg-bm-canvas border border-stone-200 rounded-2xl p-4 space-y-2.5"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <h3 className="text-sm font-bold text-stone-900">
                         {box.shortTitle}: {box.title}
                       </h3>
-                      <span className="text-xs font-mono font-bold text-[#0D9488] tabular-nums">
+                      <span className="text-xs font-mono font-bold text-bm-secondary tabular-nums">
                         {boxItems.length}
                       </span>
                     </div>
@@ -582,15 +582,15 @@ export const EisenhowerMatrixGame: React.FC<EisenhowerMatrixGameProps> = ({
                       onClick={() => setDesiredBox(box.id)}
                       className={`text-left p-4 rounded-2xl border-2 transition-colors cursor-pointer flex items-center justify-between gap-2 ${
                         selected
-                          ? 'border-[#0D9488] bg-[#F0FDFA]'
-                          : 'border-stone-200 bg-[#FAF8F5] hover:border-stone-300'
+                          ? 'border-bm-secondary bg-bm-secondary-soft'
+                          : 'border-stone-200 bg-bm-canvas hover:border-stone-300'
                       }`}
                     >
                       <span className="text-sm font-bold text-stone-900">
                         {box.shortTitle}: {box.title}
                       </span>
                       {selected && (
-                        <CheckCircle2 className="w-4 h-4 text-[#0D9488] shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-bm-secondary shrink-0" />
                       )}
                     </button>
                   );
@@ -611,7 +611,7 @@ export const EisenhowerMatrixGame: React.FC<EisenhowerMatrixGameProps> = ({
                   value={closingNote}
                   onChange={(e) => setClosingNote(e.target.value.slice(0, 200))}
                   placeholder="Π.χ. Θέλω να βάζω στο ημερολόγιο το διάβασμα νωρίτερα για να μένει χώρος για φίλες..."
-                  className="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900 resize-none"
+                  className="w-full px-4 py-3 rounded-xl bg-bm-canvas border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-stone-900 resize-none"
                 />
                 <p className="text-[11px] text-stone-500 text-right tabular-nums">
                   {closingNote.length}/200
@@ -632,7 +632,7 @@ export const EisenhowerMatrixGame: React.FC<EisenhowerMatrixGameProps> = ({
                   type="button"
                   disabled={!desiredBox || saving}
                   onClick={() => void handleFinishSummary()}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E05A47] text-white text-sm font-semibold hover:bg-[#c94b39] disabled:opacity-40 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover disabled:opacity-40 transition-colors cursor-pointer"
                 >
                   <Sparkles className="w-4 h-4" />
                   Αποθήκευση & Μεγάλος Εορτασμός
