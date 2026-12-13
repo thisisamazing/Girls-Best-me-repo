@@ -1,5 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { User, onAuthStateChanged, signInWithPopup, signOut } from 'firebase/auth';
+import {
+  User,
+  getRedirectResult,
+  onAuthStateChanged,
+  signInWithPopup,
+  signInWithRedirect,
+  signOut,
+} from 'firebase/auth';
 import {
   ArrowRight,
   Award,
@@ -276,6 +283,17 @@ export default function App() {
 
   // Auth listener & invite verification
   useEffect(() => {
+    getRedirectResult(auth).catch((err: unknown) => {
+      const code = (err as { code?: string })?.code || '';
+      if (code === 'auth/unauthorized-domain') {
+        setAuthError(
+          `Αυτό το domain (${window.location.hostname}) δεν έχει προστεθεί ακόμη στα Authorized domains του Firebase.`
+        );
+      } else if (code) {
+        setAuthError(`Σφάλμα σύνδεσης (${code}). Δοκίμασε στον Chrome ή στον Safari.`);
+      }
+    });
+
     const unsub = onAuthStateChanged(auth, async (nextUser) => {
       setAuthError('');
       if (!nextUser) {
@@ -518,9 +536,50 @@ export default function App() {
     setAuthError('');
     try {
       await signInWithPopup(auth, googleProvider);
-    } catch {
+    } catch (err: unknown) {
+      const firebaseErr = err as { code?: string; message?: string };
+      const code = firebaseErr?.code || 'unknown';
+      const isTopWindow = (() => {
+        try {
+          return window.self === window.top;
+        } catch {
+          return false;
+        }
+      })();
+
+      if (
+        isTopWindow &&
+        (code === 'auth/popup-blocked' ||
+          code === 'auth/operation-not-supported-in-this-environment')
+      ) {
+        try {
+          await signInWithRedirect(auth, googleProvider);
+          return;
+        } catch (redirectErr: unknown) {
+          const rCode = (redirectErr as { code?: string })?.code || code;
+          setAuthError(
+            `Ο browser μπλόκαρε το παράθυρο σύνδεσης (${rCode}). Άνοιξε τη σελίδα στον Chrome ή στον Safari.`
+          );
+          return;
+        }
+      }
+
+      if (code === 'auth/unauthorized-domain') {
+        setAuthError(
+          `Το domain «${window.location.hostname}» δεν είναι στα Authorized domains του Firebase (Authentication → Settings → Authorized domains).`
+        );
+        return;
+      }
+
+      if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+        setAuthError(
+          'Το παράθυρο σύνδεσης έκλεισε πριν ολοκληρωθεί. Δοκίμασε ξανά στον Chrome ή στον Safari.'
+        );
+        return;
+      }
+
       setAuthError(
-        'Η σύνδεση ακυρώθηκε ή δεν ολοκληρώθηκε. Δοκίμασε ξανά με τον προσκεκλημένο Google λογαριασμό σου.'
+        `Δεν ολοκληρώθηκε η σύνδεση (${code}). Αν άνοιξες τον σύνδεσμο μέσα από WhatsApp/Viber, άνοιξέ τον στον Chrome ή στον Safari.`
       );
     }
   };
