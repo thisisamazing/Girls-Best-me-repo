@@ -227,6 +227,8 @@ export default function App() {
     'checking' | 'invited' | 'denied' | 'none'
   >('none');
   const [authError, setAuthError] = useState('');
+  const [bootstrapError, setBootstrapError] = useState('');
+  const [bootstrapRetryKey, setBootstrapRetryKey] = useState(0);
 
   const [profile, setProfile] = useState<PlayerProfile | null>(null);
   const [myCriteria, setMyCriteria] = useState<MyCriteriaState | null>(null);
@@ -296,6 +298,7 @@ export default function App() {
 
     const unsub = onAuthStateChanged(auth, async (nextUser) => {
       setAuthError('');
+      setBootstrapError('');
       if (!nextUser) {
         setUser(null);
         setInviteStatus('none');
@@ -386,112 +389,125 @@ export default function App() {
     let cancelled = false;
 
     const bootstrap = async () => {
-      const [
-        p,
-        c,
-        m,
-        s,
-        t,
-        j,
-        e,
-        pa,
-        h,
-        tw,
-        sc,
-        ic,
-        fl,
-        bn,
-        ra,
-        eb,
-        bd,
-        wi,
-        tc,
-        sb,
-        wn,
-        q,
-      ] = await Promise.all([
-        ensurePlayerProfile(user),
-        ensureMyCriteriaState(user.uid),
-        ensureMirrorOrWarningState(user.uid),
-        ensureSayNoState(user.uid),
-        ensureWhosOnMyTeamState(user.uid),
-        ensureJarOfRocksState(user.uid),
-        ensureEisenhowerState(user.uid),
-        ensureParetoState(user.uid),
-        ensureHours168State(user.uid),
-        ensureTwoGoodThingsState(user.uid),
-        ensureSuccessCycleState(user.uid),
-        ensureInnerCriticState(user.uid),
-        ensureFailureLabState(user.uid),
-        ensureHowToTellBadNewsState(user.uid),
-        ensureRelationshipAccountsState(user.uid),
-        ensureEnergyBarsState(user.uid),
-        ensureBarsDashboardState(user.uid),
-        ensureWhatIfSimulatorState(user.uid),
-        ensureThreeCirclesState(user.uid),
-        ensureStateBreakerState(user.uid),
-        ensureWhatDoINeedState(user.uid),
-        ensureQuotesState(user.uid),
-      ]);
-      if (cancelled) return;
+      try {
+        setBootstrapError('');
+        // Ensure parent /players/{uid} exists on Firestore before creating subcollection docs,
+        // because subcollection security rules check ownsParentPlayer(uid).
+        const p = await ensurePlayerProfile(user);
+        if (cancelled) return;
+        setProfile(p);
 
-      setProfile(p);
-      setMyCriteria(c);
-      setMirrorOrWarning(m);
-      setSayNoGame(s);
-      setWhosOnMyTeam(t);
-      setJarOfRocks(j);
-      setEisenhowerMatrix(e);
-      setParetoGame(pa);
-      setHours168(h);
-      setTwoGoodThings(tw);
-      setSuccessCycle(sc);
-      setInnerCritic(ic);
-      setFailureLab(fl);
-      setHowToTellBadNews(bn);
-      setRelAccounts(ra);
-      setEnergyBars(eb);
-      setBarsDashboard(bd);
-      setWhatIfSim(wi);
-      setThreeCircles(tc);
-      setStateBreaker(sb);
-      setWhatDoINeed(wn);
-      setQuotesState(q);
+        const [
+          c,
+          m,
+          s,
+          t,
+          j,
+          e,
+          pa,
+          h,
+          tw,
+          sc,
+          ic,
+          fl,
+          bn,
+          ra,
+          eb,
+          bd,
+          wi,
+          tc,
+          sb,
+          wn,
+          q,
+        ] = await Promise.all([
+          ensureMyCriteriaState(user.uid),
+          ensureMirrorOrWarningState(user.uid),
+          ensureSayNoState(user.uid),
+          ensureWhosOnMyTeamState(user.uid),
+          ensureJarOfRocksState(user.uid),
+          ensureEisenhowerState(user.uid),
+          ensureParetoState(user.uid),
+          ensureHours168State(user.uid),
+          ensureTwoGoodThingsState(user.uid),
+          ensureSuccessCycleState(user.uid),
+          ensureInnerCriticState(user.uid),
+          ensureFailureLabState(user.uid),
+          ensureHowToTellBadNewsState(user.uid),
+          ensureRelationshipAccountsState(user.uid),
+          ensureEnergyBarsState(user.uid),
+          ensureBarsDashboardState(user.uid),
+          ensureWhatIfSimulatorState(user.uid),
+          ensureThreeCirclesState(user.uid),
+          ensureStateBreakerState(user.uid),
+          ensureWhatDoINeedState(user.uid),
+          ensureQuotesState(user.uid),
+        ]);
+        if (cancelled) return;
 
-      unsubProfile = subscribePlayerProfile(user.uid, setProfile);
-      unsubCriteria = subscribeMyCriteriaState(user.uid, setMyCriteria);
-      unsubMirror = subscribeMirrorOrWarningState(user.uid, setMirrorOrWarning);
-      unsubSayNo = subscribeSayNoState(user.uid, setSayNoGame);
-      unsubTeam = subscribeWhosOnMyTeamState(user.uid, setWhosOnMyTeam);
-      unsubJar = subscribeJarOfRocksState(user.uid, setJarOfRocks);
-      unsubEisenhower = subscribeEisenhowerState(user.uid, setEisenhowerMatrix);
-      unsubPareto = subscribeParetoState(user.uid, setParetoGame);
-      unsubHours = subscribeHours168State(user.uid, setHours168);
-      unsubTwoGood = subscribeTwoGoodThingsState(user.uid, setTwoGoodThings);
-      unsubSuccessCycle = subscribeSuccessCycleState(user.uid, setSuccessCycle);
-      unsubInnerCritic = subscribeInnerCriticState(user.uid, setInnerCritic);
-      unsubFailureLab = subscribeFailureLabState(user.uid, setFailureLab);
-      unsubBadNews = subscribeHowToTellBadNewsState(user.uid, setHowToTellBadNews);
-      unsubRelAccounts = subscribeRelationshipAccountsState(user.uid, setRelAccounts);
-      unsubEnergyBars = subscribeEnergyBarsState(user.uid, setEnergyBars);
-      unsubBarsDashboard = subscribeBarsDashboardState(user.uid, setBarsDashboard);
-      unsubWhatIf = subscribeWhatIfSimulatorState(user.uid, setWhatIfSim);
-      unsubThreeCircles = subscribeThreeCirclesState(user.uid, setThreeCircles);
-      unsubStateBreaker = subscribeStateBreakerState(user.uid, setStateBreaker);
-      unsubWhatDoINeed = subscribeWhatDoINeedState(user.uid, setWhatDoINeed);
-      unsubQuotes = subscribeQuotesState(user.uid, setQuotesState);
-      unsubFriends = subscribeNpcFriends(user.uid, setNpcFriends);
-      unsubLibrary = subscribeLibraryCards(user.uid, setLibraryCards);
-      unsubLessons = subscribeFailureLessons(user.uid, setFailureLessons);
-      unsubBarPeople = subscribeBarPeople(user.uid, setBarPeople);
-      unsubBarLogs = subscribeBarLogs(user.uid, setBarLogs);
-      unsubEnergyDays = subscribeEnergyDays(user.uid, setEnergyDays);
-      unsubBarPlans = subscribeBarPlans(user.uid, setBarPlans);
-      unsubSbRuns = subscribeStateBreakerRuns(user.uid, setStateBreakerRuns);
+        setMyCriteria(c);
+        setMirrorOrWarning(m);
+        setSayNoGame(s);
+        setWhosOnMyTeam(t);
+        setJarOfRocks(j);
+        setEisenhowerMatrix(e);
+        setParetoGame(pa);
+        setHours168(h);
+        setTwoGoodThings(tw);
+        setSuccessCycle(sc);
+        setInnerCritic(ic);
+        setFailureLab(fl);
+        setHowToTellBadNews(bn);
+        setRelAccounts(ra);
+        setEnergyBars(eb);
+        setBarsDashboard(bd);
+        setWhatIfSim(wi);
+        setThreeCircles(tc);
+        setStateBreaker(sb);
+        setWhatDoINeed(wn);
+        setQuotesState(q);
 
-      if (isOrganizerEmail(user.email)) {
-        const list = await fetchInvitedEmails();
-        if (!cancelled) setInvitedEmails(list);
+        unsubProfile = subscribePlayerProfile(user.uid, setProfile);
+        unsubCriteria = subscribeMyCriteriaState(user.uid, setMyCriteria);
+        unsubMirror = subscribeMirrorOrWarningState(user.uid, setMirrorOrWarning);
+        unsubSayNo = subscribeSayNoState(user.uid, setSayNoGame);
+        unsubTeam = subscribeWhosOnMyTeamState(user.uid, setWhosOnMyTeam);
+        unsubJar = subscribeJarOfRocksState(user.uid, setJarOfRocks);
+        unsubEisenhower = subscribeEisenhowerState(user.uid, setEisenhowerMatrix);
+        unsubPareto = subscribeParetoState(user.uid, setParetoGame);
+        unsubHours = subscribeHours168State(user.uid, setHours168);
+        unsubTwoGood = subscribeTwoGoodThingsState(user.uid, setTwoGoodThings);
+        unsubSuccessCycle = subscribeSuccessCycleState(user.uid, setSuccessCycle);
+        unsubInnerCritic = subscribeInnerCriticState(user.uid, setInnerCritic);
+        unsubFailureLab = subscribeFailureLabState(user.uid, setFailureLab);
+        unsubBadNews = subscribeHowToTellBadNewsState(user.uid, setHowToTellBadNews);
+        unsubRelAccounts = subscribeRelationshipAccountsState(user.uid, setRelAccounts);
+        unsubEnergyBars = subscribeEnergyBarsState(user.uid, setEnergyBars);
+        unsubBarsDashboard = subscribeBarsDashboardState(user.uid, setBarsDashboard);
+        unsubWhatIf = subscribeWhatIfSimulatorState(user.uid, setWhatIfSim);
+        unsubThreeCircles = subscribeThreeCirclesState(user.uid, setThreeCircles);
+        unsubStateBreaker = subscribeStateBreakerState(user.uid, setStateBreaker);
+        unsubWhatDoINeed = subscribeWhatDoINeedState(user.uid, setWhatDoINeed);
+        unsubQuotes = subscribeQuotesState(user.uid, setQuotesState);
+        unsubFriends = subscribeNpcFriends(user.uid, setNpcFriends);
+        unsubLibrary = subscribeLibraryCards(user.uid, setLibraryCards);
+        unsubLessons = subscribeFailureLessons(user.uid, setFailureLessons);
+        unsubBarPeople = subscribeBarPeople(user.uid, setBarPeople);
+        unsubBarLogs = subscribeBarLogs(user.uid, setBarLogs);
+        unsubEnergyDays = subscribeEnergyDays(user.uid, setEnergyDays);
+        unsubBarPlans = subscribeBarPlans(user.uid, setBarPlans);
+        unsubSbRuns = subscribeStateBreakerRuns(user.uid, setStateBreakerRuns);
+
+        if (isOrganizerEmail(user.email)) {
+          const list = await fetchInvitedEmails();
+          if (!cancelled) setInvitedEmails(list);
+        }
+      } catch (err: unknown) {
+        if (cancelled) return;
+        const rawMsg = err instanceof Error ? err.message : String(err);
+        console.error('BestMe bootstrap failed:', rawMsg);
+        setBootstrapError(
+          'Δεν ολοκληρώθηκε η αρχική φόρτωση του λογαριασμού σου. Έλεγξε τη σύνδεσή σου και πάτησε «Δοκίμασε ξανά».'
+        );
       }
     };
 
@@ -530,7 +546,7 @@ export default function App() {
       unsubBarPlans?.();
       unsubSbRuns?.();
     };
-  }, [user, inviteStatus]);
+  }, [user, inviteStatus, bootstrapRetryKey]);
 
   const handleSignIn = async () => {
     setAuthError('');
@@ -843,6 +859,36 @@ export default function App() {
     !whatDoINeed ||
     !quotesState
   ) {
+    if (bootstrapError) {
+      return (
+        <div className="min-h-[100dvh] bg-bm-canvas flex items-center justify-center px-4 py-10">
+          <div className="max-w-md w-full bg-white border border-slate-200 rounded-3xl p-6 text-center shadow-sm space-y-4">
+            <h2 className="text-lg font-bold text-slate-900">Κάτι καθυστέρησε στη φόρτωση</h2>
+            <p className="text-sm text-slate-600 leading-relaxed">{bootstrapError}</p>
+            <div className="space-y-2.5 pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  setBootstrapError('');
+                  setBootstrapRetryKey((k) => k + 1);
+                }}
+                className="w-full min-h-[44px] py-2.5 px-5 rounded-2xl bg-bm-primary text-white text-sm font-semibold hover:bg-bm-primary-hover active:scale-[0.98] transition-all cursor-pointer"
+              >
+                Δοκίμασε ξανά
+              </button>
+              <button
+                type="button"
+                onClick={() => void handleSignOut()}
+                className="w-full min-h-[44px] py-2.5 px-5 rounded-2xl border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
+              >
+                Αλλαγή λογαριασμού
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
     return (
       <div className="min-h-[100dvh] flex items-center justify-center bg-bm-canvas px-4">
         <div className="text-center space-y-3">

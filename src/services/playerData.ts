@@ -120,9 +120,17 @@ export async function ensurePlayerProfile(user: User): Promise<PlayerProfile> {
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
     };
-    await setDoc(ref, newProfile);
-    const createdSnap = await getDoc(ref);
-    return (createdSnap.data() as PlayerProfile) || newProfile;
+    try {
+      await setDoc(ref, newProfile);
+      const createdSnap = await getDoc(ref);
+      return (createdSnap.data() as PlayerProfile) || newProfile;
+    } catch (writeError) {
+      const existingSnap = await getDoc(ref);
+      if (existingSnap.exists()) {
+        return existingSnap.data() as PlayerProfile;
+      }
+      throw writeError;
+    }
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, path);
   }
